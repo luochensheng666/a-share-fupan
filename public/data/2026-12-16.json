@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "updatedAt": "2026-12-26T12:25:34.427Z",
+  "updatedAt": "2026-12-26T13:33:19.058Z",
   "isHistoricalOnly": true,
   "indices": [
     {
@@ -9,7 +9,7 @@
       "close": 3622.14,
       "change": -5.42,
       "changePct": -0.15,
-      "amount": 662028251959.6
+      "amount": 662028251959
     },
     {
       "code": "399001",
@@ -17,7 +17,7 @@
       "close": 10806.19,
       "change": 34.32,
       "changePct": 0.32,
-      "amount": 739711415474.26
+      "amount": 739711415474
     },
     {
       "code": "399006",
@@ -33,7 +33,7 @@
       "close": 1343.79,
       "change": -0.01,
       "changePct": 0,
-      "amount": 96957206128.3
+      "amount": 96957206128
     },
     {
       "code": "899050",
@@ -49,7 +49,7 @@
       "close": 3995.2,
       "change": 3.87,
       "changePct": 0.1,
-      "amount": 404373329827
+      "amount": 404373329827.9
     }
   ],
   "breadth": {
@@ -58,9 +58,9 @@
     "flat": 0,
     "total": 0,
     "upRatio": 0,
-    "totalAmount": 1401739667433.8599,
-    "allAmount": 1410876424907.8599,
-    "amountDelta": 50193845306.47998,
+    "totalAmount": 1401739667433,
+    "allAmount": 1410876424907,
+    "amountDelta": 50193845307,
     "amountDeltaPct": 3.71
   },
   "sentiment": {
@@ -69,6 +69,7 @@
     "stageColor": "amber",
     "limitUpCount": 32,
     "limitDownCount": 25,
+    "oneWordLimitDownCount": 3,
     "brokenCount": 21,
     "sealRate": 60.4,
     "maxContinuous": 3,
@@ -76,7 +77,7 @@
     "prevLimitUpCount": 40,
     "promotionRate": 12.5,
     "prevLimitUpPremium": 0.48,
-    "prevContinuousPremium": 0.31
+    "prevContinuousPremium": 0
   },
   "limitUpPool": [
     {
@@ -857,7 +858,12 @@
       "sealAmount": 1213894614,
       "continuousDown": 3,
       "openTimes": 0,
-      "industry": "房地产开"
+      "industry": "房地产开",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "面值/退市风险",
+      "reasonDetail": "2026-12-23 公告：关于公司股票将被终止上市暨停牌的风险提示公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000656/AN202612221832997402.html"
     },
     {
       "code": "002685",
@@ -869,7 +875,12 @@
       "sealAmount": 1066465201,
       "continuousDown": 2,
       "openTimes": 0,
-      "industry": "工程机械"
+      "industry": "工程机械",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "连跌异动/高位核按钮",
+      "reasonDetail": "2026-12-25 公告：中泰证券股份有限公司关于无锡华东重型机械股份有限公司增加外汇衍生品交易业务额度的核查意见",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002685/AN202612241833089332.html"
     },
     {
       "code": "002506",
@@ -881,31 +892,12 @@
       "sealAmount": 672208109,
       "continuousDown": 1,
       "openTimes": 0,
-      "industry": "光伏设备"
-    },
-    {
-      "code": "002015",
-      "name": "协鑫能科",
-      "price": 10.11,
-      "changePct": -9.97,
-      "turnoverRate": 1.57,
-      "amount": 257920414,
-      "sealAmount": 384136193,
-      "continuousDown": 1,
-      "openTimes": 1,
-      "industry": "电力"
-    },
-    {
-      "code": "000721",
-      "name": "西安饮食",
-      "price": 8.97,
-      "changePct": -10.03,
-      "turnoverRate": 9.22,
-      "amount": 442004080,
-      "sealAmount": 372762576,
-      "continuousDown": 1,
-      "openTimes": 0,
-      "industry": "酒店餐饮"
+      "industry": "光伏设备",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "异动补跌/情绪退潮",
+      "reasonDetail": "2026-12-19 公告：关于股票交易异常波动的公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002506/AN202612181832880186.html"
     },
     {
       "code": "000530",
@@ -917,19 +909,12 @@
       "sealAmount": 320955231,
       "continuousDown": 2,
       "openTimes": 5,
-      "industry": "通用设备"
-    },
-    {
-      "code": "000888",
-      "name": "峨眉山Ａ",
-      "price": 14.33,
-      "changePct": -9.99,
-      "turnoverRate": 15.48,
-      "amount": 1222602640,
-      "sealAmount": 252596715,
-      "continuousDown": 1,
-      "openTimes": 1,
-      "industry": "旅游及景"
+      "industry": "通用设备",
+      "isOneWord": false,
+      "lastSealTime": "09:44:21",
+      "reasonTag": "连跌异动/高位核按钮",
+      "reasonDetail": "2026-12-18 公告：股票交易异常波动公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000530/AN202612171832831900.html"
     },
     {
       "code": "000158",
@@ -941,7 +926,12 @@
       "sealAmount": 245148643,
       "continuousDown": 2,
       "openTimes": 7,
-      "industry": "IT服务Ⅱ"
+      "industry": "IT服务Ⅱ",
+      "isOneWord": false,
+      "lastSealTime": "14:50:30",
+      "reasonTag": "诉讼/仲裁/担保风险",
+      "reasonDetail": "2026-11-28 公告：重大诉讼公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000158/AN202611271832113137.html"
     },
     {
       "code": "002642",
@@ -953,55 +943,12 @@
       "sealAmount": 153782238,
       "continuousDown": 2,
       "openTimes": 21,
-      "industry": "IT服务Ⅱ"
-    },
-    {
-      "code": "600173",
-      "name": "卧龙新能",
-      "price": 4.96,
-      "changePct": -9.98,
-      "turnoverRate": 2.88,
-      "amount": 100150303,
-      "sealAmount": 57858266,
-      "continuousDown": 1,
-      "openTimes": 1,
-      "industry": "电力"
-    },
-    {
-      "code": "601086",
-      "name": "国芳集团",
-      "price": 10.63,
-      "changePct": -9.99,
-      "turnoverRate": 5.99,
-      "amount": 427260656,
-      "sealAmount": 57020383,
-      "continuousDown": 1,
-      "openTimes": 6,
-      "industry": "一般零售"
-    },
-    {
-      "code": "600467",
-      "name": "好当家",
-      "price": 3.36,
-      "changePct": -9.92,
-      "turnoverRate": 14.78,
-      "amount": 731014992,
-      "sealAmount": 54698135,
-      "continuousDown": 1,
-      "openTimes": 11,
-      "industry": "渔业"
-    },
-    {
-      "code": "600712",
-      "name": "南宁百货",
-      "price": 4.97,
-      "changePct": -9.96,
-      "turnoverRate": 8.02,
-      "amount": 218041771,
-      "sealAmount": 44358144,
-      "continuousDown": 1,
-      "openTimes": 0,
-      "industry": "一般零售"
+      "industry": "IT服务Ⅱ",
+      "isOneWord": false,
+      "lastSealTime": "13:40:45",
+      "reasonTag": "IT服务Ⅱ板块补跌",
+      "reasonDetail": "所属IT服务Ⅱ；近期公告(2026-12-26)：关于召开2027年第一次临时股东会的通知",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002642/AN202612251833148468.html"
     },
     {
       "code": "000525",
@@ -1013,19 +960,12 @@
       "sealAmount": 43160635,
       "continuousDown": 2,
       "openTimes": 20,
-      "industry": "农化制品"
-    },
-    {
-      "code": "603191",
-      "name": "望变电气",
-      "price": 12.11,
-      "changePct": -9.96,
-      "turnoverRate": 14.92,
-      "amount": 601481552,
-      "sealAmount": 29323807,
-      "continuousDown": 1,
-      "openTimes": 3,
-      "industry": "电网设备"
+      "industry": "农化制品",
+      "isOneWord": false,
+      "lastSealTime": "13:19:33",
+      "reasonTag": "连跌异动/高位核按钮",
+      "reasonDetail": "2026-12-23 公告：关于股票交易异常波动暨风险提示的公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000525/AN202612221832995664.html"
     },
     {
       "code": "002771",
@@ -1037,7 +977,12 @@
       "sealAmount": 27632376,
       "continuousDown": 2,
       "openTimes": 3,
-      "industry": "IT服务Ⅱ"
+      "industry": "IT服务Ⅱ",
+      "isOneWord": false,
+      "lastSealTime": "13:36:12",
+      "reasonTag": "连跌异动/高位核按钮",
+      "reasonDetail": "2026-12-18 公告：股票交易异常波动公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002771/AN202612171832830545.html"
     },
     {
       "code": "000521",
@@ -1049,19 +994,12 @@
       "sealAmount": 24153268,
       "continuousDown": 2,
       "openTimes": 7,
-      "industry": "白色家电"
-    },
-    {
-      "code": "603137",
-      "name": "恒尚节能",
-      "price": 13.73,
-      "changePct": -10.03,
-      "turnoverRate": 5.34,
-      "amount": 134659532,
-      "sealAmount": 22756294,
-      "continuousDown": 1,
-      "openTimes": 11,
-      "industry": "装修装饰"
+      "industry": "白色家电",
+      "isOneWord": false,
+      "lastSealTime": "14:32:45",
+      "reasonTag": "连跌异动/高位核按钮",
+      "reasonDetail": "2026-12-17 公告：股票交易异常波动公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000521/AN202612161832792632.html"
     },
     {
       "code": "605577",
@@ -1073,7 +1011,165 @@
       "sealAmount": 22573230,
       "continuousDown": 2,
       "openTimes": 10,
-      "industry": "出版"
+      "industry": "出版",
+      "isOneWord": false,
+      "lastSealTime": "14:08:00",
+      "reasonTag": "连跌异动/高位核按钮",
+      "reasonDetail": "2026-11-24 公告：关于股票交易异常波动公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/605577/AN202611231831958175.html"
+    },
+    {
+      "code": "002015",
+      "name": "协鑫能科",
+      "price": 10.11,
+      "changePct": -9.97,
+      "turnoverRate": 1.57,
+      "amount": 257920414,
+      "sealAmount": 384136193,
+      "continuousDown": 1,
+      "openTimes": 1,
+      "industry": "电力",
+      "isOneWord": false,
+      "lastSealTime": "09:30:30",
+      "reasonTag": "电力板块补跌",
+      "reasonDetail": "所属电力，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "000721",
+      "name": "西安饮食",
+      "price": 8.97,
+      "changePct": -10.03,
+      "turnoverRate": 9.22,
+      "amount": 442004080,
+      "sealAmount": 372762576,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "酒店餐饮",
+      "isOneWord": false,
+      "lastSealTime": "09:33:54",
+      "reasonTag": "酒店餐饮板块补跌",
+      "reasonDetail": "所属酒店餐饮，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "price": 14.33,
+      "changePct": -9.99,
+      "turnoverRate": 15.48,
+      "amount": 1222602640,
+      "sealAmount": 252596715,
+      "continuousDown": 1,
+      "openTimes": 1,
+      "industry": "旅游及景",
+      "isOneWord": false,
+      "lastSealTime": "09:53:48",
+      "reasonTag": "旅游及景板块补跌",
+      "reasonDetail": "所属旅游及景，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "600173",
+      "name": "卧龙新能",
+      "price": 4.96,
+      "changePct": -9.98,
+      "turnoverRate": 2.88,
+      "amount": 100150303,
+      "sealAmount": 57858266,
+      "continuousDown": 1,
+      "openTimes": 1,
+      "industry": "电力",
+      "isOneWord": false,
+      "lastSealTime": "09:31:53",
+      "reasonTag": "电力板块补跌",
+      "reasonDetail": "所属电力，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "601086",
+      "name": "国芳集团",
+      "price": 10.63,
+      "changePct": -9.99,
+      "turnoverRate": 5.99,
+      "amount": 427260656,
+      "sealAmount": 57020383,
+      "continuousDown": 1,
+      "openTimes": 6,
+      "industry": "一般零售",
+      "isOneWord": false,
+      "lastSealTime": "10:04:26",
+      "reasonTag": "一般零售板块补跌",
+      "reasonDetail": "所属一般零售，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "600467",
+      "name": "好当家",
+      "price": 3.36,
+      "changePct": -9.92,
+      "turnoverRate": 14.78,
+      "amount": 731014992,
+      "sealAmount": 54698135,
+      "continuousDown": 1,
+      "openTimes": 11,
+      "industry": "渔业",
+      "isOneWord": false,
+      "lastSealTime": "13:40:07",
+      "reasonTag": "渔业板块补跌",
+      "reasonDetail": "所属渔业，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "600712",
+      "name": "南宁百货",
+      "price": 4.97,
+      "changePct": -9.96,
+      "turnoverRate": 8.02,
+      "amount": 218041771,
+      "sealAmount": 44358144,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "一般零售",
+      "isOneWord": false,
+      "lastSealTime": "09:45:53",
+      "reasonTag": "一般零售板块补跌",
+      "reasonDetail": "所属一般零售，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "603191",
+      "name": "望变电气",
+      "price": 12.11,
+      "changePct": -9.96,
+      "turnoverRate": 14.92,
+      "amount": 601481552,
+      "sealAmount": 29323807,
+      "continuousDown": 1,
+      "openTimes": 3,
+      "industry": "电网设备",
+      "isOneWord": false,
+      "lastSealTime": "13:44:53",
+      "reasonTag": "电网设备板块补跌",
+      "reasonDetail": "所属电网设备，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "603137",
+      "name": "恒尚节能",
+      "price": 13.73,
+      "changePct": -10.03,
+      "turnoverRate": 5.34,
+      "amount": 134659532,
+      "sealAmount": 22756294,
+      "continuousDown": 1,
+      "openTimes": 11,
+      "industry": "装修装饰",
+      "isOneWord": false,
+      "lastSealTime": "15:00:00",
+      "reasonTag": "装修装饰板块补跌",
+      "reasonDetail": "所属装修装饰，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     },
     {
       "code": "000759",
@@ -1085,7 +1181,12 @@
       "sealAmount": 22493240,
       "continuousDown": 1,
       "openTimes": 31,
-      "industry": "一般零售"
+      "industry": "一般零售",
+      "isOneWord": false,
+      "lastSealTime": "14:01:03",
+      "reasonTag": "一般零售板块补跌",
+      "reasonDetail": "所属一般零售，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     },
     {
       "code": "603629",
@@ -1097,7 +1198,12 @@
       "sealAmount": 9492076,
       "continuousDown": 1,
       "openTimes": 3,
-      "industry": "IT服务Ⅱ"
+      "industry": "IT服务Ⅱ",
+      "isOneWord": false,
+      "lastSealTime": "14:53:02",
+      "reasonTag": "IT服务Ⅱ板块补跌",
+      "reasonDetail": "所属IT服务Ⅱ，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     },
     {
       "code": "603657",
@@ -1109,7 +1215,12 @@
       "sealAmount": 1965087,
       "continuousDown": 1,
       "openTimes": 16,
-      "industry": "家电零部"
+      "industry": "家电零部",
+      "isOneWord": false,
+      "lastSealTime": "14:50:05",
+      "reasonTag": "家电零部板块补跌",
+      "reasonDetail": "所属家电零部，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     },
     {
       "code": "000890",
@@ -1121,7 +1232,12 @@
       "sealAmount": 1737881,
       "continuousDown": 1,
       "openTimes": 4,
-      "industry": "环保设备"
+      "industry": "环保设备",
+      "isOneWord": false,
+      "lastSealTime": "14:55:48",
+      "reasonTag": "环保设备板块补跌",
+      "reasonDetail": "所属环保设备，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     },
     {
       "code": "600396",
@@ -1133,7 +1249,12 @@
       "sealAmount": 1643480,
       "continuousDown": 1,
       "openTimes": 22,
-      "industry": "电力"
+      "industry": "电力",
+      "isOneWord": false,
+      "lastSealTime": "15:00:00",
+      "reasonTag": "电力板块补跌",
+      "reasonDetail": "所属电力，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     },
     {
       "code": "605255",
@@ -1145,7 +1266,12 @@
       "sealAmount": 1523433,
       "continuousDown": 1,
       "openTimes": 4,
-      "industry": "汽车零部"
+      "industry": "汽车零部",
+      "isOneWord": false,
+      "lastSealTime": "15:00:00",
+      "reasonTag": "汽车零部板块补跌",
+      "reasonDetail": "所属汽车零部，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     }
   ],
   "sectorThemes": [
@@ -1351,10 +1477,10 @@
   "aiReview": {
     "mode": "rule",
     "model": "内置短线复盘规则引擎",
-    "generatedAt": "2026-12-26T12:25:34.427Z",
+    "generatedAt": "2026-12-26T13:33:19.058Z",
     "headline": "2026-12-16 市场弱势整理，情绪处于「震荡分化」(41分)，两市成交 14017 亿",
     "marketSummary": "上证指数报收 3622.14 点（-0.15%），创业板指 +1.29%。沪深两市全天成交 14017 亿元，较前一交易日显著放量 502 亿。请结合涨停家数与封板率综合观察市场承接力度。",
-    "sentimentAnalysis": "短线情绪温度 41 分（震荡分化）：今日涨停 32 家、跌停 25 家、炸板 21 家，封板率 60.4%。昨日涨停今日整体溢价 +0.48%，连板晋级率 12.5%。当前最高连板高度为 3 板，核心高标代表：首开股份(3板)、广宇集团(2板)、兆威机电(2板)。",
+    "sentimentAnalysis": "短线情绪温度 41 分（震荡分化）：今日涨停 32 家、跌停 25 家（含一字跌停 3 家）、炸板 21 家，封板率 60.4%。昨日涨停今日整体溢价 +0.48%，连板晋级率 12.5%。当前最高连板高度为 3 板，核心高标代表：首开股份(3板)、广宇集团(2板)、兆威机电(2板)。核按钮集中在一字跌停梯队：金科股份(3连跌停·面值/退市风险)、华东重机(2连跌停·连跌异动/高位核按钮)、协鑫集成(1连跌停·异动补跌/情绪退潮)。",
     "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 汽车零部(3板)、房地产开(2板)、电机Ⅱ(2板) 展开博弈。",
     "tomorrowOutlook": "市场处于震荡分化/弱修复阶段，电风扇轮动特征明显。明日核心盯盘要点：① 昨日高标断板后的负反馈是否可控；② 量能能否稳住并向核心题材聚焦；③ 策略上坚持“去弱留强、低吸核心、不追高潮后排”，聚焦涨停梯队完整的前排方向。",
     "riskAlerts": [

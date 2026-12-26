@@ -61,11 +61,23 @@ export function buildRuleBasedReview(data) {
       : '请结合涨停家数与封板率综合观察市场承接力度。',
   ].join('');
 
+  const oneWordDown = (data.limitDownPool || []).filter((s) => s.isOneWord);
+  const oneWordTop = oneWordDown
+    .slice(0, 3)
+    .map((s) => `${s.name}(${s.continuousDown}连跌停·${s.reasonTag || '一字跌停'})`)
+    .join('、');
+
   const sentimentAnalysis = [
-    `短线情绪温度 ${sentiment.score} 分（${sentiment.stage}）：今日涨停 ${sentiment.limitUpCount} 家、跌停 ${sentiment.limitDownCount} 家、炸板 ${sentiment.brokenCount} 家，封板率 ${sentiment.sealRate.toFixed(1)}%。`,
+    `短线情绪温度 ${sentiment.score} 分（${sentiment.stage}）：今日涨停 ${sentiment.limitUpCount} 家、跌停 ${sentiment.limitDownCount} 家（含一字跌停 ${oneWordDown.length} 家）、炸板 ${sentiment.brokenCount} 家，封板率 ${sentiment.sealRate.toFixed(1)}%。`,
     `昨日涨停今日整体溢价 ${sentiment.prevLimitUpPremium >= 0 ? '+' : ''}${sentiment.prevLimitUpPremium.toFixed(2)}%，连板晋级率 ${sentiment.promotionRate.toFixed(1)}%。`,
     `当前最高连板高度为 ${sentiment.maxContinuous} 板${highBoardStocks ? `，核心高标代表：${highBoardStocks}` : ''}。`,
-  ].join('');
+    oneWordTop ? `核按钮集中在一字跌停梯队：${oneWordTop}。` : '',
+    data.tailThreeMin
+      ? `尾盘3分钟两市成交 ${(data.tailThreeMin.totalTailAmount / 1e8).toFixed(1)} 亿，占全天 ${data.tailThreeMin.totalRatioPct.toFixed(2)}%（${data.tailThreeMin.direction}）。`
+      : '',
+  ]
+    .filter(Boolean)
+    .join('');
 
   const themeAnalysis = [
     `从涨停池聚集度来看，资金重点围绕 ${themeNames} 展开博弈。`,
@@ -153,6 +165,24 @@ export async function generateAiReview(data) {
       amountDeltaYi: Number((data.breadth.amountDelta / 1e8).toFixed(1)),
     },
     sentiment: data.sentiment,
+    tailThreeMin: data.tailThreeMin
+      ? {
+          totalTailAmountYi: Number((data.tailThreeMin.totalTailAmount / 1e8).toFixed(2)),
+          totalRatioPct: data.tailThreeMin.totalRatioPct,
+          direction: data.tailThreeMin.direction,
+          signal: data.tailThreeMin.signal,
+        }
+      : undefined,
+    oneWordLimitDown: (data.limitDownPool || [])
+      .filter((s) => s.isOneWord)
+      .slice(0, 10)
+      .map((s) => ({
+        name: s.name,
+        code: s.code,
+        continuousDown: s.continuousDown,
+        reasonTag: s.reasonTag,
+        sealAmountWan: Math.round(s.sealAmount / 1e4),
+      })),
     topLimitUpLadder: data.limitUpPool
       .slice()
       .sort((a, b) => b.continuous - a.continuous || b.sealAmount - a.sealAmount)

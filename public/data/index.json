@@ -1,6 +1,6 @@
 {
   "latestDate": "2026-12-25",
-  "updatedAt": "2026-12-26T12:25:34.670Z",
+  "updatedAt": "2026-12-26T13:33:27.214Z",
   "availableDates": [
     "2026-12-25",
     "2026-12-24",
@@ -23,6 +23,7 @@
       "sentimentStage": "主升发酵",
       "limitUpCount": 50,
       "limitDownCount": 6,
+      "oneWordLimitDownCount": 2,
       "brokenCount": 42,
       "sealRate": 54.3,
       "maxContinuous": 6,
@@ -39,6 +40,7 @@
       "sentimentStage": "震荡分化",
       "limitUpCount": 40,
       "limitDownCount": 31,
+      "oneWordLimitDownCount": 2,
       "brokenCount": 28,
       "sealRate": 58.8,
       "maxContinuous": 3,
@@ -55,6 +57,7 @@
       "sentimentStage": "震荡分化",
       "limitUpCount": 32,
       "limitDownCount": 25,
+      "oneWordLimitDownCount": 3,
       "brokenCount": 21,
       "sealRate": 60.4,
       "maxContinuous": 3,
@@ -71,6 +74,7 @@
       "sentimentStage": "情绪回暖",
       "limitUpCount": 48,
       "limitDownCount": 8,
+      "oneWordLimitDownCount": 3,
       "brokenCount": 27,
       "sealRate": 64,
       "maxContinuous": 4,
@@ -87,6 +91,7 @@
       "sentimentStage": "情绪回暖",
       "limitUpCount": 50,
       "limitDownCount": 12,
+      "oneWordLimitDownCount": 2,
       "brokenCount": 17,
       "sealRate": 74.6,
       "maxContinuous": 3,
@@ -99,16 +104,18 @@
       "shClose": 3624.26,
       "shChangePct": 0.12,
       "totalAmountYi": 13598.9,
-      "sentimentScore": 78,
+      "sentimentScore": 77,
       "sentimentStage": "主升发酵",
       "limitUpCount": 86,
       "limitDownCount": 10,
+      "oneWordLimitDownCount": 7,
       "brokenCount": 31,
       "sealRate": 73.5,
       "maxContinuous": 4,
       "prevLimitUpPremium": 2.71,
       "upCount": 0,
-      "downCount": 0
+      "downCount": 0,
+      "tailThreeMinRatioPct": 1.17
     },
     {
       "date": "2026-12-22",
@@ -119,12 +126,14 @@
       "sentimentStage": "震荡分化",
       "limitUpCount": 32,
       "limitDownCount": 22,
+      "oneWordLimitDownCount": 5,
       "brokenCount": 28,
       "sealRate": 53.3,
       "maxContinuous": 4,
       "prevLimitUpPremium": -0.37,
       "upCount": 0,
-      "downCount": 0
+      "downCount": 0,
+      "tailThreeMinRatioPct": 1.14
     },
     {
       "date": "2026-12-23",
@@ -135,28 +144,32 @@
       "sentimentStage": "震荡分化",
       "limitUpCount": 32,
       "limitDownCount": 24,
+      "oneWordLimitDownCount": 5,
       "brokenCount": 18,
       "sealRate": 64,
       "maxContinuous": 5,
       "prevLimitUpPremium": 0.84,
       "upCount": 0,
-      "downCount": 0
+      "downCount": 0,
+      "tailThreeMinRatioPct": 1.16
     },
     {
       "date": "2026-12-24",
       "shClose": 3583.72,
       "shChangePct": 0.14,
       "totalAmountYi": 11982.7,
-      "sentimentScore": 66,
+      "sentimentScore": 68,
       "sentimentStage": "情绪回暖",
       "limitUpCount": 62,
       "limitDownCount": 14,
+      "oneWordLimitDownCount": 8,
       "brokenCount": 23,
       "sealRate": 72.9,
       "maxContinuous": 3,
       "prevLimitUpPremium": 1.17,
       "upCount": 0,
-      "downCount": 0
+      "downCount": 0,
+      "tailThreeMinRatioPct": 1.28
     },
     {
       "date": "2026-12-25",
@@ -167,12 +180,14 @@
       "sentimentStage": "高位退潮",
       "limitUpCount": 24,
       "limitDownCount": 66,
+      "oneWordLimitDownCount": 10,
       "brokenCount": 15,
       "sealRate": 61.5,
       "maxContinuous": 4,
       "prevLimitUpPremium": -2.06,
       "upCount": 747,
-      "downCount": 4846
+      "downCount": 4846,
+      "tailThreeMinRatioPct": 1.06
     }
   ]
 }

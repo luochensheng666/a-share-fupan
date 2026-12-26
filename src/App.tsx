@@ -210,8 +210,13 @@ export default function App() {
       '## 一、大盘核心指标',
       `- **上证指数**：${sh?.close.toFixed(2)} (${formatPct(sh?.changePct ?? 0)})`,
       `- **沪深两市成交额**：${formatAmount(dayData.breadth.totalAmount)}（较昨日 ${dayData.breadth.amountDelta >= 0 ? '放量' : '缩量'} ${formatAmount(Math.abs(dayData.breadth.amountDelta))}）`,
+      ...(dayData.tailThreeMin
+        ? [
+            `- **尾盘 3 分钟占全天成交比**：${dayData.tailThreeMin.totalRatioPct.toFixed(2)}%（成交 ${formatAmount(dayData.tailThreeMin.totalTailAmount)} · ${dayData.tailThreeMin.direction}）`,
+          ]
+        : []),
       `- **短线情绪温度**：${dayData.sentiment.score} 分（${dayData.sentiment.stage}）`,
-      `- **涨停 / 跌停 / 炸板**：${dayData.sentiment.limitUpCount} / ${dayData.sentiment.limitDownCount} / ${dayData.sentiment.brokenCount}（封板率 ${dayData.sentiment.sealRate}%）`,
+      `- **涨停 / 跌停 / 炸板**：${dayData.sentiment.limitUpCount} / ${dayData.sentiment.limitDownCount}（一字跌停 ${dayData.limitDownPool.filter((s) => s.isOneWord).length} 家） / ${dayData.sentiment.brokenCount}（封板率 ${dayData.sentiment.sealRate}%）`,
       `- **连板高度 / 昨涨停溢价**：${dayData.sentiment.maxContinuous}板 / ${formatPct(dayData.sentiment.prevLimitUpPremium)}`,
       '',
       '## 二、高标连板天梯',
@@ -220,7 +225,17 @@ export default function App() {
         .sort((a, b) => b.continuous - a.continuous)
         .map((s) => `- **${s.continuous}板** ${s.name} (${s.code}) · ${s.industry} · 首封 ${s.firstSealTime.slice(0, 5)} · 封单 ${formatAmount(s.sealAmount)}`),
       '',
-      '## 三、AI 复盘结论',
+      '## 三、一字跌停核按钮监控',
+      ...(dayData.limitDownPool.filter((s) => s.isOneWord).length > 0
+        ? dayData.limitDownPool
+            .filter((s) => s.isOneWord)
+            .map(
+              (s) =>
+                `- **${s.continuousDown}连跌停** ${s.name} (${s.code}) · 封单 ${formatAmount(s.sealAmount)} · 原因：**${s.reasonTag || '一字跌停'}**（${s.reasonDetail || ''}）`
+            )
+        : ['- 当日无一字跌停个股']),
+      '',
+      '## 四、AI 复盘结论',
       `- **大盘与量能**：${dayData.aiReview.marketSummary}`,
       `- **情绪与梯队**：${dayData.aiReview.sentimentAnalysis}`,
       `- **主线与资金**：${dayData.aiReview.themeAnalysis}`,
@@ -311,7 +326,7 @@ export default function App() {
 
             {dayData && (
               <>
-                <MarketOverview data={dayData} />
+                <MarketOverview data={dayData} trends={indexData?.trends || []} />
                 <SentimentPanel
                   data={dayData}
                   trends={indexData?.trends || []}

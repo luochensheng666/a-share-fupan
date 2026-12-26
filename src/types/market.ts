@@ -28,6 +28,7 @@ export interface SentimentMetrics {
   stageColor: 'emerald' | 'teal' | 'amber' | 'orange' | 'rose' | 'red' | 'slate';
   limitUpCount: number;
   limitDownCount: number;
+  oneWordLimitDownCount?: number;
   brokenCount: number;
   sealRate: number;
   maxContinuous: number;
@@ -79,6 +80,11 @@ export interface LimitDownStock {
   continuousDown: number;
   openTimes: number;
   industry: string;
+  isOneWord?: boolean;
+  lastSealTime?: string;
+  reasonTag?: string;
+  reasonDetail?: string;
+  announcementUrl?: string;
 }
 
 export interface SectorTheme {
@@ -123,12 +129,32 @@ export interface AiReviewSection {
   riskAlerts: string[];
 }
 
+export interface TailThreeMinIndexItem {
+  code: string;
+  name: string;
+  tailAmount: number;    // 尾盘3分钟成交额（元）
+  totalAmount: number;   // 全天成交额（元）
+  ratioPct: number;      // 占全天成交额比例 %
+  tailMovePct: number;   // 14:57 -> 15:00 涨跌变动 %
+}
+
+export interface TailThreeMinStats {
+  totalTailAmount: number;   // 沪深两市尾盘3分钟合计成交额（元）
+  totalDayAmount: number;    // 沪深两市全天合计成交额（元）
+  totalRatioPct: number;     // 沪深两市尾盘3分钟占比 %
+  deltaRatioPct: number;     // 较前一日占比变化（百分点）
+  direction: '抢筹拉升' | '砸盘压尾' | '平稳收官';
+  signal: '显著异动' | '小幅活跃' | '常规水平';
+  indices: TailThreeMinIndexItem[];
+}
+
 export interface DailyReviewData {
   date: string;
   updatedAt: string;
   isHistoricalOnly?: boolean;
   indices: IndexQuote[];
   breadth: MarketBreadth;
+  tailThreeMin?: TailThreeMinStats;
   sentiment: SentimentMetrics;
   limitUpPool: LimitUpStock[];
   brokenPool: BrokenStock[];
@@ -151,12 +177,14 @@ export interface TrendPoint {
   sentimentStage: string;
   limitUpCount: number;
   limitDownCount: number;
+  oneWordLimitDownCount?: number;
   brokenCount: number;
   sealRate: number;
   maxContinuous: number;
   prevLimitUpPremium: number;
   upCount: number;
   downCount: number;
+  tailThreeMinRatioPct?: number;
 }
 
 export interface ReviewIndexFile {

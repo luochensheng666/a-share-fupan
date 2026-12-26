@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "updatedAt": "2026-12-26T12:25:34.518Z",
+  "updatedAt": "2026-12-26T13:33:21.830Z",
   "isHistoricalOnly": true,
   "indices": [
     {
@@ -9,7 +9,7 @@
       "close": 3624.26,
       "change": 4.52,
       "changePct": 0.12,
-      "amount": 616421182608.3
+      "amount": 616421182608
     },
     {
       "code": "399001",
@@ -17,7 +17,7 @@
       "close": 10833.03,
       "change": 110.48,
       "changePct": 1.03,
-      "amount": 743466137038.47
+      "amount": 743466137038
     },
     {
       "code": "399006",
@@ -33,7 +33,7 @@
       "close": 1329.98,
       "change": -13.92,
       "changePct": -1.04,
-      "amount": 79436318669.6
+      "amount": 79436318669
     },
     {
       "code": "899050",
@@ -49,7 +49,7 @@
       "close": 3987.46,
       "change": -3.24,
       "changePct": -0.08,
-      "amount": 340187744478
+      "amount": 340187744478.5
     }
   ],
   "breadth": {
@@ -58,25 +58,68 @@
     "flat": 0,
     "total": 0,
     "upRatio": 0,
-    "totalAmount": 1359887319646.77,
-    "allAmount": 1368639224837.77,
-    "amountDelta": 13243842459.810059,
+    "totalAmount": 1359887319646,
+    "allAmount": 1368639224837,
+    "amountDelta": 13243842460,
     "amountDeltaPct": 0.98
   },
+  "tailThreeMin": {
+    "totalTailAmount": 15860720706,
+    "totalDayAmount": 1359887319218,
+    "totalRatioPct": 1.17,
+    "deltaRatioPct": 0,
+    "direction": "砸盘压尾",
+    "signal": "常规水平",
+    "indices": [
+      {
+        "code": "000001",
+        "name": "上证指数",
+        "tailAmount": 7088980162,
+        "totalAmount": 616421182002,
+        "ratioPct": 1.15,
+        "tailMovePct": -0.072
+      },
+      {
+        "code": "399001",
+        "name": "深证成指",
+        "tailAmount": 8771740544,
+        "totalAmount": 743466137216,
+        "ratioPct": 1.18,
+        "tailMovePct": -0.012
+      },
+      {
+        "code": "399006",
+        "name": "创业板指",
+        "tailAmount": 3990689064,
+        "totalAmount": 346559607944,
+        "ratioPct": 1.15,
+        "tailMovePct": -0.001
+      },
+      {
+        "code": "000300",
+        "name": "沪深300",
+        "tailAmount": 3983184594,
+        "totalAmount": 340187744530,
+        "ratioPct": 1.17,
+        "tailMovePct": -0.071
+      }
+    ]
+  },
   "sentiment": {
-    "score": 78,
+    "score": 77,
     "stage": "主升发酵",
     "stageColor": "rose",
     "limitUpCount": 86,
     "limitDownCount": 10,
+    "oneWordLimitDownCount": 7,
     "brokenCount": 31,
     "sealRate": 73.5,
     "maxContinuous": 4,
-    "continuousCount": 9,
+    "continuousCount": 7,
     "prevLimitUpCount": 50,
-    "promotionRate": 18,
+    "promotionRate": 14,
     "prevLimitUpPremium": 2.71,
-    "prevContinuousPremium": 6.01
+    "prevContinuousPremium": 0
   },
   "limitUpPool": [
     {
@@ -144,8 +187,8 @@
       "industry": "IT服务Ⅱ"
     },
     {
-      "code": "002724",
-      "name": "海洋王",
+      "code": "000796",
+      "name": "凯撒旅业",
       "price": 12.75,
       "changePct": 10.01,
       "turnoverRate": 18.93,
@@ -157,23 +200,7 @@
       "openTimes": 1,
       "continuous": 3,
       "boardStat": "3天3板",
-      "industry": "照明设备"
-    },
-    {
-      "code": "603578",
-      "name": "三星新材",
-      "price": 9.85,
-      "changePct": 10.06,
-      "turnoverRate": 11.73,
-      "amount": 200588380,
-      "floatMarketCap": 1776516765.2,
-      "sealAmount": 10868627,
-      "firstSealTime": "13:00:00",
-      "lastSealTime": "13:04:54",
-      "openTimes": 3,
-      "continuous": 3,
-      "boardStat": "3天3板",
-      "industry": "家电零部"
+      "industry": "旅游及景"
     },
     {
       "code": "000796",
@@ -206,22 +233,6 @@
       "continuous": 2,
       "boardStat": "9天5板",
       "industry": "旅游及景"
-    },
-    {
-      "code": "603360",
-      "name": "百傲化学",
-      "price": 13.13,
-      "changePct": 9.97,
-      "turnoverRate": 7.85,
-      "amount": 701409536,
-      "floatMarketCap": 9272716577.02,
-      "sealAmount": 48872643,
-      "firstSealTime": "10:16:50",
-      "lastSealTime": "10:16:50",
-      "openTimes": 0,
-      "continuous": 2,
-      "boardStat": "10天5板",
-      "industry": "农化制品"
     },
     {
       "code": "002482",
@@ -782,6 +793,38 @@
       "continuous": 1,
       "boardStat": "1天1板",
       "industry": "影视院线"
+    },
+    {
+      "code": "601595",
+      "name": "上海电影",
+      "price": 30.26,
+      "changePct": 10,
+      "turnoverRate": 3.71,
+      "amount": 487487696,
+      "floatMarketCap": 13562532000,
+      "sealAmount": 67428358,
+      "firstSealTime": "10:03:26",
+      "lastSealTime": "10:03:26",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "影视院线"
+    },
+    {
+      "code": "600165",
+      "name": "宁科生物",
+      "price": 2.6,
+      "changePct": 10.17,
+      "turnoverRate": 2.89,
+      "amount": 91631819,
+      "floatMarketCap": 3272726386.8,
+      "sealAmount": 25665463,
+      "firstSealTime": "10:03:49",
+      "lastSealTime": "10:03:49",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "化学制品"
     },
     {
       "code": "600165",
@@ -1841,19 +1884,12 @@
       "sealAmount": 1174398142,
       "continuousDown": 6,
       "openTimes": 0,
-      "industry": "房地产开"
-    },
-    {
-      "code": "605255",
-      "name": "天普股份",
-      "price": 41.72,
-      "changePct": -9.99,
-      "turnoverRate": 0.39,
-      "amount": 21811216,
-      "sealAmount": 249887113,
-      "continuousDown": 1,
-      "openTimes": 0,
-      "industry": "汽车零部"
+      "industry": "房地产开",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "面值/退市风险",
+      "reasonDetail": "2026-12-23 公告：关于公司股票将被终止上市暨停牌的风险提示公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000656/AN202612221832997402.html"
     },
     {
       "code": "600606",
@@ -1865,7 +1901,12 @@
       "sealAmount": 222271232,
       "continuousDown": 2,
       "openTimes": 0,
-      "industry": "房地产开"
+      "industry": "房地产开",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "面值退市承压",
+      "reasonDetail": "股价 0.88 元已逼近/低于 1 元面值退市红线；最新公告：绿地控股关于公司全资子公司债券展期的公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/600606/AN202612251833152394.html"
     },
     {
       "code": "002146",
@@ -1877,31 +1918,12 @@
       "sealAmount": 172764444,
       "continuousDown": 2,
       "openTimes": 0,
-      "industry": "房地产开"
-    },
-    {
-      "code": "301259",
-      "name": "艾布鲁",
-      "price": 9.97,
-      "changePct": -19.98,
-      "turnoverRate": 1.05,
-      "amount": 15207241,
-      "sealAmount": 148612760,
-      "continuousDown": 1,
-      "openTimes": 0,
-      "industry": "环境治理"
-    },
-    {
-      "code": "002289",
-      "name": "宇顺电子",
-      "price": 23.18,
-      "changePct": -10.02,
-      "turnoverRate": 1.18,
-      "amount": 74938622,
-      "sealAmount": 144531936,
-      "continuousDown": 1,
-      "openTimes": 0,
-      "industry": "通信服务"
+      "industry": "房地产开",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "面值/退市风险",
+      "reasonDetail": "2026-12-25 公告：关于公司股票存在可能因股价低于面值被终止上市的第五次风险提示公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002146/AN202612241833098524.html"
     },
     {
       "code": "002269",
@@ -1913,7 +1935,63 @@
       "sealAmount": 102298565,
       "continuousDown": 2,
       "openTimes": 0,
-      "industry": "服装家纺"
+      "industry": "服装家纺",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "面值/退市风险",
+      "reasonDetail": "2026-12-19 公告：关于公司股票存在可能因股价低于面值被终止上市的风险提示性公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002269/AN202612181832883027.html"
+    },
+    {
+      "code": "605255",
+      "name": "天普股份",
+      "price": 41.72,
+      "changePct": -9.99,
+      "turnoverRate": 0.39,
+      "amount": 21811216,
+      "sealAmount": 249887113,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "汽车零部",
+      "isOneWord": true,
+      "lastSealTime": "09:25:02",
+      "reasonTag": "立案/监管处罚",
+      "reasonDetail": "2026-12-19 公告：天普股份关于公司实际控制人收到行政监管措施决定书的公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/605255/AN202612181832883392.html"
+    },
+    {
+      "code": "301259",
+      "name": "艾布鲁",
+      "price": 9.97,
+      "changePct": -19.98,
+      "turnoverRate": 1.05,
+      "amount": 15207241,
+      "sealAmount": 148612760,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "环境治理",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "异动补跌/情绪退潮",
+      "reasonDetail": "2026-12-23 公告：股票交易异常波动公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/301259/AN202612231833045474.html"
+    },
+    {
+      "code": "002289",
+      "name": "宇顺电子",
+      "price": 23.18,
+      "changePct": -10.02,
+      "turnoverRate": 1.18,
+      "amount": 74938622,
+      "sealAmount": 144531936,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "通信服务",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "股权冻结/司法拍卖",
+      "reasonDetail": "2026-12-19 公告：关于持股5%以上股东的一致行动人所持部分股份将被司法拍卖的公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002289/AN202612181832881068.html"
     },
     {
       "code": "000926",
@@ -1925,7 +2003,12 @@
       "sealAmount": 52022799,
       "continuousDown": 3,
       "openTimes": 0,
-      "industry": "房地产开"
+      "industry": "房地产开",
+      "isOneWord": false,
+      "lastSealTime": "09:31:12",
+      "reasonTag": "面值/退市风险",
+      "reasonDetail": "2026-12-18 公告：关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000926/AN202612171832836387.html"
     },
     {
       "code": "003010",
@@ -1936,8 +2019,13 @@
       "amount": 158959235,
       "sealAmount": 34314592,
       "continuousDown": 1,
-      "openTimes": 6,
-      "industry": "互联网电"
+      "openTimes": 5,
+      "industry": "互联网电",
+      "isOneWord": false,
+      "lastSealTime": "09:52:45",
+      "reasonTag": "互联网电板块补跌",
+      "reasonDetail": "所属互联网电，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     },
     {
       "code": "603580",
@@ -1949,7 +2037,12 @@
       "sealAmount": 8052336,
       "continuousDown": 1,
       "openTimes": 5,
-      "industry": "塑料"
+      "industry": "塑料",
+      "isOneWord": false,
+      "lastSealTime": "15:00:00",
+      "reasonTag": "塑料板块补跌",
+      "reasonDetail": "所属塑料，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     }
   ],
   "sectorThemes": [
@@ -2014,13 +2107,13 @@
       ]
     },
     {
-      "name": "照明设备",
+      "name": "旅游及景",
       "count": 3,
       "maxContinuous": 3,
       "leaders": [
-        "海洋王(3板)",
-        "星光股份(1板)",
-        "联域股份(1板)"
+        "凯撒旅业(3板)",
+        "峨眉山Ａ(2板)",
+        "凯撒旅业(2板)"
       ]
     },
     {
@@ -2031,6 +2124,16 @@
         "广田集团(1板)",
         "罗曼股份(1板)",
         "科新发展(1板)"
+      ]
+    },
+    {
+      "name": "化学制品",
+      "count": 3,
+      "maxContinuous": 1,
+      "leaders": [
+        "鹿山新材(1板)",
+        "宁科生物(1板)",
+        "宁科生物(1板)"
       ]
     },
     {
@@ -2053,39 +2156,12 @@
       ]
     },
     {
-      "name": "旅游及景",
-      "count": 2,
-      "maxContinuous": 2,
-      "leaders": [
-        "峨眉山Ａ(2板)",
-        "凯撒旅业(2板)"
-      ]
-    },
-    {
-      "name": "农化制品",
-      "count": 2,
-      "maxContinuous": 2,
-      "leaders": [
-        "百傲化学(2板)",
-        "红太阳(1板)"
-      ]
-    },
-    {
       "name": "铁路公路",
       "count": 2,
       "maxContinuous": 1,
       "leaders": [
         "大众交通(1板)",
         "锦江在线(1板)"
-      ]
-    },
-    {
-      "name": "化学制品",
-      "count": 2,
-      "maxContinuous": 1,
-      "leaders": [
-        "鹿山新材(1板)",
-        "宁科生物(1板)"
       ]
     },
     {
@@ -2098,12 +2174,30 @@
       ]
     },
     {
+      "name": "照明设备",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "星光股份(1板)",
+        "联域股份(1板)"
+      ]
+    },
+    {
       "name": "电视广播",
       "count": 2,
       "maxContinuous": 1,
       "leaders": [
         "贵广网络(1板)",
         "天威视讯(1板)"
+      ]
+    },
+    {
+      "name": "影视院线",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "上海电影(1板)",
+        "上海电影(1板)"
       ]
     },
     {
@@ -2121,14 +2215,6 @@
       "maxContinuous": 3,
       "leaders": [
         "粤宏远Ａ(3板)"
-      ]
-    },
-    {
-      "name": "家电零部",
-      "count": 1,
-      "maxContinuous": 3,
-      "leaders": [
-        "三星新材(3板)"
       ]
     },
     {
@@ -2169,14 +2255,6 @@
       "maxContinuous": 1,
       "leaders": [
         "元创股份(1板)"
-      ]
-    },
-    {
-      "name": "影视院线",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "上海电影(1板)"
       ]
     },
     {
@@ -2276,6 +2354,14 @@
       ]
     },
     {
+      "name": "农化制品",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "红太阳(1板)"
+      ]
+    },
+    {
       "name": "物流",
       "count": 1,
       "maxContinuous": 1,
@@ -2308,10 +2394,10 @@
   "aiReview": {
     "mode": "rule",
     "model": "内置短线复盘规则引擎",
-    "generatedAt": "2026-12-26T12:25:34.518Z",
-    "headline": "2026-12-21 市场红盘震荡，情绪处于「主升发酵」(78分)，两市成交 13599 亿",
+    "generatedAt": "2026-12-26T13:33:21.830Z",
+    "headline": "2026-12-21 市场红盘震荡，情绪处于「主升发酵」(77分)，两市成交 13599 亿",
     "marketSummary": "上证指数报收 3624.26 点（+0.12%），创业板指 +1.15%。沪深两市全天成交 13599 亿元，较前一交易日小幅放量 132 亿。请结合涨停家数与封板率综合观察市场承接力度。",
-    "sentimentAnalysis": "短线情绪温度 78 分（主升发酵）：今日涨停 86 家、跌停 10 家、炸板 31 家，封板率 73.5%。昨日涨停今日整体溢价 +2.71%，连板晋级率 18.0%。当前最高连板高度为 4 板，核心高标代表：国光电器(4板)、海能达(3板)、粤宏远Ａ(3板)。",
+    "sentimentAnalysis": "短线情绪温度 77 分（主升发酵）：今日涨停 86 家、跌停 10 家（含一字跌停 7 家）、炸板 31 家，封板率 73.5%。昨日涨停今日整体溢价 +2.71%，连板晋级率 14.0%。当前最高连板高度为 4 板，核心高标代表：国光电器(4板)、海能达(3板)、粤宏远Ａ(3板)。核按钮集中在一字跌停梯队：金科股份(6连跌停·面值/退市风险)、绿地控股(2连跌停·面值退市承压)、荣盛发展(2连跌停·面值/退市风险)。尾盘3分钟两市成交 158.6 亿，占全天 1.17%（砸盘压尾）。",
     "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 软件开发(12板)、IT服务Ⅱ(8板)、计算机设(5板) 展开博弈。",
     "tomorrowOutlook": "短线情绪处于高潮亢奋期，盈亏比逐步向分歧倾斜。明日重点防范：① 一致性过高引发的盘中急杀或尾盘抢跑；② 后排跟风股掉队风险；③ 操作上以持筹去弱留强、兑现后排为主，只保留最强核心或等待分歧后的二次回封机会。",
     "riskAlerts": [

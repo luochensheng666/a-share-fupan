@@ -1,16 +1,20 @@
-import { ArrowDownRight, ArrowUpRight, BarChart3, Flame } from 'lucide-react';
-import type { DailyReviewData } from '../types/market';
+import { ArrowDownRight, ArrowUpRight, BarChart3, Clock3, Flame } from 'lucide-react';
+import type { DailyReviewData, TrendPoint } from '../types/market';
 import { formatAmount, formatAmountShortYi, formatPct, pctBgBadge, pctColor } from '../utils/format';
 
 interface MarketOverviewProps {
   data: DailyReviewData;
+  trends?: TrendPoint[];
 }
 
-export function MarketOverview({ data }: MarketOverviewProps) {
-  const { indices, breadth } = data;
+export function MarketOverview({ data, trends = [] }: MarketOverviewProps) {
+  const { indices, breadth, tailThreeMin } = data;
   const upPct = breadth.total > 0 ? (breadth.up / breadth.total) * 100 : 0;
   const flatPct = breadth.total > 0 ? (breadth.flat / breadth.total) * 100 : 0;
   const downPct = breadth.total > 0 ? (breadth.down / breadth.total) * 100 : 0;
+
+  const recentTailTrends = trends.filter((t) => typeof t.tailThreeMinRatioPct === 'number').slice(-5);
+  const maxTailRatio = Math.max(1.8, ...recentTailTrends.map((t) => t.tailThreeMinRatioPct || 0));
 
   return (
     <section className="space-y-3">
@@ -68,7 +72,7 @@ export function MarketOverview({ data }: MarketOverviewProps) {
         {/* 量能面板 */}
         <div className="terminal-card flex flex-wrap items-center justify-between gap-4 rounded-xl px-4 py-3 lg:col-span-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/25">
+            <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-amber-500/25 bg-amber-500/10 text-amber-400">
               <BarChart3 className="h-5 w-5" />
             </div>
             <div>
@@ -138,6 +142,125 @@ export function MarketOverview({ data }: MarketOverviewProps) {
           )}
         </div>
       </div>
+
+      {/* 尾盘 3 分钟（14:57~15:00 收盘集合竞价）成交占全天比例监控 */}
+      {tailThreeMin && (
+        <div className="terminal-card rounded-xl px-4 py-3.5">
+          <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
+            {/* 左：两市尾盘 3 分钟总占比与方向 */}
+            <div className="flex items-center justify-between gap-3 lg:col-span-4 lg:border-r lg:border-slate-800/80 lg:pr-4">
+              <div className="flex items-center gap-3">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 text-sky-400">
+                  <Clock3 className="h-5 w-5" />
+                </div>
+                <div>
+                  <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
+                    <span>尾盘3分钟占全天成交比</span>
+                    <span
+                      className={`rounded border px-1.5 py-0.2 text-[10px] font-semibold ${
+                        tailThreeMin.signal === '显著异动'
+                          ? 'border-rose-500/45 bg-rose-500/20 text-rose-300'
+                          : tailThreeMin.signal === '小幅活跃'
+                            ? 'border-amber-500/40 bg-amber-500/15 text-amber-300'
+                            : 'border-slate-700 bg-slate-800 text-slate-300'
+                      }`}
+                    >
+                      {tailThreeMin.signal}
+                    </span>
+                  </div>
+                  <div className="mt-0.5 flex items-baseline gap-2 tabular-nums">
+                    <span className="text-2xl font-extrabold text-sky-300">
+                      {tailThreeMin.totalRatioPct.toFixed(2)}%
+                    </span>
+                    <span className="text-xs text-slate-300">
+                      {formatAmount(tailThreeMin.totalTailAmount)}
+                    </span>
+                    {tailThreeMin.deltaRatioPct !== 0 && (
+                      <span className={`text-[11px] font-medium ${pctColor(tailThreeMin.deltaRatioPct)}`}>
+                        较昨 {tailThreeMin.deltaRatioPct > 0 ? '+' : ''}
+                        {tailThreeMin.deltaRatioPct.toFixed(2)}%
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              <span
+                className={`shrink-0 rounded-lg border px-2.5 py-1 text-xs font-semibold ${
+                  tailThreeMin.direction === '抢筹拉升'
+                    ? 'border-[#ff4d5a]/40 bg-[#ff4d5a]/15 text-[#ff5c68]'
+                    : tailThreeMin.direction === '砸盘压尾'
+                      ? 'border-[#16c784]/40 bg-[#16c784]/15 text-[#22d393]'
+                      : 'border-slate-700 bg-slate-800/80 text-slate-300'
+                }`}
+              >
+                {tailThreeMin.direction}
+              </span>
+            </div>
+
+            {/* 中：4 大核心指数尾盘 3 分钟明细 */}
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:col-span-5">
+              {tailThreeMin.indices.map((item) => (
+                <div
+                  key={item.code}
+                  className="rounded-lg border border-slate-800/90 bg-slate-900/65 px-2.5 py-1.5 tabular-nums"
+                >
+                  <div className="flex items-center justify-between text-[10px] text-slate-400">
+                    <span>{item.name}</span>
+                    <span className={pctColor(item.tailMovePct)}>
+                      {item.tailMovePct > 0 ? '+' : ''}
+                      {item.tailMovePct.toFixed(2)}%
+                    </span>
+                  </div>
+                  <div className="mt-0.5 flex items-baseline justify-between">
+                    <span className="text-sm font-bold text-slate-100">{item.ratioPct.toFixed(2)}%</span>
+                    <span className="text-[10px] text-slate-400">{formatAmount(item.tailAmount)}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* 右：近 5 日尾盘 3 分钟占比迷你柱状对比 */}
+            <div className="lg:col-span-3 lg:border-l lg:border-slate-800/80 lg:pl-4">
+              <div className="mb-1.5 flex items-center justify-between text-[10px] text-slate-400">
+                <span>近 5 日尾盘3分钟占比趋势</span>
+                <span>14:57~15:00</span>
+              </div>
+              {recentTailTrends.length > 0 ? (
+                <div className="flex h-12 items-end gap-2">
+                  {recentTailTrends.map((t) => {
+                    const ratio = t.tailThreeMinRatioPct || 0;
+                    const heightPct = Math.max(18, Math.min(100, Math.round((ratio / maxTailRatio) * 100)));
+                    const active = t.date === data.date;
+                    return (
+                      <div key={t.date} className="flex flex-1 flex-col items-center gap-0.5 tabular-nums">
+                        <span className={`text-[9px] font-semibold ${active ? 'text-sky-300' : 'text-slate-400'}`}>
+                          {ratio.toFixed(2)}%
+                        </span>
+                        <div className="flex h-6 w-full items-end rounded bg-slate-800/70 p-0.5">
+                          <div
+                            style={{ height: `${heightPct}%` }}
+                            className={`w-full rounded-sm ${
+                              active
+                                ? 'bg-gradient-to-t from-sky-500 to-cyan-300'
+                                : ratio >= 2.0
+                                  ? 'bg-rose-500/70'
+                                  : 'bg-slate-600/80'
+                            }`}
+                          />
+                        </div>
+                        <span className="text-[9px] text-slate-500">{t.date.slice(5)}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="text-[11px] text-slate-500">持续归档中...</div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

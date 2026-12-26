@@ -221,20 +221,158 @@ async function fetchLimitPools(dateCompact) {
     industry: String(item.hybk || '其他'),
   }));
 
-  const limitDownPool = (dtJson?.data?.pool || []).map((item) => ({
-    code: String(item.c || ''),
-    name: String(item.n || ''),
-    price: Number((num(item.p) / 1000).toFixed(2)),
-    changePct: Number(num(item.zdp).toFixed(2)),
-    turnoverRate: Number(num(item.hs).toFixed(2)),
-    amount: num(item.amount),
-    sealAmount: num(item.fund),
-    continuousDown: Math.max(1, num(item.days, 1)),
-    openTimes: num(item.oc),
-    industry: String(item.hybk || '其他'),
-  }));
+  const limitDownPool = (dtJson?.data?.pool || []).map((item) => {
+    const lbtNum = num(item.lbt, 150000);
+    const oc = num(item.oc);
+    const hs = num(item.hs);
+    // 集合竞价即封死跌停且全天0次开板，或极低换手全天无开板
+    const isOneWord = (lbtNum > 0 && lbtNum <= 93005 && oc === 0) || (oc === 0 && hs < 0.3);
+    return {
+      code: String(item.c || ''),
+      name: String(item.n || ''),
+      price: Number((num(item.p) / 1000).toFixed(2)),
+      changePct: Number(num(item.zdp).toFixed(2)),
+      turnoverRate: Number(hs.toFixed(2)),
+      amount: num(item.amount),
+      sealAmount: num(item.fund),
+      continuousDown: Math.max(1, num(item.days, 1)),
+      openTimes: oc,
+      industry: String(item.hybk || '其他'),
+      isOneWord,
+      lastSealTime: formatSealTime(lbtNum),
+      reasonTag: '',
+      reasonDetail: '',
+      announcementUrl: '',
+    };
+  });
 
   return { limitUpPool, brokenPool, limitDownPool };
+}
+
+/**
+ * 结合最新日实时振幅(f7===0) 二次精准校验一字跌停，并从东方财富官方公告接口自动归因跌停原因
+ */
+const DOWN_REASON_RULES = [
+  [/行政处罚|立案调查|证监会立案|涉嫌违法违规|行政监管措施|监管函|警示函|留置|刑拘|失联/, '立案/监管处罚'],
+  [/低于面值|低于1元|终止上市|退市风险|强制退市|实施退市风险警示|实施\*ST|实施ST/, '面值/退市风险'],
+  [/募集资金.*冻结|专户被冻结|银行账户.*冻结|停产|停工|安全事故/, '账户冻结/经营异常'],
+  [/司法拍卖|轮候冻结|股份.*冻结|债务违约|逾期债务|债务事项|破产重整|重整/, '股权冻结/司法拍卖'],
+  [/诉讼事项|重大诉讼|仲裁进展|重大仲裁|对外担保.*逾期|违规担保/, '诉讼/仲裁/担保风险'],
+  [/业绩预亏|由盈转亏|大幅预降|净利润亏损|商誉减值|终止.*重组|终止.*收购|拟减持|清仓减持/, '业绩/重组/减持利空'],
+];
+
+async function fetchStockAnnouncements(code) {
+  const url = `https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=6&page_index=1&ann_type=A&stock_list=${code}`;
+  const json = await fetchJson(url, 2);
+  return (json?.data?.list || []).map((a) => ({
+    date: String(a.notice_date || '').slice(0, 10),
+    title: String(a.title || '').trim(),
+    artCode: String(a.art_code || ''),
+  }));
+}
+
+function inferLimitDownReason(stock, announcements) {
+  // 1. 优先匹配近 20 天内的核心利空官方公告
+  for (const [re, tag] of DOWN_REASON_RULES) {
+    const hit = announcements.find((a) => re.test(a.title));
+    if (hit) {
+      const cleanTitle = hit.title.replace(/^[^:：]+[:：]/, '').trim();
+      return {
+        reasonTag: tag,
+        reasonDetail: `${hit.date} 公告：${cleanTitle}`,
+        announcementUrl: hit.artCode ? `https://data.eastmoney.com/notices/detail/${stock.code}/${hit.artCode}.html` : '',
+      };
+    }
+  }
+
+  // 2. 股价处于 1 元面值退市红线附近（A股非ST/ST面值退市规则）
+  if (stock.price > 0 && stock.price <= 1.05) {
+    const latest = announcements[0];
+    return {
+      reasonTag: '面值退市承压',
+      reasonDetail: `股价 ${stock.price.toFixed(2)} 元已逼近/低于 1 元面值退市红线${latest ? `；最新公告：${latest.title.replace(/^[^:：]+[:：]/, '')}` : ''}`,
+      announcementUrl: latest?.artCode ? `https://data.eastmoney.com/notices/detail/${stock.code}/${latest.artCode}.html` : '',
+    };
+  }
+
+  // 3. ST / *ST 风险股
+  if (/^\*?ST/i.test(stock.name)) {
+    const latest = announcements[0];
+    return {
+      reasonTag: 'ST风险承压',
+      reasonDetail: latest ? `${latest.date} 公告：${latest.title.replace(/^[^:：]+[:：]/, '')}` : 'ST 板块风险出清/资金回避',
+      announcementUrl: latest?.artCode ? `https://data.eastmoney.com/notices/detail/${stock.code}/${latest.artCode}.html` : '',
+    };
+  }
+
+  // 4. 异动公告或纯情绪/板块核按钮补跌
+  const abnormal = announcements.find((a) => /异常波动|风险提示|核查/.test(a.title));
+  if (abnormal) {
+    return {
+      reasonTag: stock.continuousDown >= 2 ? '连跌异动/高位核按钮' : '异动补跌/情绪退潮',
+      reasonDetail: `${abnormal.date} 公告：${abnormal.title.replace(/^[^:：]+[:：]/, '')}`,
+      announcementUrl: abnormal.artCode ? `https://data.eastmoney.com/notices/detail/${stock.code}/${abnormal.artCode}.html` : '',
+    };
+  }
+
+  const fallback = announcements[0];
+  return {
+    reasonTag: stock.isOneWord ? '一字核按钮/资金踩踏' : `${stock.industry}板块补跌`,
+    reasonDetail: fallback
+      ? `所属${stock.industry}；近期公告(${fallback.date})：${fallback.title.replace(/^[^:：]+[:：]/, '')}`
+      : `所属${stock.industry}，受市场短线情绪退潮及资金踩踏影响封死跌停`,
+    announcementUrl: fallback?.artCode ? `https://data.eastmoney.com/notices/detail/${stock.code}/${fallback.artCode}.html` : '',
+  };
+}
+
+async function enrichLimitDownReasons(limitDownPool, isLatest) {
+  if (!limitDownPool.length) return limitDownPool;
+
+  // 最新交易日通过 ulist 批量核对振幅 f7===0，精准补充识别尾盘偶有微小撮合但全天一字无振幅的个股
+  if (isLatest) {
+    const secids = limitDownPool
+      .slice(0, 80)
+      .map((s) => `${s.code.startsWith('6') ? 1 : 0}.${s.code}`)
+      .join(',');
+    const q = await fetchJson(
+      `https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f2,f7,f12,f15,f16,f17&secids=${secids}`,
+      2
+    );
+    const quoteMap = new Map((q?.data?.diff || []).map((x) => [String(x.f12), x]));
+    for (const s of limitDownPool) {
+      const rt = quoteMap.get(s.code);
+      if (rt && (num(rt.f7, -1) === 0 || (num(rt.f15) > 0 && num(rt.f15) === num(rt.f16) && num(rt.f17) === num(rt.f2)))) {
+        s.isOneWord = true;
+      }
+    }
+  }
+
+  // 排序：一字跌停优先 -> 连续跌停天数降序 -> 跌停封单额降序
+  limitDownPool.sort(
+    (a, b) => Number(b.isOneWord) - Number(a.isOneWord) || b.continuousDown - a.continuousDown || b.sealAmount - a.sealAmount
+  );
+
+  // 为所有一字跌停股及连续跌停 >= 2 天的标的拉取官方公告进行精准原因归因（最多 25 只，防止请求过长）
+  const targets = limitDownPool.filter((s) => s.isOneWord || s.continuousDown >= 2).slice(0, 25);
+  for (const s of targets) {
+    const anns = await fetchStockAnnouncements(s.code);
+    const inferred = inferLimitDownReason(s, anns);
+    s.reasonTag = inferred.reasonTag;
+    s.reasonDetail = inferred.reasonDetail;
+    s.announcementUrl = inferred.announcementUrl;
+    await new Promise((r) => setTimeout(r, 60));
+  }
+
+  // 其余普通首板跌停给简洁行业/面值基础归因
+  for (const s of limitDownPool) {
+    if (!s.reasonTag) {
+      const inferred = inferLimitDownReason(s, []);
+      s.reasonTag = inferred.reasonTag;
+      s.reasonDetail = inferred.reasonDetail;
+    }
+  }
+
+  return limitDownPool;
 }
 
 /**
@@ -298,6 +436,92 @@ async function fetchSectorAndFlows() {
 }
 
 /**
+ * 拉取 4 大核心指数近 5 日分钟级分时，精准统计每日尾盘 3 分钟（14:57~15:00 收盘集合竞价）成交额及占全天比例
+ * 返回 Map<YYYY-MM-DD, TailThreeMinStats>
+ */
+async function fetchTailThreeMinStats() {
+  const targets = [
+    { secid: '1.000001', code: '000001', name: '上证指数' },
+    { secid: '0.399001', code: '399001', name: '深证成指' },
+    { secid: '0.399006', code: '399006', name: '创业板指' },
+    { secid: '1.000300', code: '000300', name: '沪深300' },
+  ];
+
+  // date -> Map<code, item>
+  const perDate = new Map();
+
+  for (const t of targets) {
+    const url = `https://push2his.eastmoney.com/api/qt/stock/trends2/get?fields1=f1,f2,f3,f4,f5,f6,f7,f8&fields2=f51,f52,f53,f54,f55,f56,f57,f58&ndays=5&secid=${t.secid}`;
+    const json = await fetchJson(url, 2);
+    const rows = json?.data?.trends || [];
+
+    const byDate = new Map();
+    for (const row of rows) {
+      const p = row.split(',');
+      const dt = p[0] || '';
+      const date = dt.slice(0, 10);
+      const time = dt.slice(11, 16);
+      const close = num(p[2]);
+      const amount = num(p[6]);
+      if (!date) continue;
+      if (!byDate.has(date)) byDate.set(date, { total: 0, tail: 0, p1457: 0, p1500: 0 });
+      const g = byDate.get(date);
+      g.total += amount;
+      if (time === '14:57') g.p1457 = close;
+      if (time === '14:58' || time === '14:59' || time === '15:00') g.tail += amount;
+      if (time === '15:00') g.p1500 = close;
+    }
+
+    for (const [date, g] of byDate.entries()) {
+      if (g.total <= 0) continue;
+      if (!perDate.has(date)) perDate.set(date, []);
+      perDate.get(date).push({
+        code: t.code,
+        name: t.name,
+        tailAmount: Math.round(g.tail),
+        totalAmount: Math.round(g.total),
+        ratioPct: Number(((g.tail / g.total) * 100).toFixed(2)),
+        tailMovePct: g.p1457 > 0 ? Number((((g.p1500 - g.p1457) / g.p1457) * 100).toFixed(3)) : 0,
+      });
+    }
+    await new Promise((r) => setTimeout(r, 100));
+  }
+
+  const dates = Array.from(perDate.keys()).sort();
+  const result = new Map();
+  let prevRatio = null;
+
+  for (const date of dates) {
+    const items = perDate.get(date) || [];
+    const sh = items.find((i) => i.code === '000001');
+    const sz = items.find((i) => i.code === '399001');
+    if (!sh || !sz) continue;
+
+    const totalTailAmount = sh.tailAmount + sz.tailAmount;
+    const totalDayAmount = sh.totalAmount + sz.totalAmount;
+    const totalRatioPct = totalDayAmount > 0 ? Number(((totalTailAmount / totalDayAmount) * 100).toFixed(2)) : 0;
+    const deltaRatioPct = prevRatio !== null ? Number((totalRatioPct - prevRatio).toFixed(2)) : 0;
+
+    const avgMove = (sh.tailMovePct + sz.tailMovePct) / 2;
+    const direction = avgMove >= 0.03 ? '抢筹拉升' : avgMove <= -0.03 ? '砸盘压尾' : '平稳收官';
+    const signal = totalRatioPct >= 2.2 ? '显著异动' : totalRatioPct >= 1.5 ? '小幅活跃' : '常规水平';
+
+    result.set(date, {
+      totalTailAmount,
+      totalDayAmount,
+      totalRatioPct,
+      deltaRatioPct,
+      direction,
+      signal,
+      indices: items,
+    });
+    prevRatio = totalRatioPct;
+  }
+
+  return result;
+}
+
+/**
  * 聚合涨停池的题材/行业分布
  */
 function aggregateSectorThemes(limitUpPool) {
@@ -340,6 +564,7 @@ function computeSentiment({
   const limitUpCount = limitUpPool.length;
   const brokenCount = brokenPool.length;
   const limitDownCount = limitDownPool.length;
+  const oneWordLimitDownCount = limitDownPool.filter((s) => s.isOneWord).length;
   const sealRate =
     limitUpCount + brokenCount > 0 ? Number(((limitUpCount / (limitUpCount + brokenCount)) * 100).toFixed(1)) : 0;
 
@@ -391,6 +616,7 @@ function computeSentiment({
     stageColor,
     limitUpCount,
     limitDownCount,
+    oneWordLimitDownCount,
     brokenCount,
     sealRate,
     maxContinuous,
@@ -443,10 +669,11 @@ async function main() {
   const targetDates = shDates.slice(-backfillDays);
   console.log(`[复盘抓取] 最新交易日: ${latestTradeDate}，本次目标日期: ${targetDates.join(', ')}`);
 
-  // 2. 拉取最新交易日的实时指数涨跌家数与板块/资金流快照
-  const [realtimeQuotes, sectorFlows] = await Promise.all([
+  // 2. 拉取最新交易日的实时指数涨跌家数、板块/资金流快照及近 5 日尾盘 3 分钟占比
+  const [realtimeQuotes, sectorFlows, tailThreeMinMap] = await Promise.all([
     fetchLatestRealtimeQuotes(),
     fetchSectorAndFlows(),
+    fetchTailThreeMinStats(),
   ]);
 
   // 预先抓一份再前一日的涨停家数，用于计算最早目标日的连板晋级率
@@ -475,6 +702,9 @@ async function main() {
       prevDayLimitUpCount = existing.limitUpPool?.length || prevDayLimitUpCount;
       continue;
     }
+
+    // 精准判定一字跌停并抓取官方公告自动归因跌停原因
+    await enrichLimitDownReasons(pools.limitDownPool, isLatest);
 
     // 组装核心指数
     const indices = CORE_INDICES.map((meta) => {
@@ -564,6 +794,7 @@ async function main() {
       isHistoricalOnly: !isLatest && !(existing?.topIndustries?.length > 0),
       indices,
       breadth,
+      tailThreeMin: tailThreeMinMap.get(date) || existing?.tailThreeMin || undefined,
       sentiment,
       limitUpPool: pools.limitUpPool,
       brokenPool: pools.brokenPool,
@@ -615,12 +846,14 @@ async function main() {
       sentimentStage: item.sentiment?.stage ?? '震荡分化',
       limitUpCount: item.sentiment?.limitUpCount ?? 0,
       limitDownCount: item.sentiment?.limitDownCount ?? 0,
+      oneWordLimitDownCount: item.sentiment?.oneWordLimitDownCount ?? (item.limitDownPool || []).filter((s) => s.isOneWord).length,
       brokenCount: item.sentiment?.brokenCount ?? 0,
       sealRate: item.sentiment?.sealRate ?? 0,
       maxContinuous: item.sentiment?.maxContinuous ?? 0,
       prevLimitUpPremium: item.sentiment?.prevLimitUpPremium ?? 0,
       upCount: item.breadth?.up ?? 0,
       downCount: item.breadth?.down ?? 0,
+      tailThreeMinRatioPct: item.tailThreeMin?.totalRatioPct,
     });
   }
 

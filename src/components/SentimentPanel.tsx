@@ -196,9 +196,17 @@ export function SentimentPanel({ data, trends, onSelectDate }: SentimentPanelPro
     };
   }, [trends, data.date, onSelectDate]);
 
+  const oneWordDownCount =
+    sentiment.oneWordLimitDownCount ?? data.limitDownPool.filter((s) => s.isOneWord).length;
+
   const metrics = [
     { label: '涨停家数', value: `${sentiment.limitUpCount}`, sub: `连板 ${sentiment.continuousCount} 家`, color: 'text-[#ff4d5a]' },
-    { label: '跌停家数', value: `${sentiment.limitDownCount}`, sub: sentiment.limitDownCount >= 20 ? '恐慌扩散' : '风险可控', color: 'text-[#16c784]' },
+    {
+      label: '跌停家数',
+      value: `${sentiment.limitDownCount}`,
+      sub: oneWordDownCount > 0 ? `含一字跌停 ${oneWordDownCount} 家` : sentiment.limitDownCount >= 20 ? '恐慌扩散' : '风险可控',
+      color: 'text-[#16c784]',
+    },
     { label: '炸板 / 封板率', value: `${sentiment.sealRate.toFixed(1)}%`, sub: `炸板 ${sentiment.brokenCount} 家`, color: sentiment.sealRate >= 70 ? 'text-amber-300' : 'text-slate-200' },
     { label: '连板高度', value: `${sentiment.maxContinuous} 板`, sub: `晋级率 ${sentiment.promotionRate.toFixed(1)}%`, color: 'text-rose-300' },
     { label: '昨涨停溢价', value: formatPct(sentiment.prevLimitUpPremium), sub: 'BK0815 今日表现', color: pctColor(sentiment.prevLimitUpPremium) },

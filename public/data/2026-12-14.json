@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updatedAt": "2026-12-26T12:25:34.378Z",
+  "updatedAt": "2026-12-26T13:33:16.886Z",
   "isHistoricalOnly": true,
   "indices": [
     {
@@ -9,7 +9,7 @@
       "close": 3632.59,
       "change": 3.49,
       "changePct": 0.1,
-      "amount": 714433498461.6
+      "amount": 714433498461
     },
     {
       "code": "399001",
@@ -17,7 +17,7 @@
       "close": 10748.88,
       "change": 64.52,
       "changePct": 0.6,
-      "amount": 775112689866.74
+      "amount": 775112689866
     },
     {
       "code": "399006",
@@ -33,7 +33,7 @@
       "close": 1333.12,
       "change": -14.85,
       "changePct": -1.1,
-      "amount": 99817284828.6
+      "amount": 99817284828
     },
     {
       "code": "899050",
@@ -49,7 +49,7 @@
       "close": 3998.25,
       "change": 8.5,
       "changePct": 0.21,
-      "amount": 404644567279
+      "amount": 404644567279.6
     }
   ],
   "breadth": {
@@ -58,9 +58,9 @@
     "flat": 0,
     "total": 0,
     "upRatio": 0,
-    "totalAmount": 1489546188328.3398,
-    "allAmount": 1499138079190.3398,
-    "amountDelta": -224667081220.8003,
+    "totalAmount": 1489546188327,
+    "allAmount": 1499138079189,
+    "amountDelta": -224667081221,
     "amountDeltaPct": -13.11
   },
   "sentiment": {
@@ -69,6 +69,7 @@
     "stageColor": "rose",
     "limitUpCount": 50,
     "limitDownCount": 6,
+    "oneWordLimitDownCount": 2,
     "brokenCount": 42,
     "sealRate": 54.3,
     "maxContinuous": 6,
@@ -76,7 +77,7 @@
     "prevLimitUpCount": 57,
     "promotionRate": 26.3,
     "prevLimitUpPremium": 3.11,
-    "prevContinuousPremium": 2.45
+    "prevContinuousPremium": 0
   },
   "limitUpPool": [
     {
@@ -160,22 +161,6 @@
       "industry": "电网设备"
     },
     {
-      "code": "600126",
-      "name": "杭钢股份",
-      "price": 6.51,
-      "changePct": 9.97,
-      "turnoverRate": 0.8,
-      "amount": 176752190,
-      "floatMarketCap": 21985500930.329998,
-      "sealAmount": 245010529,
-      "firstSealTime": "09:25:00",
-      "lastSealTime": "09:25:00",
-      "openTimes": 0,
-      "continuous": 2,
-      "boardStat": "2天2板",
-      "industry": "普钢"
-    },
-    {
       "code": "000818",
       "name": "航锦科技",
       "price": 11.35,
@@ -190,6 +175,22 @@
       "continuous": 2,
       "boardStat": "2天2板",
       "industry": "化学原料"
+    },
+    {
+      "code": "600126",
+      "name": "杭钢股份",
+      "price": 6.51,
+      "changePct": 9.97,
+      "turnoverRate": 0.8,
+      "amount": 176752190,
+      "floatMarketCap": 21985500930.329998,
+      "sealAmount": 245010529,
+      "firstSealTime": "09:25:00",
+      "lastSealTime": "09:25:00",
+      "openTimes": 0,
+      "continuous": 2,
+      "boardStat": "2天2板",
+      "industry": "普钢"
     },
     {
       "code": "002432",
@@ -1397,19 +1398,12 @@
       "sealAmount": 270570276,
       "continuousDown": 1,
       "openTimes": 0,
-      "industry": "纺织制造"
-    },
-    {
-      "code": "603232",
-      "name": "格尔软件",
-      "price": 20.75,
-      "changePct": -9.98,
-      "turnoverRate": 10.89,
-      "amount": 535808736,
-      "sealAmount": 174187784,
-      "continuousDown": 1,
-      "openTimes": 0,
-      "industry": "软件开发"
+      "industry": "纺织制造",
+      "isOneWord": true,
+      "lastSealTime": "09:25:01",
+      "reasonTag": "异动补跌/情绪退潮",
+      "reasonDetail": "2026-12-16 公告：华升股份股票交易异常波动公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/600156/AN202612151832740836.html"
     },
     {
       "code": "605255",
@@ -1421,19 +1415,12 @@
       "sealAmount": 105317190,
       "continuousDown": 1,
       "openTimes": 0,
-      "industry": "汽车零部"
-    },
-    {
-      "code": "002786",
-      "name": "银宝山新",
-      "price": 7.1,
-      "changePct": -10.01,
-      "turnoverRate": 14.18,
-      "amount": 503219728,
-      "sealAmount": 40463901,
-      "continuousDown": 1,
-      "openTimes": 8,
-      "industry": "专用设备"
+      "industry": "汽车零部",
+      "isOneWord": true,
+      "lastSealTime": "09:25:00",
+      "reasonTag": "立案/监管处罚",
+      "reasonDetail": "2026-12-19 公告：天普股份关于公司实际控制人收到行政监管措施决定书的公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/605255/AN202612181832883392.html"
     },
     {
       "code": "002855",
@@ -1445,7 +1432,46 @@
       "sealAmount": 22528019,
       "continuousDown": 2,
       "openTimes": 3,
-      "industry": "消费电子"
+      "industry": "消费电子",
+      "isOneWord": false,
+      "lastSealTime": "13:28:09",
+      "reasonTag": "连跌异动/高位核按钮",
+      "reasonDetail": "2026-12-16 公告：股票交易异常波动公告",
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002855/AN202612151832745882.html"
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "price": 20.75,
+      "changePct": -9.98,
+      "turnoverRate": 10.89,
+      "amount": 535808736,
+      "sealAmount": 174187784,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "软件开发",
+      "isOneWord": false,
+      "lastSealTime": "09:41:36",
+      "reasonTag": "软件开发板块补跌",
+      "reasonDetail": "所属软件开发，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
+    },
+    {
+      "code": "002786",
+      "name": "银宝山新",
+      "price": 7.1,
+      "changePct": -10.01,
+      "turnoverRate": 14.18,
+      "amount": 503219728,
+      "sealAmount": 40463901,
+      "continuousDown": 1,
+      "openTimes": 8,
+      "industry": "专用设备",
+      "isOneWord": false,
+      "lastSealTime": "13:12:33",
+      "reasonTag": "专用设备板块补跌",
+      "reasonDetail": "所属专用设备，受市场短线情绪退潮及资金踩踏影响封死跌停",
+      "announcementUrl": ""
     },
     {
       "code": "000656",
@@ -1457,7 +1483,12 @@
       "sealAmount": 2139766,
       "continuousDown": 1,
       "openTimes": 3,
-      "industry": "房地产开"
+      "industry": "房地产开",
+      "isOneWord": false,
+      "lastSealTime": "15:00:00",
+      "reasonTag": "面值退市承压",
+      "reasonDetail": "股价 0.78 元已逼近/低于 1 元面值退市红线",
+      "announcementUrl": ""
     }
   ],
   "sectorThemes": [
@@ -1553,19 +1584,19 @@
       ]
     },
     {
-      "name": "普钢",
-      "count": 1,
-      "maxContinuous": 2,
-      "leaders": [
-        "杭钢股份(2板)"
-      ]
-    },
-    {
       "name": "化学原料",
       "count": 1,
       "maxContinuous": 2,
       "leaders": [
         "航锦科技(2板)"
+      ]
+    },
+    {
+      "name": "普钢",
+      "count": 1,
+      "maxContinuous": 2,
+      "leaders": [
+        "杭钢股份(2板)"
       ]
     },
     {
@@ -1737,10 +1768,10 @@
   "aiReview": {
     "mode": "rule",
     "model": "内置短线复盘规则引擎",
-    "generatedAt": "2026-12-26T12:25:34.380Z",
+    "generatedAt": "2026-12-26T13:33:16.889Z",
     "headline": "2026-12-14 市场红盘震荡，情绪处于「主升发酵」(70分)，两市成交 14895 亿",
     "marketSummary": "上证指数报收 3632.59 点（+0.10%），创业板指 +0.25%。沪深两市全天成交 14895 亿元，较前一交易日明显缩量 2247 亿。请结合涨停家数与封板率综合观察市场承接力度。",
-    "sentimentAnalysis": "短线情绪温度 70 分（主升发酵）：今日涨停 50 家、跌停 6 家、炸板 42 家，封板率 54.3%。昨日涨停今日整体溢价 +3.11%，连板晋级率 26.3%。当前最高连板高度为 6 板，核心高标代表：西安饮食(6板)。",
+    "sentimentAnalysis": "短线情绪温度 70 分（主升发酵）：今日涨停 50 家、跌停 6 家（含一字跌停 2 家）、炸板 42 家，封板率 54.3%。昨日涨停今日整体溢价 +3.11%，连板晋级率 26.3%。当前最高连板高度为 6 板，核心高标代表：西安饮食(6板)。核按钮集中在一字跌停梯队：华升股份(1连跌停·异动补跌/情绪退潮)、天普股份(1连跌停·立案/监管处罚)。",
     "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 电力(9板)、汽车零部(4板)、电网设备(3板) 展开博弈。",
     "tomorrowOutlook": "短线情绪回暖并具备一定持续性，主线辨识度正在拉开。明日关注：① 连板梯队是否顺利晋级打开高度空间；② 板块中军与容量核心的趋势承接；③ 把握分歧转一致的买点，防范缩量加速后的次日兑现压力。",
     "riskAlerts": [
