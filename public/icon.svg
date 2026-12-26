@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#131c2e"/>
+      <stop offset="100%" stop-color="#090d14"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff6b76"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <rect x="24" y="24" width="464" height="464" rx="92" fill="none" stroke="#334155" stroke-width="8" opacity="0.5"/>
+  <!-- 绿色阴线 -->
+  <line x1="148" y1="210" x2="148" y2="392" stroke="#16c784" stroke-width="14" stroke-linecap="round"/>
+  <rect x="122" y="258" width="52" height="94" rx="10" fill="#16c784"/>
+  <!-- 红色阳线1 -->
+  <line x1="256" y1="150" x2="256" y2="355" stroke="#ff4d5a" stroke-width="14" stroke-linecap="round"/>
+  <rect x="230" y="190" width="52" height="122" rx="10" fill="url(#red)"/>
+  <!-- 红色主升大阳线 -->
+  <line x1="364" y1="104" x2="364" y2="310" stroke="#ff4d5a" stroke-width="14" stroke-linecap="round"/>
+  <rect x="338" y="132" width="52" height="142" rx="10" fill="url(#red)"/>
+  <!-- 上升趋势折线 -->
+  <path d="M108 360 L215 268 L285 292 L396 146" fill="none" stroke="#f59e0b" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="396" cy="146" r="14" fill="#fbbf24"/>
+</svg>

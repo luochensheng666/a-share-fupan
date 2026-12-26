@@ -1,0 +1,1365 @@
+{
+  "date": "2026-12-16",
+  "updatedAt": "2026-12-26T12:25:34.427Z",
+  "isHistoricalOnly": true,
+  "indices": [
+    {
+      "code": "000001",
+      "name": "上证指数",
+      "close": 3622.14,
+      "change": -5.42,
+      "changePct": -0.15,
+      "amount": 662028251959.6
+    },
+    {
+      "code": "399001",
+      "name": "深证成指",
+      "close": 10806.19,
+      "change": 34.32,
+      "changePct": 0.32,
+      "amount": 739711415474.26
+    },
+    {
+      "code": "399006",
+      "name": "创业板指",
+      "close": 2359.21,
+      "change": 30.05,
+      "changePct": 1.29,
+      "amount": 346420338869.18
+    },
+    {
+      "code": "000688",
+      "name": "科创50",
+      "close": 1343.79,
+      "change": -0.01,
+      "changePct": 0,
+      "amount": 96957206128.3
+    },
+    {
+      "code": "899050",
+      "name": "北证50",
+      "close": 827.72,
+      "change": 3.17,
+      "changePct": 0.38,
+      "amount": 9136757474
+    },
+    {
+      "code": "000300",
+      "name": "沪深300",
+      "close": 3995.2,
+      "change": 3.87,
+      "changePct": 0.1,
+      "amount": 404373329827
+    }
+  ],
+  "breadth": {
+    "up": 0,
+    "down": 0,
+    "flat": 0,
+    "total": 0,
+    "upRatio": 0,
+    "totalAmount": 1401739667433.8599,
+    "allAmount": 1410876424907.8599,
+    "amountDelta": 50193845306.47998,
+    "amountDeltaPct": 3.71
+  },
+  "sentiment": {
+    "score": 41,
+    "stage": "震荡分化",
+    "stageColor": "amber",
+    "limitUpCount": 32,
+    "limitDownCount": 25,
+    "brokenCount": 21,
+    "sealRate": 60.4,
+    "maxContinuous": 3,
+    "continuousCount": 5,
+    "prevLimitUpCount": 40,
+    "promotionRate": 12.5,
+    "prevLimitUpPremium": 0.48,
+    "prevContinuousPremium": 0.31
+  },
+  "limitUpPool": [
+    {
+      "code": "600376",
+      "name": "首开股份",
+      "price": 3.17,
+      "changePct": 10.07,
+      "turnoverRate": 1.89,
+      "amount": 154825168,
+      "floatMarketCap": 8177221817.139999,
+      "sealAmount": 92959628,
+      "firstSealTime": "09:25:01",
+      "lastSealTime": "09:25:01",
+      "openTimes": 0,
+      "continuous": 3,
+      "boardStat": "3天3板",
+      "industry": "房地产开"
+    },
+    {
+      "code": "002133",
+      "name": "广宇集团",
+      "price": 2.77,
+      "changePct": 9.92,
+      "turnoverRate": 5.82,
+      "amount": 123766277,
+      "floatMarketCap": 2132540456.77,
+      "sealAmount": 241307500,
+      "firstSealTime": "09:30:00",
+      "lastSealTime": "09:30:00",
+      "openTimes": 0,
+      "continuous": 2,
+      "boardStat": "2天2板",
+      "industry": "房地产开"
+    },
+    {
+      "code": "003021",
+      "name": "兆威机电",
+      "price": 109.87,
+      "changePct": 10,
+      "turnoverRate": 8.97,
+      "amount": 2012110512,
+      "floatMarketCap": 22891322538.81,
+      "sealAmount": 199271219,
+      "firstSealTime": "09:31:39",
+      "lastSealTime": "11:16:09",
+      "openTimes": 1,
+      "continuous": 2,
+      "boardStat": "2天2板",
+      "industry": "电机Ⅱ"
+    },
+    {
+      "code": "600877",
+      "name": "电科芯片",
+      "price": 12.45,
+      "changePct": 9.98,
+      "turnoverRate": 5.83,
+      "amount": 829300736,
+      "floatMarketCap": 14741540675.4,
+      "sealAmount": 91222395,
+      "firstSealTime": "09:51:14",
+      "lastSealTime": "09:51:14",
+      "openTimes": 0,
+      "continuous": 2,
+      "boardStat": "2天2板",
+      "industry": "半导体"
+    },
+    {
+      "code": "603926",
+      "name": "铁流股份",
+      "price": 25.3,
+      "changePct": 10,
+      "turnoverRate": 9.35,
+      "amount": 524048736,
+      "floatMarketCap": 5840216858.3,
+      "sealAmount": 38098890,
+      "firstSealTime": "10:44:18",
+      "lastSealTime": "10:47:06",
+      "openTimes": 1,
+      "continuous": 2,
+      "boardStat": "2天2板",
+      "industry": "汽车零部"
+    },
+    {
+      "code": "601777",
+      "name": "千里科技",
+      "price": 6.78,
+      "changePct": 10.06,
+      "turnoverRate": 0.39,
+      "amount": 121049401,
+      "floatMarketCap": 30653058481.38,
+      "sealAmount": 87650890,
+      "firstSealTime": "09:25:01",
+      "lastSealTime": "09:25:01",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "乘用车"
+    },
+    {
+      "code": "002045",
+      "name": "国光电器",
+      "price": 11.13,
+      "changePct": 9.98,
+      "turnoverRate": 4.9,
+      "amount": 306612896,
+      "floatMarketCap": 6253199976.660001,
+      "sealAmount": 235337305,
+      "firstSealTime": "09:30:00",
+      "lastSealTime": "09:30:00",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "4天2板",
+      "industry": "消费电子"
+    },
+    {
+      "code": "300508",
+      "name": "维宏股份",
+      "price": 54.96,
+      "changePct": 20,
+      "turnoverRate": 24.59,
+      "amount": 1069820784,
+      "floatMarketCap": 4550017103.28,
+      "sealAmount": 29227728,
+      "firstSealTime": "09:32:09",
+      "lastSealTime": "14:04:03",
+      "openTimes": 2,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "计算机设"
+    },
+    {
+      "code": "000676",
+      "name": "智度股份",
+      "price": 6.79,
+      "changePct": 10.05,
+      "turnoverRate": 7.35,
+      "amount": 616227776,
+      "floatMarketCap": 8501404093.49,
+      "sealAmount": 67760805,
+      "firstSealTime": "09:32:48",
+      "lastSealTime": "09:38:30",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "广告营销"
+    },
+    {
+      "code": "603728",
+      "name": "鸣志电器",
+      "price": 60.45,
+      "changePct": 10.01,
+      "turnoverRate": 4.77,
+      "amount": 1185707696,
+      "floatMarketCap": 25321447125,
+      "sealAmount": 98477644,
+      "firstSealTime": "09:33:23",
+      "lastSealTime": "10:47:05",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "电机Ⅱ"
+    },
+    {
+      "code": "002692",
+      "name": "远程股份",
+      "price": 4.17,
+      "changePct": 10.03,
+      "turnoverRate": 13.18,
+      "amount": 389927632,
+      "floatMarketCap": 2993483184.75,
+      "sealAmount": 11053360,
+      "firstSealTime": "09:34:30",
+      "lastSealTime": "13:52:18",
+      "openTimes": 5,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "电网设备"
+    },
+    {
+      "code": "000068",
+      "name": "华控赛格",
+      "price": 2.92,
+      "changePct": 10.19,
+      "turnoverRate": 2.52,
+      "amount": 72648935,
+      "floatMarketCap": 2939480674.88,
+      "sealAmount": 32258116,
+      "firstSealTime": "09:35:42",
+      "lastSealTime": "09:35:42",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "环境治理"
+    },
+    {
+      "code": "603196",
+      "name": "璞源材料",
+      "price": 15.39,
+      "changePct": 10.01,
+      "turnoverRate": 3.45,
+      "amount": 122024198,
+      "floatMarketCap": 3647249659.98,
+      "sealAmount": 29325645,
+      "firstSealTime": "09:38:38",
+      "lastSealTime": "10:38:47",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "电池"
+    },
+    {
+      "code": "002472",
+      "name": "双环传动",
+      "price": 49.78,
+      "changePct": 10.01,
+      "turnoverRate": 10.87,
+      "amount": 4045928048,
+      "floatMarketCap": 37681860170.36,
+      "sealAmount": 28809926,
+      "firstSealTime": "09:40:12",
+      "lastSealTime": "14:38:21",
+      "openTimes": 13,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "汽车零部"
+    },
+    {
+      "code": "002212",
+      "name": "天融信",
+      "price": 6.97,
+      "changePct": 9.94,
+      "turnoverRate": 8.54,
+      "amount": 680717136,
+      "floatMarketCap": 8132938805.509999,
+      "sealAmount": 108271980,
+      "firstSealTime": "09:42:54",
+      "lastSealTime": "09:46:45",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "软件开发"
+    },
+    {
+      "code": "000818",
+      "name": "航锦科技",
+      "price": 11.33,
+      "changePct": 10,
+      "turnoverRate": 8.29,
+      "amount": 586534768,
+      "floatMarketCap": 7457535603.87,
+      "sealAmount": 53806068,
+      "firstSealTime": "09:48:18",
+      "lastSealTime": "09:49:03",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "4天3板",
+      "industry": "化学原料"
+    },
+    {
+      "code": "000546",
+      "name": "金圆股份",
+      "price": 3.93,
+      "changePct": 10.08,
+      "turnoverRate": 2.56,
+      "amount": 68713012,
+      "floatMarketCap": 2738051459.58,
+      "sealAmount": 26362860,
+      "firstSealTime": "09:50:12",
+      "lastSealTime": "09:50:12",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "环境治理"
+    },
+    {
+      "code": "603933",
+      "name": "睿能科技",
+      "price": 17.97,
+      "changePct": 9.98,
+      "turnoverRate": 3.06,
+      "amount": 110280522,
+      "floatMarketCap": 3729576012.75,
+      "sealAmount": 38364153,
+      "firstSealTime": "09:54:30",
+      "lastSealTime": "09:54:30",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "自动化设"
+    },
+    {
+      "code": "300608",
+      "name": "思特奇",
+      "price": 10.75,
+      "changePct": 19.98,
+      "turnoverRate": 15.22,
+      "amount": 474574144,
+      "floatMarketCap": 3271935123.5,
+      "sealAmount": 71220900,
+      "firstSealTime": "09:54:36",
+      "lastSealTime": "09:54:36",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "软件开发"
+    },
+    {
+      "code": "603399",
+      "name": "永杉锂业",
+      "price": 10.74,
+      "changePct": 10.04,
+      "turnoverRate": 9.62,
+      "amount": 518234080,
+      "floatMarketCap": 5502001570.26,
+      "sealAmount": 80089254,
+      "firstSealTime": "09:59:52",
+      "lastSealTime": "10:03:04",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "能源金属"
+    },
+    {
+      "code": "601908",
+      "name": "京运通",
+      "price": 2.75,
+      "changePct": 10,
+      "turnoverRate": 4.66,
+      "amount": 302489232,
+      "floatMarketCap": 6640157867.75,
+      "sealAmount": 38612073,
+      "firstSealTime": "10:47:04",
+      "lastSealTime": "13:21:04",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "电力"
+    },
+    {
+      "code": "600103",
+      "name": "青山纸业",
+      "price": 3.5,
+      "changePct": 10.06,
+      "turnoverRate": 16.39,
+      "amount": 1232699344,
+      "floatMarketCap": 7743151664.5,
+      "sealAmount": 95882850,
+      "firstSealTime": "11:01:47",
+      "lastSealTime": "13:43:02",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "造纸"
+    },
+    {
+      "code": "000586",
+      "name": "汇源通信",
+      "price": 10.24,
+      "changePct": 9.99,
+      "turnoverRate": 6.68,
+      "amount": 123907510,
+      "floatMarketCap": 1957785600,
+      "sealAmount": 147159040,
+      "firstSealTime": "11:04:27",
+      "lastSealTime": "11:05:30",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "通信设备"
+    },
+    {
+      "code": "600793",
+      "name": "宜宾纸业",
+      "price": 15.1,
+      "changePct": 9.98,
+      "turnoverRate": 9.34,
+      "amount": 239804686,
+      "floatMarketCap": 2671250430.2,
+      "sealAmount": 12881825,
+      "firstSealTime": "11:19:06",
+      "lastSealTime": "13:21:36",
+      "openTimes": 3,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "造纸"
+    },
+    {
+      "code": "002641",
+      "name": "公元股份",
+      "price": 3.53,
+      "changePct": 9.97,
+      "turnoverRate": 1.1,
+      "amount": 42347537,
+      "floatMarketCap": 3992437395.35,
+      "sealAmount": 134241025,
+      "firstSealTime": "13:00:06",
+      "lastSealTime": "13:00:06",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "装修建材"
+    },
+    {
+      "code": "600592",
+      "name": "龙溪股份",
+      "price": 16.87,
+      "changePct": 9.97,
+      "turnoverRate": 10.74,
+      "amount": 696323152,
+      "floatMarketCap": 6740468742.77,
+      "sealAmount": 41543758,
+      "firstSealTime": "13:01:19",
+      "lastSealTime": "13:01:19",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "通用设备"
+    },
+    {
+      "code": "002009",
+      "name": "天奇股份",
+      "price": 17.42,
+      "changePct": 9.97,
+      "turnoverRate": 16.54,
+      "amount": 969411152,
+      "floatMarketCap": 6170709576.9800005,
+      "sealAmount": 86299951,
+      "firstSealTime": "13:02:18",
+      "lastSealTime": "13:34:42",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "专用设备"
+    },
+    {
+      "code": "002979",
+      "name": "雷赛智能",
+      "price": 57.99,
+      "changePct": 10,
+      "turnoverRate": 13.29,
+      "amount": 1688097552,
+      "floatMarketCap": 13123439475.84,
+      "sealAmount": 53814720,
+      "firstSealTime": "13:12:09",
+      "lastSealTime": "14:23:48",
+      "openTimes": 3,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "自动化设"
+    },
+    {
+      "code": "301391",
+      "name": "卡莱特",
+      "price": 72.86,
+      "changePct": 19.99,
+      "turnoverRate": 19.14,
+      "amount": 1175714480,
+      "floatMarketCap": 6763992417.06,
+      "sealAmount": 21553590,
+      "firstSealTime": "13:19:57",
+      "lastSealTime": "13:19:57",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "计算机设"
+    },
+    {
+      "code": "002467",
+      "name": "二六三",
+      "price": 6.77,
+      "changePct": 10.08,
+      "turnoverRate": 36.12,
+      "amount": 3034208400,
+      "floatMarketCap": 9259977457.68,
+      "sealAmount": 90258059,
+      "firstSealTime": "14:28:39",
+      "lastSealTime": "14:33:21",
+      "openTimes": 3,
+      "continuous": 1,
+      "boardStat": "7天5板",
+      "industry": "通信服务"
+    },
+    {
+      "code": "603098",
+      "name": "森特股份",
+      "price": 11.95,
+      "changePct": 10.04,
+      "turnoverRate": 2.48,
+      "amount": 150657005,
+      "floatMarketCap": 6438659737.099999,
+      "sealAmount": 37352115,
+      "firstSealTime": "14:32:08",
+      "lastSealTime": "14:32:08",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "专业工程"
+    },
+    {
+      "code": "603040",
+      "name": "新坐标",
+      "price": 53.83,
+      "changePct": 9.99,
+      "turnoverRate": 4.92,
+      "amount": 496047536,
+      "floatMarketCap": 10622972182.76,
+      "sealAmount": 26219624,
+      "firstSealTime": "14:48:51",
+      "lastSealTime": "14:48:51",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "8天4板",
+      "industry": "汽车零部"
+    }
+  ],
+  "brokenPool": [
+    {
+      "code": "603400",
+      "name": "华之杰",
+      "price": 35.69,
+      "changePct": 4.66,
+      "turnoverRate": 26.47,
+      "amount": 349683616,
+      "firstSealTime": "09:30:04",
+      "openTimes": 1,
+      "amplitude": 8.56,
+      "industry": "通用设备"
+    },
+    {
+      "code": "600719",
+      "name": "大连热电",
+      "price": 7.74,
+      "changePct": 3.75,
+      "turnoverRate": 30.72,
+      "amount": 978440832,
+      "firstSealTime": "09:30:38",
+      "openTimes": 1,
+      "amplitude": 13.54,
+      "industry": "电力"
+    },
+    {
+      "code": "002576",
+      "name": "通达动力",
+      "price": 14.42,
+      "changePct": -1.7,
+      "turnoverRate": 17.67,
+      "amount": 437923232,
+      "firstSealTime": "09:31:12",
+      "openTimes": 1,
+      "amplitude": 13.36,
+      "industry": "电机Ⅱ"
+    },
+    {
+      "code": "600280",
+      "name": "中央商场",
+      "price": 3.38,
+      "changePct": 6.62,
+      "turnoverRate": 19.66,
+      "amount": 757623072,
+      "firstSealTime": "09:31:35",
+      "openTimes": 2,
+      "amplitude": 10.41,
+      "industry": "一般零售"
+    },
+    {
+      "code": "603337",
+      "name": "杰克科技",
+      "price": 44.6,
+      "changePct": 5.86,
+      "turnoverRate": 2.97,
+      "amount": 629197344,
+      "firstSealTime": "09:34:07",
+      "openTimes": 3,
+      "amplitude": 9.83,
+      "industry": "专用设备"
+    },
+    {
+      "code": "600130",
+      "name": "波导股份",
+      "price": 4.15,
+      "changePct": 4.01,
+      "turnoverRate": 9.58,
+      "amount": 303479280,
+      "firstSealTime": "09:35:50",
+      "openTimes": 1,
+      "amplitude": 10.53,
+      "industry": "消费电子"
+    },
+    {
+      "code": "002728",
+      "name": "特一药业",
+      "price": 8.59,
+      "changePct": 4,
+      "turnoverRate": 10.35,
+      "amount": 456580976,
+      "firstSealTime": "09:37:36",
+      "openTimes": 1,
+      "amplitude": 10.05,
+      "industry": "中药Ⅱ"
+    },
+    {
+      "code": "603163",
+      "name": "圣晖集成",
+      "price": 59.86,
+      "changePct": 2.45,
+      "turnoverRate": 4.32,
+      "amount": 264711975,
+      "firstSealTime": "09:40:38",
+      "openTimes": 1,
+      "amplitude": 11.11,
+      "industry": "专业工程"
+    },
+    {
+      "code": "002406",
+      "name": "远东传动",
+      "price": 6.66,
+      "changePct": 3.58,
+      "turnoverRate": 9.55,
+      "amount": 361148848,
+      "firstSealTime": "09:45:00",
+      "openTimes": 1,
+      "amplitude": 11.35,
+      "industry": "汽车零部"
+    },
+    {
+      "code": "002888",
+      "name": "惠威科技",
+      "price": 15.65,
+      "changePct": 2.56,
+      "turnoverRate": 9.32,
+      "amount": 110025706,
+      "firstSealTime": "09:51:00",
+      "openTimes": 1,
+      "amplitude": 10.42,
+      "industry": "消费电子"
+    },
+    {
+      "code": "603232",
+      "name": "格尔软件",
+      "price": 20.38,
+      "changePct": 9.1,
+      "turnoverRate": 29.9,
+      "amount": 1364071904,
+      "firstSealTime": "09:57:00",
+      "openTimes": 4,
+      "amplitude": 16.22,
+      "industry": "软件开发"
+    },
+    {
+      "code": "002058",
+      "name": "紫竹高科",
+      "price": 22.04,
+      "changePct": 2.46,
+      "turnoverRate": 23.23,
+      "amount": 755364048,
+      "firstSealTime": "10:08:51",
+      "openTimes": 2,
+      "amplitude": 9.53,
+      "industry": "电池"
+    },
+    {
+      "code": "603690",
+      "name": "至纯科技",
+      "price": 20.08,
+      "changePct": 5.41,
+      "turnoverRate": 13.49,
+      "amount": 1045278752,
+      "firstSealTime": "10:18:52",
+      "openTimes": 2,
+      "amplitude": 12.65,
+      "industry": "半导体"
+    },
+    {
+      "code": "001212",
+      "name": "中旗新材",
+      "price": 30.9,
+      "changePct": 4.01,
+      "turnoverRate": 12.05,
+      "amount": 659268496,
+      "firstSealTime": "10:19:18",
+      "openTimes": 1,
+      "amplitude": 14.81,
+      "industry": "装修建材"
+    },
+    {
+      "code": "002213",
+      "name": "大为股份",
+      "price": 21.24,
+      "changePct": 5.62,
+      "turnoverRate": 15.09,
+      "amount": 669591472,
+      "firstSealTime": "10:46:51",
+      "openTimes": 1,
+      "amplitude": 11.54,
+      "industry": "半导体"
+    },
+    {
+      "code": "000823",
+      "name": "超声电子",
+      "price": 20.8,
+      "changePct": 6.01,
+      "turnoverRate": 23.54,
+      "amount": 2914310032,
+      "firstSealTime": "11:02:48",
+      "openTimes": 2,
+      "amplitude": 12.08,
+      "industry": "元件"
+    },
+    {
+      "code": "301629",
+      "name": "矽电股份",
+      "price": 205.53,
+      "changePct": 11.59,
+      "turnoverRate": 21.31,
+      "amount": 839486800,
+      "firstSealTime": "11:10:33",
+      "openTimes": 1,
+      "amplitude": 21.29,
+      "industry": "半导体"
+    },
+    {
+      "code": "605058",
+      "name": "澳弘电子",
+      "price": 42.28,
+      "changePct": 5.23,
+      "turnoverRate": 11.75,
+      "amount": 709017184,
+      "firstSealTime": "11:13:03",
+      "openTimes": 2,
+      "amplitude": 12.67,
+      "industry": "元件"
+    },
+    {
+      "code": "688360",
+      "name": "德马科技",
+      "price": 19.49,
+      "changePct": 12.14,
+      "turnoverRate": 9.12,
+      "amount": 464263296,
+      "firstSealTime": "11:14:35",
+      "openTimes": 1,
+      "amplitude": 20.02,
+      "industry": "通用设备"
+    },
+    {
+      "code": "002579",
+      "name": "中京电子",
+      "price": 15.65,
+      "changePct": 5.96,
+      "turnoverRate": 32.17,
+      "amount": 2917172544,
+      "firstSealTime": "11:14:36",
+      "openTimes": 4,
+      "amplitude": 13.68,
+      "industry": "元件"
+    },
+    {
+      "code": "603160",
+      "name": "汇顶科技",
+      "price": 56.98,
+      "changePct": 5.28,
+      "turnoverRate": 5.04,
+      "amount": 1361950464,
+      "firstSealTime": "11:16:11",
+      "openTimes": 1,
+      "amplitude": 8.76,
+      "industry": "半导体"
+    }
+  ],
+  "limitDownPool": [
+    {
+      "code": "000656",
+      "name": "金科股份",
+      "price": 0.63,
+      "changePct": -10,
+      "turnoverRate": 0.71,
+      "amount": 41873832,
+      "sealAmount": 1213894614,
+      "continuousDown": 3,
+      "openTimes": 0,
+      "industry": "房地产开"
+    },
+    {
+      "code": "002685",
+      "name": "华东重机",
+      "price": 8.33,
+      "changePct": -10.04,
+      "turnoverRate": 1.83,
+      "amount": 153389453,
+      "sealAmount": 1066465201,
+      "continuousDown": 2,
+      "openTimes": 0,
+      "industry": "工程机械"
+    },
+    {
+      "code": "002506",
+      "name": "协鑫集成",
+      "price": 1.81,
+      "changePct": -9.95,
+      "turnoverRate": 1.28,
+      "amount": 134932604,
+      "sealAmount": 672208109,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "光伏设备"
+    },
+    {
+      "code": "002015",
+      "name": "协鑫能科",
+      "price": 10.11,
+      "changePct": -9.97,
+      "turnoverRate": 1.57,
+      "amount": 257920414,
+      "sealAmount": 384136193,
+      "continuousDown": 1,
+      "openTimes": 1,
+      "industry": "电力"
+    },
+    {
+      "code": "000721",
+      "name": "西安饮食",
+      "price": 8.97,
+      "changePct": -10.03,
+      "turnoverRate": 9.22,
+      "amount": 442004080,
+      "sealAmount": 372762576,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "酒店餐饮"
+    },
+    {
+      "code": "000530",
+      "name": "冰山冷热",
+      "price": 11.13,
+      "changePct": -10.02,
+      "turnoverRate": 11.48,
+      "amount": 767837440,
+      "sealAmount": 320955231,
+      "continuousDown": 2,
+      "openTimes": 5,
+      "industry": "通用设备"
+    },
+    {
+      "code": "000888",
+      "name": "峨眉山Ａ",
+      "price": 14.33,
+      "changePct": -9.99,
+      "turnoverRate": 15.48,
+      "amount": 1222602640,
+      "sealAmount": 252596715,
+      "continuousDown": 1,
+      "openTimes": 1,
+      "industry": "旅游及景"
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "price": 20.39,
+      "changePct": -10.02,
+      "turnoverRate": 19.95,
+      "amount": 6491527680,
+      "sealAmount": 245148643,
+      "continuousDown": 2,
+      "openTimes": 7,
+      "industry": "IT服务Ⅱ"
+    },
+    {
+      "code": "002642",
+      "name": "荣联科技",
+      "price": 11.2,
+      "changePct": -9.97,
+      "turnoverRate": 25.65,
+      "amount": 1903011280,
+      "sealAmount": 153782238,
+      "continuousDown": 2,
+      "openTimes": 21,
+      "industry": "IT服务Ⅱ"
+    },
+    {
+      "code": "600173",
+      "name": "卧龙新能",
+      "price": 4.96,
+      "changePct": -9.98,
+      "turnoverRate": 2.88,
+      "amount": 100150303,
+      "sealAmount": 57858266,
+      "continuousDown": 1,
+      "openTimes": 1,
+      "industry": "电力"
+    },
+    {
+      "code": "601086",
+      "name": "国芳集团",
+      "price": 10.63,
+      "changePct": -9.99,
+      "turnoverRate": 5.99,
+      "amount": 427260656,
+      "sealAmount": 57020383,
+      "continuousDown": 1,
+      "openTimes": 6,
+      "industry": "一般零售"
+    },
+    {
+      "code": "600467",
+      "name": "好当家",
+      "price": 3.36,
+      "changePct": -9.92,
+      "turnoverRate": 14.78,
+      "amount": 731014992,
+      "sealAmount": 54698135,
+      "continuousDown": 1,
+      "openTimes": 11,
+      "industry": "渔业"
+    },
+    {
+      "code": "600712",
+      "name": "南宁百货",
+      "price": 4.97,
+      "changePct": -9.96,
+      "turnoverRate": 8.02,
+      "amount": 218041771,
+      "sealAmount": 44358144,
+      "continuousDown": 1,
+      "openTimes": 0,
+      "industry": "一般零售"
+    },
+    {
+      "code": "000525",
+      "name": "红太阳",
+      "price": 4.85,
+      "changePct": -10.02,
+      "turnoverRate": 14.95,
+      "amount": 817360592,
+      "sealAmount": 43160635,
+      "continuousDown": 2,
+      "openTimes": 20,
+      "industry": "农化制品"
+    },
+    {
+      "code": "603191",
+      "name": "望变电气",
+      "price": 12.11,
+      "changePct": -9.96,
+      "turnoverRate": 14.92,
+      "amount": 601481552,
+      "sealAmount": 29323807,
+      "continuousDown": 1,
+      "openTimes": 3,
+      "industry": "电网设备"
+    },
+    {
+      "code": "002771",
+      "name": "真视通",
+      "price": 13.38,
+      "changePct": -10.02,
+      "turnoverRate": 21.83,
+      "amount": 532750832,
+      "sealAmount": 27632376,
+      "continuousDown": 2,
+      "openTimes": 3,
+      "industry": "IT服务Ⅱ"
+    },
+    {
+      "code": "000521",
+      "name": "长虹美菱",
+      "price": 5.21,
+      "changePct": -10.02,
+      "turnoverRate": 19.78,
+      "amount": 912246000,
+      "sealAmount": 24153268,
+      "continuousDown": 2,
+      "openTimes": 7,
+      "industry": "白色家电"
+    },
+    {
+      "code": "603137",
+      "name": "恒尚节能",
+      "price": 13.73,
+      "changePct": -10.03,
+      "turnoverRate": 5.34,
+      "amount": 134659532,
+      "sealAmount": 22756294,
+      "continuousDown": 1,
+      "openTimes": 11,
+      "industry": "装修装饰"
+    },
+    {
+      "code": "605577",
+      "name": "龙版传媒",
+      "price": 15.9,
+      "changePct": -10.02,
+      "turnoverRate": 6.56,
+      "amount": 468788416,
+      "sealAmount": 22573230,
+      "continuousDown": 2,
+      "openTimes": 10,
+      "industry": "出版"
+    },
+    {
+      "code": "000759",
+      "name": "中百集团",
+      "price": 5.36,
+      "changePct": -9.92,
+      "turnoverRate": 18.16,
+      "amount": 643543344,
+      "sealAmount": 22493240,
+      "continuousDown": 1,
+      "openTimes": 31,
+      "industry": "一般零售"
+    },
+    {
+      "code": "603629",
+      "name": "利通电子",
+      "price": 53.92,
+      "changePct": -10,
+      "turnoverRate": 12.07,
+      "amount": 2380385232,
+      "sealAmount": 9492076,
+      "continuousDown": 1,
+      "openTimes": 3,
+      "industry": "IT服务Ⅱ"
+    },
+    {
+      "code": "603657",
+      "name": "春光科技",
+      "price": 29.91,
+      "changePct": -9.99,
+      "turnoverRate": 5.65,
+      "amount": 236127174,
+      "sealAmount": 1965087,
+      "continuousDown": 1,
+      "openTimes": 16,
+      "industry": "家电零部"
+    },
+    {
+      "code": "000890",
+      "name": "法尔胜",
+      "price": 5.82,
+      "changePct": -10.05,
+      "turnoverRate": 22.43,
+      "amount": 562989968,
+      "sealAmount": 1737881,
+      "continuousDown": 1,
+      "openTimes": 4,
+      "industry": "环保设备"
+    },
+    {
+      "code": "600396",
+      "name": "华电辽能",
+      "price": 9.05,
+      "changePct": -10.04,
+      "turnoverRate": 14.35,
+      "amount": 1957497744,
+      "sealAmount": 1643480,
+      "continuousDown": 1,
+      "openTimes": 22,
+      "industry": "电力"
+    },
+    {
+      "code": "605255",
+      "name": "天普股份",
+      "price": 48.5,
+      "changePct": -10,
+      "turnoverRate": 2.34,
+      "amount": 155008678,
+      "sealAmount": 1523433,
+      "continuousDown": 1,
+      "openTimes": 4,
+      "industry": "汽车零部"
+    }
+  ],
+  "sectorThemes": [
+    {
+      "name": "汽车零部",
+      "count": 3,
+      "maxContinuous": 2,
+      "leaders": [
+        "铁流股份(2板)",
+        "双环传动(1板)",
+        "新坐标(1板)"
+      ]
+    },
+    {
+      "name": "房地产开",
+      "count": 2,
+      "maxContinuous": 3,
+      "leaders": [
+        "首开股份(3板)",
+        "广宇集团(2板)"
+      ]
+    },
+    {
+      "name": "电机Ⅱ",
+      "count": 2,
+      "maxContinuous": 2,
+      "leaders": [
+        "兆威机电(2板)",
+        "鸣志电器(1板)"
+      ]
+    },
+    {
+      "name": "计算机设",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "维宏股份(1板)",
+        "卡莱特(1板)"
+      ]
+    },
+    {
+      "name": "环境治理",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "华控赛格(1板)",
+        "金圆股份(1板)"
+      ]
+    },
+    {
+      "name": "软件开发",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "天融信(1板)",
+        "思特奇(1板)"
+      ]
+    },
+    {
+      "name": "自动化设",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "雷赛智能(1板)",
+        "睿能科技(1板)"
+      ]
+    },
+    {
+      "name": "造纸",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "青山纸业(1板)",
+        "宜宾纸业(1板)"
+      ]
+    },
+    {
+      "name": "半导体",
+      "count": 1,
+      "maxContinuous": 2,
+      "leaders": [
+        "电科芯片(2板)"
+      ]
+    },
+    {
+      "name": "乘用车",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "千里科技(1板)"
+      ]
+    },
+    {
+      "name": "消费电子",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "国光电器(1板)"
+      ]
+    },
+    {
+      "name": "广告营销",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "智度股份(1板)"
+      ]
+    },
+    {
+      "name": "电网设备",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "远程股份(1板)"
+      ]
+    },
+    {
+      "name": "电池",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "璞源材料(1板)"
+      ]
+    },
+    {
+      "name": "化学原料",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "航锦科技(1板)"
+      ]
+    },
+    {
+      "name": "能源金属",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "永杉锂业(1板)"
+      ]
+    },
+    {
+      "name": "电力",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "京运通(1板)"
+      ]
+    },
+    {
+      "name": "通信设备",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "汇源通信(1板)"
+      ]
+    },
+    {
+      "name": "装修建材",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "公元股份(1板)"
+      ]
+    },
+    {
+      "name": "通用设备",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "龙溪股份(1板)"
+      ]
+    },
+    {
+      "name": "专用设备",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "天奇股份(1板)"
+      ]
+    },
+    {
+      "name": "通信服务",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "二六三(1板)"
+      ]
+    },
+    {
+      "name": "专业工程",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "森特股份(1板)"
+      ]
+    }
+  ],
+  "topIndustries": [],
+  "bottomIndustries": [],
+  "topConcepts": [],
+  "topCapitalInflow": [],
+  "topCapitalOutflow": [],
+  "aiReview": {
+    "mode": "rule",
+    "model": "内置短线复盘规则引擎",
+    "generatedAt": "2026-12-26T12:25:34.427Z",
+    "headline": "2026-12-16 市场弱势整理，情绪处于「震荡分化」(41分)，两市成交 14017 亿",
+    "marketSummary": "上证指数报收 3622.14 点（-0.15%），创业板指 +1.29%。沪深两市全天成交 14017 亿元，较前一交易日显著放量 502 亿。请结合涨停家数与封板率综合观察市场承接力度。",
+    "sentimentAnalysis": "短线情绪温度 41 分（震荡分化）：今日涨停 32 家、跌停 25 家、炸板 21 家，封板率 60.4%。昨日涨停今日整体溢价 +0.48%，连板晋级率 12.5%。当前最高连板高度为 3 板，核心高标代表：首开股份(3板)、广宇集团(2板)、兆威机电(2板)。",
+    "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 汽车零部(3板)、房地产开(2板)、电机Ⅱ(2板) 展开博弈。",
+    "tomorrowOutlook": "市场处于震荡分化/弱修复阶段，电风扇轮动特征明显。明日核心盯盘要点：① 昨日高标断板后的负反馈是否可控；② 量能能否稳住并向核心题材聚焦；③ 策略上坚持“去弱留强、低吸核心、不追高潮后排”，聚焦涨停梯队完整的前排方向。",
+    "riskAlerts": [
+      "今日跌停家数达 25 家，局部恐慌盘尚未出清，严控追高与满仓风险。",
+      "封板率仅 60.4%（炸板 21 家），盘中资金分歧较大，打板容错率偏低。"
+    ]
+  }
+}
