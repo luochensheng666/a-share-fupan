@@ -9,7 +9,7 @@ on:
     branches:
       - main
     paths-ignore:
-      - 'public/data/**'
+      - 'public/data/news-pushed.json'
   workflow_dispatch:
     inputs:
       backfill_days:
@@ -42,7 +42,9 @@ jobs:
       - name: 安装依赖
         run: npm ci
 
-      - name: 抓取最新A股收盘数据并生成AI复盘
+      - name: 抓取最新A股收盘数据并生成AI复盘（定时或手动触发）
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
         env:
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
@@ -52,6 +54,7 @@ jobs:
           node scripts/fetch-daily.mjs --backfill="$DAYS"
 
       - name: 自动归档最新交易日复盘数据
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"

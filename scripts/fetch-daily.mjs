@@ -17,15 +17,16 @@ const HEADERS = {
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   Referer: 'https://quote.eastmoney.com/',
   Accept: 'application/json, text/plain, */*',
+  Connection: 'close',
 };
 
 const CORE_INDICES = [
-  { secid: '1.000001', code: '000001', name: '上证指数' },
-  { secid: '0.399001', code: '399001', name: '深证成指' },
-  { secid: '0.399006', code: '399006', name: '创业板指' },
-  { secid: '1.000688', code: '000688', name: '科创50' },
-  { secid: '0.899050', code: '899050', name: '北证50' },
-  { secid: '1.000300', code: '000300', name: '沪深300' },
+  { secid: '1.000001', tx: 'sh000001', code: '000001', name: '上证指数' },
+  { secid: '0.399001', tx: 'sz399001', code: '399001', name: '深证成指' },
+  { secid: '0.399006', tx: 'sz399006', code: '399006', name: '创业板指' },
+  { secid: '1.000688', tx: 'sh000688', code: '000688', name: '科创50' },
+  { secid: '0.899050', tx: 'bj899050', code: '899050', name: '北证50' },
+  { secid: '1.000300', tx: 'sh000300', code: '000300', name: '沪深300' },
 ];
 
 // 自动加载本地 .env 文件（仅在未预设对应环境变量时生效）
@@ -82,11 +83,63 @@ function num(v, fallback = 0) {
 }
 
 /**
- * 拉取某个指数/板块最近 N 天日K线，返回 Map<YYYY-MM-DD, { close, amount, changePct, change }>
+ * 腾讯财经日K线兜底（GitHub Actions 海外机房对东方财富 push2his 限流时自动切换）
  */
-async function fetchDailyKlines(secid, limit = 25) {
+async function fetchTencentDailyKlines(txSymbol, limit = 25) {
+  const url = `https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${txSymbol},day,,,${limit},qfq`;
+  const json = await fetchJson(url, 2);
+  const rows = json?.data?.[txSymbol]?.day || json?.data?.[txSymbol]?.qfqday || [];
+  const map = new Map();
+  let prevClose = 0;
+  for (const r of rows) {
+    const date = String(r[0]);
+    const close = num(r[2]);
+    const change = prevClose > 0 ? Number((close - prevClose).toFixed(2)) : 0;
+    const changePct = prevClose > 0 ? Number(((change / prevClose) * 100).toFixed(2)) : 0;
+    map.set(date, { date, close, amount: 0, changePct, change });
+    prevClose = close;
+  }
+  return map;
+}
+
+/**
+ * 腾讯财经实时指数快照兜底（返回收盘、涨跌幅与精准成交额）
+ */
+async function fetchTencentRealtimeQuotes() {
+  const symbols = CORE_INDICES.map((i) => i.tx).join(',');
+  const map = new Map();
+  try {
+    const res = await fetch(`https://qt.gtimg.cn/q=${symbols}`, { headers: { 'User-Agent': HEADERS['User-Agent'] } });
+    if (!res.ok) return map;
+    const text = new TextDecoder('gbk').decode(await res.arrayBuffer());
+    for (const line of text.trim().split('\n')) {
+      const idx = line.indexOf('=');
+      if (idx === -1) continue;
+      const val = line.slice(idx + 2, line.lastIndexOf('"'));
+      const p = val.split('~');
+      const code = String(p[2] || '');
+      if (!code) continue;
+      map.set(code, {
+        f12: code,
+        f14: p[1],
+        f2: num(p[3]),
+        f4: num(p[31]),
+        f3: num(p[32]),
+        f6: num(p[37]) * 1e4, // 腾讯成交额单位为万元 -> 元
+      });
+    }
+  } catch (err) {
+    console.warn('[腾讯兜底失败]', err?.message);
+  }
+  return map;
+}
+
+/**
+ * 拉取某个指数/板块最近 N 天日K线，东方财富失败时自动切换腾讯兜底
+ */
+async function fetchDailyKlines(secid, limit = 25, txSymbol = '') {
   const url = `https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=${secid}&fields1=f1,f2,f3&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60&klt=101&fqt=0&end=20500101&lmt=${limit}`;
-  const json = await fetchJson(url);
+  const json = await fetchJson(url, 2);
   const map = new Map();
   for (const row of json?.data?.klines || []) {
     // 格式: 日期,开盘,收盘,最高,最低,成交量,成交额,振幅,涨跌幅,涨跌额
@@ -100,19 +153,27 @@ async function fetchDailyKlines(secid, limit = 25) {
       change: num(parts[9]),
     });
   }
+  if (map.size === 0 && txSymbol) {
+    console.log(`[多源兜底] 东方财富 K 线不可达，切换腾讯财经拉取 ${txSymbol}`);
+    return fetchTencentDailyKlines(txSymbol, limit);
+  }
   return map;
 }
 
 /**
- * 拉取最新交易日实时快照（主要指数 + 涨跌家数 + 昨日涨停/连板指数）
+ * 拉取最新交易日实时快照（优先东方财富，不可用时自动切换腾讯兜底）
  */
 async function fetchLatestRealtimeQuotes() {
   const secids = [...CORE_INDICES.map((i) => i.secid), '90.BK0815', '90.BK0816'].join(',');
   const url = `https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&fields=f2,f3,f4,f5,f6,f12,f14,f104,f105,f106&secids=${secids}`;
-  const json = await fetchJson(url);
+  const json = await fetchJson(url, 2);
   const map = new Map();
   for (const item of json?.data?.diff || []) {
     map.set(String(item.f12), item);
+  }
+  if (map.size === 0) {
+    console.log('[多源兜底] 东方财富实时快照不可达，切换腾讯财经指数行情');
+    return fetchTencentRealtimeQuotes();
   }
   return map;
 }
@@ -359,16 +420,22 @@ async function main() {
 
   console.log(`[复盘抓取] 启动任务，计划抓取最近 ${backfillDays} 个交易日...`);
 
-  // 1. 拉取核心指数与昨日涨停/连板指数近 25 个交易日历史 K 线
-  const klineEntries = await Promise.all([
-    ...CORE_INDICES.map(async (idx) => [idx.code, await fetchDailyKlines(idx.secid, 25)]),
-    (async () => ['BK0815', await fetchDailyKlines('90.BK0815', 25)])(),
-    (async () => ['BK0816', await fetchDailyKlines('90.BK0816', 25)])(),
-  ]);
-  const klineMap = new Map(klineEntries);
+  // 1. 顺序节流拉取核心指数与昨日涨停/连板指数近 25 个交易日历史 K 线（降低海外机房触发限流风险）
+  const klineMap = new Map();
+  for (const idx of CORE_INDICES) {
+    klineMap.set(idx.code, await fetchDailyKlines(idx.secid, 25, idx.tx));
+    await new Promise((r) => setTimeout(r, 120));
+  }
+  klineMap.set('BK0815', await fetchDailyKlines('90.BK0815', 25));
+  klineMap.set('BK0816', await fetchDailyKlines('90.BK0816', 25));
 
   const shDates = Array.from(klineMap.get('000001')?.keys() || []).sort();
   if (shDates.length === 0) {
+    const existingIdx = await readExistingJson(path.join(DATA_DIR, 'index.json'));
+    if (existingIdx?.latestDate) {
+      console.warn(`[复盘抓取] 本次上游行情接口全部不可达，保留已有最新归档（${existingIdx.latestDate}），不影响站点构建发布。`);
+      return;
+    }
     throw new Error('无法获取上证指数交易日历，请检查网络连接');
   }
 
@@ -400,6 +467,14 @@ async function main() {
 
     const existing = await readExistingJson(path.join(DATA_DIR, `${date}.json`));
     const pools = await fetchLimitPools(dateCompact);
+
+    // 若本次抓数处于海外机房降级且仓库中该日期已有更完整的历史数据（含涨停池/板块），避免用空数据覆盖
+    const poolsEmpty = pools.limitUpPool.length === 0 && pools.brokenPool.length === 0 && pools.limitDownPool.length === 0;
+    if (existing && poolsEmpty && (existing.limitUpPool?.length > 0 || existing.topIndustries?.length > 0)) {
+      console.log(`  ↷ ${date}: 保留仓库已有完整快照（涨停 ${existing.limitUpPool?.length ?? 0} 家），跳过降级覆盖`);
+      prevDayLimitUpCount = existing.limitUpPool?.length || prevDayLimitUpCount;
+      continue;
+    }
 
     // 组装核心指数
     const indices = CORE_INDICES.map((meta) => {
