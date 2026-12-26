@@ -10,7 +10,7 @@ const BULLISH_RULES: Array<[RegExp, string, number]> = [
   [/降准|降息|下调利率|LPR下调|释放流动性|财政刺激|特别国债|平准基金|入市资金/, '宏观政策利好', 3],
   [/重大中标|中标.*亿|签署.*重大合同|战略合作协议|获得.*订单|订单饱满/, '重大中标/订单', 2],
   [/获批上市|获得.*注册证|临床试验获批|通过审评|取得重大突破|技术突破/, '研发/获批突破', 2],
-  [/正式投产|量产下线|产能释放|满产满销|产品涨价|提价|供不应求/, '投产/涨价催化', 2],
+  [/正式投产|量产下线|产能释放|满产满销|产品涨价|提价|供不应求|开工建设/, '投产/涨价催化', 2],
   [/大力扶持|印发.*行动方案|政策支持|专项补贴|以旧换新|鼓励.*发展|加速推进/, '行业政策扶持', 2],
   [/上调评级|买入评级|主力净流入|涨停|创历史新高|分红|高送转/, '资金/正面催化', 1],
 ];
@@ -41,7 +41,7 @@ const SECTOR_PATTERNS: Array<[RegExp, string]> = [
   [/券商|银行|保险|金融|并购重组|证监会|央行|美联储/, '大金融/宏观'],
   [/消费|白酒|食品|零售|旅游|餐饮|免税|家电/, '大消费'],
   [/电力|核电|煤炭|石油|天然气|化工|原油/, '能源/周期'],
-  [/房地产|楼市|房贷|城中村|基建|水泥/, '地产/基建'],
+  [/房地产|楼市|房贷|城中村|基建|水泥|运河|港口/, '地产/基建'],
 ];
 
 /**
@@ -95,53 +95,35 @@ export function classifyNews(text: string): {
   };
 }
 
-/**
- * 通用浏览器端 JSONP 请求器（零 CORS 问题）
- */
-function fetchJsonp<T>(url: string, callbackParam = 'callback'): Promise<T> {
-  return new Promise((resolve, reject) => {
-    const cbName = `__newsJsonp_${Date.now()}_${Math.floor(Math.random() * 100000)}`;
-    const script = document.createElement('script');
-    const sep = url.includes('?') ? '&' : '?';
-
-    const timer = window.setTimeout(() => {
-      cleanup();
-      reject(new Error('快讯接口请求超时'));
-    }, 9000);
-
-    const cleanup = () => {
-      window.clearTimeout(timer);
-      delete (window as unknown as Record<string, unknown>)[cbName];
-      script.remove();
-    };
-
-    (window as unknown as Record<string, unknown>)[cbName] = (data: T) => {
-      cleanup();
-      resolve(data);
-    };
-
-    script.src = `${url}${sep}${callbackParam}=${cbName}`;
-    script.onerror = () => {
-      cleanup();
-      reject(new Error('快讯接口加载失败'));
-    };
-    document.head.appendChild(script);
-  });
+function formatDateTime(tsMs: number): string {
+  const d = new Date(tsMs);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
 }
 
 function extractAStockCodes(stockList: string[] | undefined, text: string): string[] {
   const codes = new Set<string>();
   for (const raw of stockList || []) {
-    // 东方财富格式如 "0.000521"、"1.600519"
-    const m = String(raw).match(/^[01]\.(\d{6})$/);
+    const m = String(raw).match(/^[01]\.(\d{6})$/) || String(raw).match(/^(\d{6})\.(SS|SZ|SH|BJ)$/i);
     if (m) codes.add(m[1]);
   }
-  // 顺便从正文中提取括号里的 6 位 A 股代码，如 (000521) / （600519）
   const matches = text.matchAll(/[（(]([0368]\d{5})[）)]/g);
   for (const m of matches) {
     codes.add(m[1]);
   }
   return Array.from(codes);
+}
+
+async function fetchJsonWithTimeout<T>(url: string, timeoutMs = 9000): Promise<T> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const res = await fetch(url, { signal: controller.signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as T;
+  } finally {
+    window.clearTimeout(timer);
+  }
 }
 
 interface EastmoneyFastNewsResponse {
@@ -157,9 +139,12 @@ interface EastmoneyFastNewsResponse {
   };
 }
 
+/**
+ * 源 1：东方财富 7x24 快讯（原生支持 CORS Access-Control-Allow-Origin: *，直接标准 fetch 兼容 iOS Safari PWA）
+ */
 async function fetchEastmoneyChannel(fastColumn: string, channel: NewsChannel, pageSize = 35): Promise<LiveNewsItem[]> {
   const url = `https://np-weblist.eastmoney.com/comm/web/getFastNewsList?client=web&biz=web_724&fastColumn=${fastColumn}&sortEnd=&pageSize=${pageSize}&req_trace=${Date.now()}`;
-  const json = await fetchJsonp<EastmoneyFastNewsResponse>(url, 'callback');
+  const json = await fetchJsonWithTimeout<EastmoneyFastNewsResponse>(url);
   const rows = json?.data?.fastNewsList || [];
 
   return rows.map((row) => {
@@ -190,74 +175,83 @@ async function fetchEastmoneyChannel(fastColumn: string, channel: NewsChannel, p
   });
 }
 
-interface SinaZhiboResponse {
-  result?: {
-    data?: {
-      feed?: {
-        list?: Array<{
-          id?: number;
-          create_time?: string;
-          rich_text?: string;
-          docurl?: string;
-          tag?: Array<{ id?: string; name?: string }>;
-        }>;
-      };
-    };
+interface WscnLiveResponse {
+  data?: {
+    items?: Array<{
+      id?: number;
+      title?: string;
+      content_text?: string;
+      display_time?: number;
+      score?: number;
+      uri?: string;
+      symbols?: Array<{ key?: string }>;
+    }>;
   };
 }
 
-async function fetchSinaAStockNews(pageSize = 25): Promise<LiveNewsItem[]> {
-  // tag_id=10 为新浪 7x24 A股频道
-  const url = `https://zhibo.sina.com.cn/api/zhibo/feed?page=1&page_size=${pageSize}&zhibo_id=152&tag_id=10&dire=f&dpc=1`;
-  const json = await fetchJsonp<SinaZhiboResponse>(url, 'callback');
-  const rows = json?.result?.data?.feed?.list || [];
+/**
+ * 源 2：华尔街见闻 7x24 A股 & 全球实时快讯（原生支持浏览器 CORS fetch，速度极快）
+ */
+async function fetchWscnChannel(channelSlug: string, channel: NewsChannel, limit = 30): Promise<LiveNewsItem[]> {
+  const url = `https://api-one-wscn.awtmt.com/apiv1/content/lives?channel=${channelSlug}&client=pc&limit=${limit}&first_page=true&accept=live,vip-live`;
+  const json = await fetchJsonWithTimeout<WscnLiveResponse>(url);
+  const rows = json?.data?.items || [];
 
   return rows.map((row) => {
-    const raw = String(row.rich_text || '').replace(/<[^>]+>/g, '').trim();
-    const bracketMatch = raw.match(/^【([^】]+)】([\s\S]*)$/);
-    const title = bracketMatch ? bracketMatch[1].trim() : raw.slice(0, 48);
-    const summary = raw;
-    const cls = classifyNews(raw);
-    const showTime = String(row.create_time || '');
-    const ts = Date.parse(showTime.replace(/-/g, '/')) || Date.now();
-    const isImportant = (row.tag || []).some((t) => t.name === '焦点' || t.id === '1');
+    const summary = String(row.content_text || '').trim();
+    const title = String(row.title || '').trim() || summary.slice(0, 48);
+    const fullText = `${title} ${summary}`;
+    const cls = classifyNews(fullText);
+    const ts = (Number(row.display_time) || Math.floor(Date.now() / 1000)) * 1000;
+    const symbolKeys = (row.symbols || []).map((s) => String(s.key || ''));
 
     return {
-      id: `sina-${row.id}`,
-      source: '新浪财经',
-      channel: 'astock',
-      showTime,
+      id: `wscn-${row.id}`,
+      source: '华尔街见闻',
+      channel,
+      showTime: formatDateTime(ts),
       timestamp: ts,
       title,
-      summary,
-      isImportant,
+      summary: summary || title,
+      isImportant: Number(row.score) >= 2,
       sentiment: cls.sentiment,
       sentimentScore: cls.sentimentScore,
       hitKeywords: cls.hitKeywords,
       impactSectors: cls.impactSectors,
-      relatedCodes: extractAStockCodes([], raw),
-      url: row.docurl || undefined,
+      relatedCodes: extractAStockCodes(symbolKeys, fullText),
+      url: row.uri || undefined,
     };
   });
 }
 
 /**
- * 聚合拉取东方财富（全球要闻 102 + A股公司 103 + 行业 104）与新浪 A 股 7x24 实时快讯并智能去重
+ * 聚合拉取东方财富 + 华尔街见闻双源原生 CORS 7x24 实时快讯（不再使用易被 iOS Safari 拦截的 JSONP）
  */
 export async function fetchAllLiveNews(): Promise<LiveNewsItem[]> {
   const settled = await Promise.allSettled([
     fetchEastmoneyChannel('102', 'all', 35),
     fetchEastmoneyChannel('103', 'company', 25),
     fetchEastmoneyChannel('104', 'industry', 20),
-    fetchSinaAStockNews(20),
+    fetchWscnChannel('a-stock-channel', 'astock', 25),
+    fetchWscnChannel('global-channel', 'all', 20),
   ]);
 
   const merged: LiveNewsItem[] = [];
+  const errors: string[] = [];
   for (const r of settled) {
-    if (r.status === 'fulfilled') merged.push(...r.value);
+    if (r.status === 'fulfilled') {
+      merged.push(...r.value);
+    } else {
+      errors.push(r.reason instanceof Error ? r.reason.message : String(r.reason));
+    }
   }
 
-  // 按 id 和标题前缀去重（优先保留有 stockList 或官方红标的条）
+  // 若全部实时源因网络问题暂时不可达，抛错告知前端而不是静默展示空列表
+  if (merged.length === 0) {
+    throw new Error(`实时快讯源暂不可达（${errors[0] || '请检查网络连接'}），请点击「立即刷新」重试`);
+  }
+
+  // 按标题前缀智能去重（保留关联股票更全、或带重磅标记的条）
   const dedup = new Map<string, LiveNewsItem>();
   for (const item of merged) {
     const normKey = item.title.replace(/[^\u4e00-\u9fa5a-zA-Z0-9]/g, '').slice(0, 18) || item.id;
@@ -271,11 +265,11 @@ export async function fetchAllLiveNews(): Promise<LiveNewsItem[]> {
     }
   }
 
-  return Array.from(dedup.values()).sort((a, b) => b.timestamp - a.timestamp).slice(0, 90);
+  return Array.from(dedup.values()).sort((a, b) => b.timestamp - a.timestamp).slice(0, 100);
 }
 
 /**
- * 使用浏览器原生 WebAudio 播放轻柔的双音提示声（无需外部 mp3 资源）
+ * 使用浏览器原生 WebAudio 播放轻柔的双音提示声
  */
 export function playAlertBeep(isBearish = false) {
   try {
@@ -310,7 +304,7 @@ export async function interpretNewsWithAi(
   const model = (config.chatModel || '').trim();
 
   if (!apiKey || !baseUrl || !model) {
-    throw new Error('请先在「我的持仓分析 → AI 接口设置」中配置你的本机 API Key，即可一键 AI 解读重磅新闻。');
+    throw new Error('请先在「我的持仓 → AI 接口设置」中配置你的本机 API Key，即可一键 AI 解读重磅新闻。');
   }
 
   const resp = await fetch(`${baseUrl}/chat/completions`, {

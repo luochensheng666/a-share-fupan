@@ -1,5 +1,5 @@
 // 轻量 PWA Service Worker：静态壳秒开缓存，行情/复盘数据网络优先确保始终最新
-const CACHE_NAME = 'a-share-fupan-shell-v1';
+const CACHE_NAME = 'a-share-fupan-shell-v2';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

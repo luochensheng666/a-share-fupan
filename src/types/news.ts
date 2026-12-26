@@ -3,7 +3,7 @@ export type NewsChannel = 'all' | 'astock' | 'company' | 'industry';
 
 export interface LiveNewsItem {
   id: string;
-  source: '东方财富' | '新浪财经';
+  source: '东方财富' | '华尔街见闻' | '新浪财经';
   channel: NewsChannel;
   showTime: string;      // YYYY-MM-DD HH:mm:ss
   timestamp: number;     // 毫秒时间戳

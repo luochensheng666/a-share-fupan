@@ -152,18 +152,18 @@ export function LiveNewsPanel({
       {/* 顶部实时雷达状态栏与多空情绪条 */}
       <div className="terminal-card rounded-xl p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-rose-500/35 bg-rose-500/15 text-rose-400">
+          <div className="flex min-w-0 items-start gap-2.5">
+            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-rose-500/35 bg-rose-500/15 text-rose-400">
               <Radio className="h-5 w-5 animate-pulse" />
             </div>
-            <div>
-              <div className="flex items-center gap-2">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5">
                 <h2 className="text-sm font-bold text-slate-100">7×24 实时财经电报 · 利好/利空雷达</h2>
                 <span className="rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300">
-                  东方财富 + 新浪双源直连
+                  东方财富 + 华尔街见闻直连
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400">
+              <p className="mt-0.5 text-[11px] text-slate-400">
                 实时自动打标重大利好/利空、识别关联行业并监控持仓异动
                 {lastUpdated ? ` · 最近同步 ${lastUpdated}` : ''}
               </p>

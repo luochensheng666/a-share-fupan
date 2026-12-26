@@ -42,8 +42,11 @@ export function HeaderBar({
 
   return (
     <>
-      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090d14]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
+      <header
+        style={{ paddingTop: 'env(safe-area-inset-top)' }}
+        className="sticky top-0 z-30 border-b border-slate-800/80 bg-[#090d14]/95 backdrop-blur-md"
+      >
+        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 sm:gap-3 sm:px-6">
           {/* 左侧品牌标题 */}
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-rose-500/35 bg-gradient-to-br from-rose-500/20 to-amber-500/10 text-rose-400 shadow-inner sm:h-9 sm:w-9">
