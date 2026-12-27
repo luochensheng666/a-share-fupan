@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Loader2, RefreshCw } from 'lucide-react';
 import { AiAndNotesPanel } from './components/AiAndNotesPanel';
 import { BreakingNewsTicker } from './components/BreakingNewsTicker';
+import { DisciplineCoach } from './components/DisciplineCoach';
 import { HeaderBar, type ActivePage } from './components/HeaderBar';
 import { LimitUpLadder } from './components/LimitUpLadder';
 import { LiveNewsPanel } from './components/LiveNewsPanel';
@@ -13,13 +14,14 @@ import { SentimentPanel } from './components/SentimentPanel';
 import type { DailyReviewData, ReviewIndexFile } from './types/market';
 import type { LiveNewsItem, NewsAlertSettings } from './types/news';
 import type { HoldingItem } from './types/portfolio';
+import { computePositionTrafficLight } from './utils/disciplineService';
 import { formatAmount, formatPct } from './utils/format';
 import {
   fetchAllLiveNews,
   NEWS_SETTINGS_STORAGE_KEY,
   playAlertBeep,
 } from './utils/newsService';
-import { PORTFOLIO_STORAGE_KEY } from './utils/portfolioService';
+import { PORTFOLIO_CASH_KEY, PORTFOLIO_STORAGE_KEY } from './utils/portfolioService';
 
 const NOTE_STORAGE_PREFIX = 'a-share-fupan-note:';
 const INDEX_CACHE_KEY = 'a-share-fupan:cache:index:v1';
@@ -159,6 +161,21 @@ export default function App() {
     () => newsList.filter((i) => i.sentiment !== 'neutral' || i.isImportant).length,
     [newsList]
   );
+
+  // 今日大盘水温 -> 新手仓位红绿灯
+  const trafficLight = useMemo(
+    () => computePositionTrafficLight(dayData, indexData?.trends || []),
+    [dayData, indexData?.trends]
+  );
+
+  // 基于本地持仓成本 + 可用现金估算总资产与仓位（供「防亏护栏」定仓计算器自动带入）
+  const portfolioEstimate = useMemo(() => {
+    const costSum = holdings.reduce((s, h) => s + h.shares * h.costPrice, 0);
+    const cash = Math.max(0, Number(localStorage.getItem(PORTFOLIO_CASH_KEY)) || 0);
+    const total = costSum + cash;
+    const ratio = total > 0 ? (costSum / total) * 100 : 0;
+    return { total, ratio };
+  }, [holdings, activePage]);
 
   // 1. 加载历史索引 index.json（带自动重试与本地缓存秒开兜底）
   const loadIndex = useCallback(async () => {
@@ -314,6 +331,7 @@ export default function App() {
         onChangePage={setActivePage}
         holdingCount={holdings.length}
         newsPolarCount={newsPolarCount}
+        trafficLight={trafficLight}
         availableDates={indexData?.availableDates || []}
         selectedDate={selectedDate}
         onSelectDate={setSelectedDate}
@@ -327,8 +345,19 @@ export default function App() {
         {activePage === 'portfolio' && (
           <PortfolioCenter
             dayData={dayData}
+            trafficLight={trafficLight}
             holdings={holdings}
             onHoldingsChange={handleHoldingsChange}
+            onOpenDiscipline={() => setActivePage('discipline')}
+          />
+        )}
+
+        {activePage === 'discipline' && (
+          <DisciplineCoach
+            trafficLight={trafficLight}
+            estimatedTotalAssets={portfolioEstimate.total}
+            currentPositionRatioPct={portfolioEstimate.ratio}
+            todayDate={dayData?.date || new Date().toISOString().slice(0, 10)}
           />
         )}
 
@@ -378,7 +407,12 @@ export default function App() {
 
             {dayData && (
               <>
-                <MarketOverview data={dayData} trends={indexData?.trends || []} />
+                <MarketOverview
+                  data={dayData}
+                  trends={indexData?.trends || []}
+                  trafficLight={trafficLight}
+                  onOpenDiscipline={() => setActivePage('discipline')}
+                />
                 <SentimentPanel
                   data={dayData}
                   trends={indexData?.trends || []}

@@ -1,13 +1,16 @@
-import { ArrowDownRight, ArrowUpRight, BarChart3, Clock3, Flame } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, BarChart3, Clock3, Flame, ShieldAlert } from 'lucide-react';
+import type { PositionTrafficLight } from '../types/discipline';
 import type { DailyReviewData, TrendPoint } from '../types/market';
 import { formatAmount, formatAmountShortYi, formatPct, pctBgBadge, pctColor } from '../utils/format';
 
 interface MarketOverviewProps {
   data: DailyReviewData;
   trends?: TrendPoint[];
+  trafficLight?: PositionTrafficLight;
+  onOpenDiscipline?: () => void;
 }
 
-export function MarketOverview({ data, trends = [] }: MarketOverviewProps) {
+export function MarketOverview({ data, trends = [], trafficLight, onOpenDiscipline }: MarketOverviewProps) {
   const { indices, breadth, tailThreeMin } = data;
   const upPct = breadth.total > 0 ? (breadth.up / breadth.total) * 100 : 0;
   const flatPct = breadth.total > 0 ? (breadth.flat / breadth.total) * 100 : 0;
@@ -18,6 +21,78 @@ export function MarketOverview({ data, trends = [] }: MarketOverviewProps) {
 
   return (
     <section className="space-y-3">
+      {/* 今日大盘水温 -> 新手仓位红绿灯护栏 */}
+      {trafficLight && (
+        <div
+          className={`terminal-card flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3 ${
+            trafficLight.level === 'red'
+              ? 'border-rose-500/45 bg-gradient-to-r from-rose-500/12 via-slate-900/95 to-slate-900/90'
+              : trafficLight.level === 'yellow'
+                ? 'border-amber-500/40 bg-gradient-to-r from-amber-500/10 via-slate-900/95 to-slate-900/90'
+                : 'border-emerald-500/40 bg-gradient-to-r from-emerald-500/10 via-slate-900/95 to-slate-900/90'
+          }`}
+        >
+          <div className="flex min-w-0 flex-1 items-start gap-3">
+            {/* 呼吸交通信号灯 */}
+            <div className="mt-0.5 flex shrink-0 items-center gap-1 rounded-full border border-slate-700/80 bg-slate-950/90 px-2 py-1.5">
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${
+                  trafficLight.level === 'red' ? 'animate-pulse bg-[#ff4d5a] shadow-[0_0_8px_#ff4d5a]' : 'bg-slate-800'
+                }`}
+              />
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${
+                  trafficLight.level === 'yellow' ? 'animate-pulse bg-amber-400 shadow-[0_0_8px_#fbbf24]' : 'bg-slate-800'
+                }`}
+              />
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${
+                  trafficLight.level === 'green' ? 'animate-pulse bg-[#16c784] shadow-[0_0_8px_#16c784]' : 'bg-slate-800'
+                }`}
+              />
+            </div>
+
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  className={`text-xs font-bold sm:text-sm ${
+                    trafficLight.level === 'red'
+                      ? 'text-rose-300'
+                      : trafficLight.level === 'yellow'
+                        ? 'text-amber-300'
+                        : 'text-emerald-300'
+                  }`}
+                >
+                  大盘仓位信号：{trafficLight.title}
+                </span>
+                <span className="rounded-md border border-slate-700 bg-slate-900/90 px-2 py-0.5 text-[11px] font-bold text-slate-100 tabular-nums">
+                  建议总仓位 ≤ {trafficLight.maxTotalPosPct}% · 单票 ≤ {trafficLight.maxSinglePosPct}%
+                </span>
+              </div>
+              <p className="mt-1 text-xs leading-relaxed text-slate-300">{trafficLight.actionSummary}</p>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {trafficLight.reasons.map((r) => (
+                  <span key={r} className="rounded bg-slate-800/80 px-1.5 py-0.5 text-[10px] text-slate-400">
+                    {r}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {onOpenDiscipline && (
+            <button
+              type="button"
+              onClick={onOpenDiscipline}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs font-medium text-amber-300 transition hover:border-amber-500/50 hover:bg-slate-800"
+            >
+              <ShieldAlert className="h-3.5 w-3.5" />
+              买前冷静清单 / 定仓
+            </button>
+          )}
+        </div>
+      )}
+
       {/* 6 大核心指数卡片 */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {indices.map((idx) => {

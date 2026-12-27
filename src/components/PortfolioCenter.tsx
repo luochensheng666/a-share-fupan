@@ -13,11 +13,13 @@ import {
   PieChart,
   Plus,
   RefreshCw,
+  ShieldAlert,
   ShieldCheck,
   Sparkles,
   Trash2,
   Wallet,
 } from 'lucide-react';
+import type { PositionTrafficLight, StockTrendLine } from '../types/discipline';
 import type { DailyReviewData } from '../types/market';
 import type {
   HoldingItem,
@@ -26,6 +28,7 @@ import type {
   ParsedHoldingCandidate,
   PortfolioDiagnosis,
 } from '../types/portfolio';
+import { fetchBatchTrendLines } from '../utils/disciplineService';
 import { eastmoneyStockUrl, formatPct, pctBgBadge, pctColor } from '../utils/format';
 import {
   buildDesensitizedPrompt,
@@ -47,8 +50,10 @@ import {
 
 interface PortfolioCenterProps {
   dayData: DailyReviewData | null;
+  trafficLight?: PositionTrafficLight;
   holdings: HoldingItem[];
   onHoldingsChange: (next: HoldingItem[]) => void;
+  onOpenDiscipline?: () => void;
 }
 
 function formatMoney(val: number, showSign = false): string {
@@ -75,13 +80,20 @@ function actionBadgeStyle(action: string): string {
   }
 }
 
-export function PortfolioCenter({ dayData, holdings, onHoldingsChange }: PortfolioCenterProps) {
+export function PortfolioCenter({
+  dayData,
+  trafficLight,
+  holdings,
+  onHoldingsChange,
+  onOpenDiscipline,
+}: PortfolioCenterProps) {
   const [cash, setCash] = useState<number>(() => {
     const raw = localStorage.getItem(PORTFOLIO_CASH_KEY);
     const n = Number(raw);
     return Number.isFinite(n) && n >= 0 ? n : 0;
   });
   const [quotes, setQuotes] = useState<Record<string, LiveQuote>>({});
+  const [trendLines, setTrendLines] = useState<Record<string, StockTrendLine>>({});
   const [refreshing, setRefreshing] = useState(false);
   const [quoteTime, setQuoteTime] = useState<string>('');
   const [quoteError, setQuoteError] = useState<string>('');
@@ -124,6 +136,10 @@ export function PortfolioCenter({ dayData, holdings, onHoldingsChange }: Portfol
       const map = await fetchLiveQuotes(list.map((h) => h.code));
       setQuotes(map);
       setQuoteTime(new Date().toLocaleTimeString('zh-CN', { hour12: false }));
+      // 同步拉取每只持仓股的真实 MA5 / MA20 生命线
+      fetchBatchTrendLines(list.map((h) => ({ code: h.code, livePrice: map[h.code]?.price }))).then((lines) => {
+        setTrendLines(lines);
+      });
     } catch (err) {
       setQuoteError(err instanceof Error ? err.message : '拉取最新行情失败');
     } finally {
@@ -163,7 +179,33 @@ export function PortfolioCenter({ dayData, holdings, onHoldingsChange }: Portfol
       }))
       .sort((a, b) => b.weight - a.weight);
 
-    const topIndustry = industries[0];
+      const topIndustry = industries[0];
+    const maxSingleHolding = enriched[0];
+    const brokenMa20List = enriched.filter((h) => trendLines[h.code] && !trendLines[h.code].aboveMa20);
+    const missingStopLossCount = enriched.filter((h) => !h.stopLoss).length;
+
+    const riskAlerts: string[] = [];
+    if (trafficLight && positionRatio > trafficLight.maxTotalPosPct + 5) {
+      riskAlerts.push(
+        `当前总仓位 ${positionRatio.toFixed(1)}%，超出今日「${trafficLight.title}」建议上限（≤${trafficLight.maxTotalPosPct}%）达 +${(positionRatio - trafficLight.maxTotalPosPct).toFixed(1)}%，严禁继续加仓，优先逢反抽降仓！`
+      );
+    }
+    if (maxSingleHolding && maxSingleHolding.weightPct > 25) {
+      riskAlerts.push(
+        `单票严重超重：${maxSingleHolding.name} 占持仓市值 ${maxSingleHolding.weightPct}%（远超新手 25% 单票红线），极易因单只票回撤拖垮全账户。`
+      );
+    }
+    if (brokenMa20List.length > 0) {
+      riskAlerts.push(
+        `${brokenMa20List.length} 只持仓跌破 20 日生命线（${brokenMa20List.map((s) => s.name).join('、')}），处于空头弱势区间，切忌逆势摊低成本。`
+      );
+    }
+    if (missingStopLossCount > 0) {
+      riskAlerts.push(
+        `有 ${missingStopLossCount} 只持仓未设定硬止损位，点击行末编辑图标补上防守价，防止小亏拖成深套。`
+      );
+    }
+
     return {
       totalMarketValue,
       totalCost,
@@ -175,8 +217,9 @@ export function PortfolioCenter({ dayData, holdings, onHoldingsChange }: Portfol
       positionRatio,
       industries,
       topIndustry,
+      riskAlerts,
     };
-  }, [enriched, cash]);
+  }, [enriched, cash, trafficLight, trendLines]);
 
   // ECharts 1：个股仓位环图
   useEffect(() => {
@@ -446,6 +489,34 @@ export function PortfolioCenter({ dayData, holdings, onHoldingsChange }: Portfol
         </div>
       ) : (
         <>
+          {/* 实战风控红牌预警横幅（超仓 / 单票超25% / 破MA20 / 未设止损） */}
+          {summary.riskAlerts.length > 0 && (
+            <div className="terminal-card rounded-xl border-rose-500/45 bg-rose-500/10 p-4 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2 font-bold text-rose-300">
+                  <ShieldAlert className="h-4 w-4 shrink-0" />
+                  <span>触发 {summary.riskAlerts.length} 项新手防亏风控警报</span>
+                </div>
+                {onOpenDiscipline && (
+                  <button
+                    type="button"
+                    onClick={onOpenDiscipline}
+                    className="rounded-md border border-rose-400/50 bg-rose-500/20 px-2.5 py-1 text-[11px] font-medium text-rose-200 hover:bg-rose-500/30"
+                  >
+                    打开防亏护栏 / 记错题 →
+                  </button>
+                )}
+              </div>
+              <ul className="mt-2 space-y-1 text-rose-100/90">
+                {summary.riskAlerts.map((msg, i) => (
+                  <li key={i} className="leading-relaxed">
+                    • {msg}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* 5 项账户全景 KPI 卡 */}
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-5">
             <div className="terminal-card rounded-xl p-3.5">
@@ -559,116 +630,171 @@ export function PortfolioCenter({ dayData, holdings, onHoldingsChange }: Portfol
             </div>
 
             <div className="mt-3 overflow-x-auto">
-              <table className="w-full min-w-[920px] text-left text-xs tabular-nums">
+              <table className="w-full min-w-[1060px] text-left text-xs tabular-nums">
                 <thead>
                   <tr className="border-b border-slate-800 text-[11px] text-slate-400">
                     <th className="py-2 pr-3 font-medium">股票 / 行业</th>
                     <th className="py-2 pr-3 text-right font-medium">持仓股数</th>
                     <th className="py-2 pr-3 text-right font-medium">现价 / 成本</th>
+                    <th className="py-2 pr-3 font-medium">MA20 生命线趋势</th>
                     <th className="py-2 pr-3 text-right font-medium">当日涨跌 (vs上证)</th>
-                    <th className="py-2 pr-3 text-right font-medium">当日盈亏</th>
-                    <th className="py-2 pr-3 text-right font-medium">累计盈亏</th>
+                    <th className="py-2 pr-3 text-right font-medium">累计盈亏 / 回本需涨</th>
                     <th className="py-2 pr-3 text-right font-medium">市值 / 占比</th>
-                    <th className="py-2 pr-3 font-medium">盘面联动 / 逻辑</th>
+                    <th className="py-2 pr-3 font-medium">止损距离 / 盘面标签</th>
                     <th className="py-2 text-right font-medium">操作</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-800/60">
-                  {enriched.map((h) => (
-                    <tr key={h.id} className="hover:bg-slate-800/35">
-                      <td className="py-2.5 pr-3">
-                        <div className="flex items-center gap-1.5">
-                          <a
-                            href={eastmoneyStockUrl(h.code)}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-slate-100 hover:text-rose-300"
-                          >
-                            {h.name}
-                            <ExternalLink className="h-3 w-3 opacity-50" />
-                          </a>
-                          <span className="font-mono text-[10px] text-slate-500">{h.code}</span>
-                        </div>
-                        <div className="mt-0.5 text-[10px] text-slate-400">{h.industry}</div>
-                      </td>
+                  {enriched.map((h) => {
+                    const tl = trendLines[h.code];
+                    const recoverNeedPct =
+                      h.totalPnl < 0 && h.livePrice > 0
+                        ? ((h.costPrice / h.livePrice - 1) * 100)
+                        : 0;
+                    const stopDistPct =
+                      h.stopLoss && h.livePrice > 0
+                        ? ((h.livePrice - h.stopLoss) / h.livePrice) * 100
+                        : null;
+                    return (
+                      <tr key={h.id} className="hover:bg-slate-800/35">
+                        <td className="py-2.5 pr-3">
+                          <div className="flex items-center gap-1.5">
+                            <a
+                              href={eastmoneyStockUrl(h.code)}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 font-semibold text-slate-100 hover:text-rose-300"
+                            >
+                              {h.name}
+                              <ExternalLink className="h-3 w-3 opacity-50" />
+                            </a>
+                            <span className="font-mono text-[10px] text-slate-500">{h.code}</span>
+                          </div>
+                          <div className="mt-0.5 text-[10px] text-slate-400">{h.industry}</div>
+                        </td>
 
-                      <td className="py-2.5 pr-3 text-right text-slate-200">{h.shares.toLocaleString()}</td>
+                        <td className="py-2.5 pr-3 text-right text-slate-200">{h.shares.toLocaleString()}</td>
 
-                      <td className="py-2.5 pr-3 text-right">
-                        <div className="font-semibold text-slate-100">{h.livePrice.toFixed(2)}</div>
-                        <div className="text-[10px] text-slate-400">成本 {h.costPrice.toFixed(2)}</div>
-                      </td>
+                        <td className="py-2.5 pr-3 text-right">
+                          <div className="font-semibold text-slate-100">{h.livePrice.toFixed(3).replace(/0$/, '')}</div>
+                          <div className="text-[10px] text-slate-400">成本 {h.costPrice.toFixed(3).replace(/0$/, '')}</div>
+                        </td>
 
-                      <td className="py-2.5 pr-3 text-right">
-                        <span className={`inline-block rounded border px-1.5 py-0.5 text-[11px] font-semibold ${pctBgBadge(h.changePct)}`}>
-                          {formatPct(h.changePct)}
-                        </span>
-                        <div className={`mt-0.5 text-[10px] ${pctColor(h.alphaVsSh)}`}>
-                          相对大盘 {formatPct(h.alphaVsSh)}
-                        </div>
-                      </td>
+                        <td className="py-2.5 pr-3">
+                          {tl ? (
+                            <div>
+                              <span
+                                className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-semibold ${
+                                  tl.aboveMa20
+                                    ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300'
+                                    : 'border-rose-500/40 bg-rose-500/15 text-rose-300'
+                                }`}
+                              >
+                                {tl.aboveMa20 ? '● 站稳 MA20' : '● 破位空头'}
+                              </span>
+                              <div className="mt-0.5 text-[10px] text-slate-400">
+                                MA20 {tl.ma20.toFixed(2)} ({tl.ma20BiasPct >= 0 ? '+' : ''}
+                                {tl.ma20BiasPct.toFixed(1)}%)
+                              </div>
+                            </div>
+                          ) : (
+                            <span className="text-[10px] text-slate-500">均线加载中...</span>
+                          )}
+                        </td>
 
-                      <td className={`py-2.5 pr-3 text-right font-medium ${pctColor(h.dayPnl)}`}>
-                        {formatMoney(h.dayPnl, true)}
-                      </td>
+                        <td className="py-2.5 pr-3 text-right">
+                          <span className={`inline-block rounded border px-1.5 py-0.5 text-[11px] font-semibold ${pctBgBadge(h.changePct)}`}>
+                            {formatPct(h.changePct)}
+                          </span>
+                          <div className={`mt-0.5 text-[10px] ${pctColor(h.dayPnl)}`}>
+                            今日 {formatMoney(h.dayPnl, true)}
+                          </div>
+                        </td>
 
-                      <td className={`py-2.5 pr-3 text-right font-semibold ${pctColor(h.totalPnl)}`}>
-                        <div>{formatMoney(h.totalPnl, true)}</div>
-                        <div className="text-[10px]">{formatPct(h.totalPnlPct)}</div>
-                      </td>
+                        <td className={`py-2.5 pr-3 text-right font-semibold ${pctColor(h.totalPnl)}`}>
+                          <div>
+                            {formatMoney(h.totalPnl, true)} ({formatPct(h.totalPnlPct)})
+                          </div>
+                          {recoverNeedPct > 0.5 && (
+                            <div className="mt-0.5 text-[10px] font-normal text-amber-300/90">
+                              回本需涨 +{recoverNeedPct.toFixed(1)}%
+                            </div>
+                          )}
+                        </td>
 
-                      <td className="py-2.5 pr-3 text-right">
-                        <div className="text-slate-200">{formatMoney(h.marketValue)}</div>
-                        <div className="text-[10px] text-sky-300">{h.weightPct}%</div>
-                      </td>
+                        <td className="py-2.5 pr-3 text-right">
+                          <div className="text-slate-200">{formatMoney(h.marketValue)}</div>
+                          <div className={`text-[10px] font-semibold ${h.weightPct > 25 ? 'text-[#ff4d5a]' : 'text-sky-300'}`}>
+                            {h.weightPct}%{h.weightPct > 25 ? ' ⚠超重' : ''}
+                          </div>
+                        </td>
 
-                      <td className="max-w-[220px] py-2.5 pr-3">
-                        <div className="flex flex-wrap gap-1">
-                          {h.marketTags.map((tag) => (
-                            <span
-                              key={tag}
-                              className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
-                                /涨停|主力净流入|目标位/.test(tag)
-                                  ? 'bg-rose-500/20 text-rose-300'
-                                  : /跌停|止损|净流出/.test(tag)
-                                    ? 'bg-emerald-500/20 text-emerald-300'
-                                    : 'bg-amber-500/20 text-amber-300'
+                        <td className="max-w-[220px] py-2.5 pr-3">
+                          {stopDistPct !== null ? (
+                            <div
+                              className={`text-[10px] font-semibold ${
+                                stopDistPct <= 0 ? 'text-[#ff4d5a]' : stopDistPct <= 3 ? 'text-amber-300' : 'text-slate-300'
                               }`}
                             >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                        {h.thesis && <div className="mt-1 truncate text-[10px] text-slate-400" title={h.thesis}>{h.thesis}</div>}
-                        {(h.stopLoss || h.targetPrice) && (
-                          <div className="mt-0.5 text-[10px] text-slate-500">
-                            {h.stopLoss ? `止损 ${h.stopLoss}` : ''} {h.targetPrice ? `目标 ${h.targetPrice}` : ''}
+                              {stopDistPct <= 0
+                                ? `🚨 已破止损位 ${h.stopLoss}！`
+                                : `距止损(${h.stopLoss}) 还剩 ${stopDistPct.toFixed(1)}%`}
+                            </div>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => setEditingItem(h)}
+                              className="text-[10px] text-amber-400/80 underline decoration-dashed hover:text-amber-300"
+                            >
+                              未设硬止损位（点此补上）
+                            </button>
+                          )}
+                          <div className="mt-1 flex flex-wrap gap-1">
+                            {h.marketTags.map((tag) => (
+                              <span
+                                key={tag}
+                                className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+                                  /涨停|主力净流入|目标位/.test(tag)
+                                    ? 'bg-rose-500/20 text-rose-300'
+                                    : /跌停|止损|净流出/.test(tag)
+                                      ? 'bg-emerald-500/20 text-emerald-300'
+                                      : 'bg-amber-500/20 text-amber-300'
+                                }`}
+                              >
+                                {tag}
+                              </span>
+                            ))}
                           </div>
-                        )}
-                      </td>
+                          {h.thesis && (
+                            <div className="mt-0.5 truncate text-[10px] text-slate-400" title={h.thesis}>
+                              {h.thesis}
+                            </div>
+                          )}
+                        </td>
 
-                      <td className="py-2.5 text-right">
-                        <div className="inline-flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setEditingItem(h)}
-                            title="编辑"
-                            className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-sky-300"
-                          >
-                            <Edit3 className="h-3.5 w-3.5" />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => onHoldingsChange(holdings.filter((item) => item.id !== h.id))}
-                            title="删除"
-                            className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-rose-400"
-                          >
-                            <Trash2 className="h-3.5 w-3.5" />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
+                        <td className="py-2.5 text-right">
+                          <div className="inline-flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setEditingItem(h)}
+                              title="编辑持仓与止损位"
+                              className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-sky-300"
+                            >
+                              <Edit3 className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => onHoldingsChange(holdings.filter((item) => item.id !== h.id))}
+                              title="删除"
+                              className="rounded p-1 text-slate-400 hover:bg-slate-800 hover:text-rose-400"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
                 </tbody>
               </table>
             </div>

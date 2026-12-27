@@ -7,17 +7,20 @@ import {
   Download,
   LayoutDashboard,
   Radio,
+  ShieldCheck,
 } from 'lucide-react';
+import type { PositionTrafficLight } from '../types/discipline';
 import type { DailyReviewData } from '../types/market';
 import { stageBadgeStyle } from '../utils/format';
 
-export type ActivePage = 'market' | 'news' | 'portfolio';
+export type ActivePage = 'market' | 'news' | 'portfolio' | 'discipline';
 
 interface HeaderBarProps {
   activePage: ActivePage;
   onChangePage: (page: ActivePage) => void;
   holdingCount: number;
   newsPolarCount: number;
+  trafficLight?: PositionTrafficLight;
   availableDates: string[];
   selectedDate: string;
   onSelectDate: (date: string) => void;
@@ -30,6 +33,7 @@ export function HeaderBar({
   onChangePage,
   holdingCount,
   newsPolarCount,
+  trafficLight,
   availableDates,
   selectedDate,
   onSelectDate,
@@ -39,6 +43,13 @@ export function HeaderBar({
   const currentIdx = availableDates.indexOf(selectedDate);
   const hasPrev = currentIdx >= 0 && currentIdx < availableDates.length - 1;
   const hasNext = currentIdx > 0;
+
+  const lightDot =
+    trafficLight?.level === 'red'
+      ? 'bg-[#ff4d5a]'
+      : trafficLight?.level === 'yellow'
+        ? 'bg-amber-400'
+        : 'bg-[#16c784]';
 
   return (
     <>
@@ -57,19 +68,19 @@ export function HeaderBar({
                 <h1 className="text-sm font-bold tracking-tight text-slate-100 sm:text-lg">大A每日复盘终端</h1>
                 {data && (
                   <span
-                    className={`hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium md:inline-flex ${stageBadgeStyle(data.sentiment.stageColor)}`}
+                    className={`hidden items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium xl:inline-flex ${stageBadgeStyle(data.sentiment.stageColor)}`}
                   >
                     {data.sentiment.stage} · {data.sentiment.score}分
                   </span>
                 )}
               </div>
               <p className="hidden text-[11px] text-slate-400 sm:block">
-                大盘情绪 / 7×24 利好利空快讯 / 连板天梯 / 本机持仓诊断
+                大盘情绪 / 7×24 快讯 / 持仓生命线 / 防亏纪律护栏
               </p>
             </div>
           </div>
 
-          {/* 中间主视图切换 Tab（桌面和平板显示；手机端在底部固定 App 导航栏） */}
+          {/* 中间主视图切换 Tab（桌面和平板显示；手机端在底部固定 4-Tab App 导航栏） */}
           <nav className="hidden items-center rounded-xl border border-slate-800 bg-slate-900/90 p-1 text-xs md:flex">
             <button
               type="button"
@@ -110,6 +121,17 @@ export function HeaderBar({
                   {holdingCount}
                 </span>
               )}
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangePage('discipline')}
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium transition ${
+                activePage === 'discipline' ? 'bg-slate-800 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
+              防亏护栏
+              {trafficLight && <span className={`h-2 w-2 rounded-full ${lightDot}`} />}
             </button>
           </nav>
 
@@ -168,12 +190,12 @@ export function HeaderBar({
         </div>
       </header>
 
-      {/* 移动端底部原生感 App 固定导航栏（手机单手切换 大盘 / 快讯 / 持仓） */}
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-slate-800/90 bg-[#0b1019]/95 px-2 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+      {/* 移动端底部原生感 4-Tab 固定导航栏 */}
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-slate-800/90 bg-[#0b1019]/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
         <button
           type="button"
           onClick={() => onChangePage('market')}
-          className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium ${
+          className={`flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-medium ${
             activePage === 'market' ? 'text-rose-400' : 'text-slate-400'
           }`}
         >
@@ -184,14 +206,14 @@ export function HeaderBar({
         <button
           type="button"
           onClick={() => onChangePage('news')}
-          className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium ${
+          className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-medium ${
             activePage === 'news' ? 'text-amber-400' : 'text-slate-400'
           }`}
         >
           <Radio className="h-4 w-4" />
           <span>实时快讯</span>
           {newsPolarCount > 0 && (
-            <span className="absolute right-[24%] top-1.5 rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white tabular-nums">
+            <span className="absolute right-[18%] top-1 rounded-full bg-rose-500 px-1 text-[9px] font-bold text-white tabular-nums">
               {newsPolarCount > 99 ? '99+' : newsPolarCount}
             </span>
           )}
@@ -200,17 +222,29 @@ export function HeaderBar({
         <button
           type="button"
           onClick={() => onChangePage('portfolio')}
-          className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium ${
+          className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-medium ${
             activePage === 'portfolio' ? 'text-sky-400' : 'text-slate-400'
           }`}
         >
           <Briefcase className="h-4 w-4" />
           <span>我的持仓</span>
           {holdingCount > 0 && (
-            <span className="absolute right-[24%] top-1.5 rounded-full bg-sky-500 px-1 text-[9px] font-bold text-slate-950 tabular-nums">
+            <span className="absolute right-[18%] top-1 rounded-full bg-sky-500 px-1 text-[9px] font-bold text-slate-950 tabular-nums">
               {holdingCount}
             </span>
           )}
+        </button>
+
+        <button
+          type="button"
+          onClick={() => onChangePage('discipline')}
+          className={`relative flex flex-col items-center justify-center gap-0.5 py-2 text-[10px] font-medium ${
+            activePage === 'discipline' ? 'text-emerald-400' : 'text-slate-400'
+          }`}
+        >
+          <ShieldCheck className="h-4 w-4" />
+          <span>防亏护栏</span>
+          {trafficLight && <span className={`absolute right-[24%] top-1.5 h-2 w-2 rounded-full ${lightDot}`} />}
         </button>
       </nav>
     </>
