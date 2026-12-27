@@ -370,9 +370,221 @@ async function enrichLimitDownReasons(limitDownPool, isLatest) {
       s.reasonTag = inferred.reasonTag;
       s.reasonDetail = inferred.reasonDetail;
     }
+    // 统一生成「能否抄底」风控独立见解
+    const bottomView = evaluateLimitDownBottom(s);
+    s.bottomLevel = bottomView.bottomLevel;
+    s.bottomTag = bottomView.bottomTag;
+    s.bottomComment = bottomView.bottomComment;
   }
 
   return limitDownPool;
+}
+
+/**
+ * 跌停股「能否抄底」独立风控研判（结合 PDF「下跌趋势第一次高量=诱多」与基本面排雷）
+ */
+function evaluateLimitDownBottom(stock) {
+  const tag = stock.reasonTag || '';
+  // 1. 基本面硬伤 / 退市 / 立案处罚 -> 绝对红牌禁止抄底
+  if (/面值|退市|立案|处罚|ST风险|账户冻结/.test(tag) || stock.price <= 1.05 || /^\*?ST/i.test(stock.name)) {
+    return {
+      bottomLevel: 'forbid',
+      bottomTag: '严禁抄底',
+      bottomComment: `存在${tag || '退市/监管'}硬伤，属于无底洞型风险股，无论连跌几天都严禁伸手抄底！`,
+    };
+  }
+
+  // 2. 一字死封无量 / 巨额封单压顶 / 司法拍卖冻结 -> 筹码未出清严禁接飞刀
+  if (stock.isOneWord && (stock.turnoverRate < 2.0 || stock.sealAmount >= 5000e4)) {
+    const sealYi = (stock.sealAmount / 1e8).toFixed(2);
+    return {
+      bottomLevel: 'avoid',
+      bottomTag: '严禁接飞刀',
+      bottomComment: `全天一字无量封死（换手仅 ${stock.turnoverRate.toFixed(2)}%，卖盘封单 ${sealYi} 亿），筹码完全锁死未出清，绝不可提前猜底。`,
+    };
+  }
+
+  if (/股权冻结|司法拍卖|诉讼|仲裁|业绩|减持/.test(tag)) {
+    return {
+      bottomLevel: 'avoid',
+      bottomTag: '暂勿抄底',
+      bottomComment: `受${tag}利空压制且封死跌停，需等利空充分消化、放量止跌并重回 5 日线上方后再谈观察。`,
+    };
+  }
+
+  // 3. 纯情绪补跌 / 板块拖累 -> 提醒 PDF「下跌趋势首次高量=诱多」，等企稳再看
+  return {
+    bottomLevel: 'watch',
+    bottomTag: '防诱多·暂观望',
+    bottomComment:
+      stock.continuousDown >= 2
+        ? `连续 ${stock.continuousDown} 天跌停属情绪退潮核按钮；谨记「下跌趋势首次放量=诱多」，需等放量翘板且次日不再创新低再观察。`
+        : `受${stock.industry}板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。`,
+  };
+}
+
+const UP_REASON_RULES = [
+  [/重组|并购|收购|股权转让|控制权变更|借壳/, '并购重组催化'],
+  [/业绩预增|扭亏为盈|净利.*增长|大幅预增/, '业绩预增催化'],
+  [/中标|重大合同|战略合作|签署.*协议|大额订单/, '重大订单/合作'],
+  [/回购|增持/, '回购/增持利好'],
+  [/获批|注册证|新药|临床|突破|投产/, '研发/投产突破'],
+];
+
+/**
+ * 为涨停股补充官方公告归因 + 7维度「能否延续」客观研判（融合 PDF 首板回调低吸与尾盘放量风险铁律）
+ */
+async function enrichLimitUpAnalysis(limitUpPool, sectorThemes, sentiment, isLatest) {
+  if (!limitUpPool.length) return limitUpPool;
+  const themeCountMap = new Map((sectorThemes || []).map((t) => [t.name, t.count]));
+
+  // 按连板高度 -> 首封时间排序
+  limitUpPool.sort(
+    (a, b) => b.continuous - a.continuous || a.firstSealTime.localeCompare(b.firstSealTime) || b.sealAmount - a.sealAmount
+  );
+
+  // 最新交易日为全部连板股及前排首板（最多 18 只）查一次官方近期公告，提炼真实催化原因
+  const annTargets = isLatest ? limitUpPool.filter((s) => s.continuous >= 2).concat(limitUpPool.filter((s) => s.continuous === 1).slice(0, 10)).slice(0, 18) : [];
+  const annCache = new Map();
+  for (const s of annTargets) {
+    const anns = await fetchStockAnnouncements(s.code);
+    annCache.set(s.code, anns);
+    await new Promise((r) => setTimeout(r, 50));
+  }
+
+  for (const s of limitUpPool) {
+    const firstHHMM = Number(s.firstSealTime.replace(/:/g, '').slice(0, 4)) || 1500;
+    const isOneWord = firstHHMM <= 926 && s.openTimes === 0 && s.turnoverRate < 5;
+    s.isOneWord = isOneWord;
+
+    const sectorCnt = themeCountMap.get(s.industry) || 1;
+    const sealRatioPct = s.floatMarketCap > 0 ? (s.sealAmount / s.floatMarketCap) * 100 : 0;
+
+    // 1. 涨停归因（公告催化优先，其次主线板块共振，其次形态归因）
+    const anns = annCache.get(s.code) || [];
+    let matchedAnn = null;
+    let annTag = '';
+    for (const [re, label] of UP_REASON_RULES) {
+      const hit = anns.find((a) => re.test(a.title));
+      if (hit) {
+        matchedAnn = hit;
+        annTag = label;
+        break;
+      }
+    }
+
+    if (matchedAnn) {
+      s.reasonTag = annTag;
+      s.reasonDetail = `${matchedAnn.date} 公告：${matchedAnn.title.replace(/^[^:：]+[:：]/, '').trim()}`;
+      s.announcementUrl = matchedAnn.artCode
+        ? `https://data.eastmoney.com/notices/detail/${s.code}/${matchedAnn.artCode}.html`
+        : '';
+    } else if (sectorCnt >= 3) {
+      const latestAnn = anns[0];
+      s.reasonTag = `主线共振(${s.industry}${sectorCnt}板)`;
+      s.reasonDetail = `${s.industry}板块当日共 ${sectorCnt} 只涨停形成主线合力${s.continuous >= 2 ? `，该股为板块 ${s.continuous} 连板核心领涨` : ''}${latestAnn ? `；近期公告(${latestAnn.date})：${latestAnn.title.replace(/^[^:：]+[:：]/, '')}` : ''}`;
+      s.announcementUrl = latestAnn?.artCode
+        ? `https://data.eastmoney.com/notices/detail/${s.code}/${latestAnn.artCode}.html`
+        : '';
+    } else if (s.continuous >= 2) {
+      const abn = anns.find((a) => /异常波动|风险提示/.test(a.title)) || anns[0];
+      s.reasonTag = `${s.continuous}连板情绪抱团`;
+      s.reasonDetail = `${s.industry}方向连板高标（${s.boardStat}）${abn ? `；近期公告(${abn.date})：${abn.title.replace(/^[^:：]+[:：]/, '')}` : '，资金聚焦连板接力'}`;
+      s.announcementUrl = abn?.artCode ? `https://data.eastmoney.com/notices/detail/${s.code}/${abn.artCode}.html` : '';
+    } else {
+      const latestAnn = anns[0];
+      s.reasonTag = sectorCnt === 2 ? `${s.industry}联动首板` : `${s.industry}个股首板`;
+      s.reasonDetail = latestAnn
+        ? `所属${s.industry}；近期公告(${latestAnn.date})：${latestAnn.title.replace(/^[^:：]+[:：]/, '')}`
+        : `所属${s.industry}，首封 ${s.firstSealTime.slice(0, 5)}，换手 ${s.turnoverRate.toFixed(1)}%`;
+      s.announcementUrl = latestAnn?.artCode
+        ? `https://data.eastmoney.com/notices/detail/${s.code}/${latestAnn.artCode}.html`
+        : '';
+    }
+
+    // 2. 判定是否命中 PDF「注册制自然首板回调低吸池」硬条件（非一字自然首板 + 换手>=3% + 流通市值<=300亿 + 炸板<=2）
+    const lowBuyCandidate =
+      s.continuous === 1 &&
+      !isOneWord &&
+      s.turnoverRate >= 3 &&
+      s.floatMarketCap > 0 &&
+      s.floatMarketCap <= 300e8 &&
+      s.openTimes <= 2;
+    s.lowBuyCandidate = lowBuyCandidate;
+
+    // 3. 7 维度综合研判「能否延续」
+    let score = 0;
+    const notes = [];
+
+    if (firstHHMM <= 935) {
+      score += 2;
+      notes.push('早盘快速封板筹码意愿强');
+    } else if (firstHHMM <= 1030) {
+      score += 1;
+    } else if (firstHHMM >= 1400) {
+      score -= 2;
+      notes.push('尾盘偷袭封板（触发尾盘放量风险提示）');
+    }
+
+    if (s.openTimes === 0) {
+      score += 1;
+    } else if (s.openTimes >= 3) {
+      score -= 2;
+      notes.push(`盘中反复炸板 ${s.openTimes} 次分歧剧烈`);
+    } else {
+      score -= 1;
+      notes.push(`盘中炸板 ${s.openTimes} 次有分歧`);
+    }
+
+    if (sealRatioPct >= 2.5) {
+      score += 2;
+      notes.push(`封单占流通盘 ${sealRatioPct.toFixed(1)}% 扎实`);
+    } else if (sealRatioPct >= 0.8) {
+      score += 1;
+    } else {
+      score -= 1;
+      notes.push('封单偏薄');
+    }
+
+    if (sectorCnt >= 3) {
+      score += 2;
+      notes.push(`主线板块 ${sectorCnt} 家助攻`);
+    } else if (sectorCnt === 1 && s.continuous === 1) {
+      score -= 1;
+      notes.push('板块独苗无助攻');
+    }
+
+    if (s.turnoverRate > 28) {
+      score -= 1;
+      notes.push(`换手高达 ${s.turnoverRate.toFixed(1)}% 防透支`);
+    } else if (s.turnoverRate >= 3 && s.turnoverRate <= 16) {
+      score += 1;
+    }
+
+    // 情绪退潮期整体下调接力预期，保护新手不盲目追高
+    const marketWeak = sentiment.score <= 32;
+    if (marketWeak) score -= 1;
+
+    if (score >= 4) {
+      s.outlookLevel = 'high';
+      s.outlookTag = '延续概率偏高';
+      s.outlookComment = `${notes.slice(0, 2).join('，')}，次日具高溢价/晋级预期${marketWeak ? '；但大盘红灯退潮期严禁盲目扫板追高，仅看竞价承接' : '，观察分歧换手转一致机会'}。`;
+    } else if (score >= 1) {
+      s.outlookLevel = 'medium';
+      s.outlookTag = lowBuyCandidate ? '分歧待验·可看回调' : '分歧待验';
+      s.outlookComment = `${notes.slice(0, 2).join('，') || '筹码存在一定分歧'}。${
+        lowBuyCandidate
+          ? '符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。'
+          : '次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。'
+      }`;
+    } else {
+      s.outlookLevel = 'low';
+      s.outlookTag = '延续偏弱·防兑现';
+      s.outlookComment = `${notes.slice(0, 2).join('，') || '封板质量偏弱'}，次日防低开或冲高回落兑现${lowBuyCandidate ? '；若后续缩量回踩不破首板底再看，切忌次日追高' : '，新手切忌情绪化接力'}。`;
+    }
+  }
+
+  return limitUpPool;
 }
 
 /**
@@ -787,6 +999,9 @@ async function main() {
     });
 
     const sectorThemes = aggregateSectorThemes(pools.limitUpPool);
+
+    // 补全涨停股的公告/题材归因及 7 维度「能否延续」客观研判
+    await enrichLimitUpAnalysis(pools.limitUpPool, sectorThemes, sentiment, isLatest);
 
     const dayPayload = {
       date,

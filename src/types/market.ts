@@ -54,6 +54,14 @@ export interface LimitUpStock {
   continuous: number;
   boardStat: string;
   industry: string;
+  isOneWord?: boolean;
+  reasonTag?: string;
+  reasonDetail?: string;
+  announcementUrl?: string;
+  outlookLevel?: 'high' | 'medium' | 'low';
+  outlookTag?: string;
+  outlookComment?: string;
+  lowBuyCandidate?: boolean;
 }
 
 export interface BrokenStock {
@@ -85,6 +93,9 @@ export interface LimitDownStock {
   reasonTag?: string;
   reasonDetail?: string;
   announcementUrl?: string;
+  bottomLevel?: 'forbid' | 'avoid' | 'watch';
+  bottomTag?: string;
+  bottomComment?: string;
 }
 
 export interface SectorTheme {

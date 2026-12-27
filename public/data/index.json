@@ -1,6 +1,6 @@
 {
   "latestDate": "2026-12-25",
-  "updatedAt": "2026-12-26T13:33:27.214Z",
+  "updatedAt": "2026-12-27T04:18:48.998Z",
   "availableDates": [
     "2026-12-25",
     "2026-12-24",
@@ -36,7 +36,7 @@
       "shClose": 3627.56,
       "shChangePct": -0.14,
       "totalAmountYi": 13515.5,
-      "sentimentScore": 39,
+      "sentimentScore": 40,
       "sentimentStage": "震荡分化",
       "limitUpCount": 40,
       "limitDownCount": 31,
@@ -158,7 +158,7 @@
       "shClose": 3583.72,
       "shChangePct": 0.14,
       "totalAmountYi": 11982.7,
-      "sentimentScore": 68,
+      "sentimentScore": 65,
       "sentimentStage": "情绪回暖",
       "limitUpCount": 62,
       "limitDownCount": 14,

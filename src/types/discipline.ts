@@ -9,6 +9,12 @@ export interface PositionTrafficLight {
   reasons: string[];       // 触发当前信号灯的客观盘面依据
 }
 
+export interface PdfSignalTag {
+  type: 'danger' | 'warn' | 'opportunity';
+  label: string;
+  detail: string;
+}
+
 export interface StockTrendLine {
   code: string;
   ma5: number;
@@ -18,6 +24,8 @@ export interface StockTrendLine {
   lastClose: number;
   aboveMa20: boolean;
   ma20BiasPct: number;     // (现价 - MA20) / MA20 * 100
+  protectLine?: number;    // PDF 止盈保护线参考价（最近有效阳线低点 / MA5 综合参考）
+  pdfSignals?: PdfSignalTag[]; // 自动扫描出的 PDF 量价风控/低吸信号
 }
 
 export const MISTAKE_TAGS = [

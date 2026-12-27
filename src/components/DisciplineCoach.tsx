@@ -455,7 +455,29 @@ export function DisciplineCoach({
                 <div className="mt-1 text-[11px] text-slate-300 tabular-nums">
                   MA5: {checkedStock.trend.ma5.toFixed(2)} · MA20: {checkedStock.trend.ma20.toFixed(2)}（偏离{' '}
                   {checkedStock.trend.ma20BiasPct >= 0 ? '+' : ''}
-                  {checkedStock.trend.ma20BiasPct.toFixed(1)}%）· 已自动填入右侧计算器
+                  {checkedStock.trend.ma20BiasPct.toFixed(1)}%）
+                  {checkedStock.trend.protectLine ? ` · 止盈保护线参考 ${checkedStock.trend.protectLine.toFixed(2)}` : ''}
+                </div>
+              )}
+              {checkedStock.trend?.pdfSignals && checkedStock.trend.pdfSignals.length > 0 && (
+                <div className="mt-2 space-y-1 border-t border-slate-700/60 pt-2">
+                  <div className="text-[10px] font-semibold text-slate-400">PDF 量价自动扫描结论：</div>
+                  {checkedStock.trend.pdfSignals.map((sig, i) => (
+                    <div key={i} className="flex items-start gap-1.5 text-[11px]">
+                      <span
+                        className={`shrink-0 rounded px-1.5 py-0.2 text-[10px] font-bold ${
+                          sig.type === 'danger'
+                            ? 'bg-rose-500/25 text-rose-200'
+                            : sig.type === 'warn'
+                              ? 'bg-amber-500/20 text-amber-200'
+                              : 'bg-emerald-500/20 text-emerald-200'
+                        }`}
+                      >
+                        {sig.label}
+                      </span>
+                      <span className="leading-snug text-slate-300">{sig.detail}</span>
+                    </div>
+                  ))}
                 </div>
               )}
             </div>
@@ -859,6 +881,55 @@ export function DisciplineCoach({
             )}
           </div>
         </div>
+      </section>
+
+      {/* 浓缩自《佳佳财经 PDF》量价避坑铁律 & 6 种主力出货分时速查卡 */}
+      <section className="terminal-card rounded-xl p-4">
+        <details className="group" open>
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-semibold text-slate-100">
+            <div className="flex items-center gap-2">
+              <ShieldAlert className="h-4 w-4 text-amber-400" />
+              <span>量价排雷铁律 & 主力出货分时速查卡（浓缩自你的交易资料，防盘中接盘）</span>
+            </div>
+            <span className="text-[11px] font-normal text-slate-400 group-open:hidden">点击展开</span>
+            <span className="hidden text-[11px] font-normal text-slate-400 group-open:inline">点击收起</span>
+          </summary>
+
+          <div className="mt-3.5 grid grid-cols-1 gap-3 md:grid-cols-3 text-xs">
+            <div className="rounded-lg border border-rose-500/25 bg-rose-500/5 p-3">
+              <div className="font-semibold text-rose-300">一、量价避坑 6 条铁律（见到立刻收手）</div>
+              <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-slate-300">
+                <li>• <b>下跌趋势第一次高量 = 诱多</b>：空头票突然放巨量拉升，绝不第一根抄底。</li>
+                <li>• <b>尾盘放量拉升 = 风险</b>：14:30~15:00 偷袭拉高常为次日低开出货埋伏。</li>
+                <li>• <b>高量 3 天内收长上影 = 风险</b>：上方套牢与获利盘砸出，破高量底果断减仓。</li>
+                <li>• <b>缩量反弹 = 只看不追</b>：无量反抽难成反转，极易二次杀跌。</li>
+                <li>• <b>连红 ≥4 天见真阴线 = 止盈警报</b>：跌破最近阳线低点（保护线）不抱幻想。</li>
+                <li>• <b>技术信号互相矛盾 = 优先观望</b>：看不懂的钱宁可不赚，保本第一。</li>
+              </ul>
+            </div>
+
+            <div className="rounded-lg border border-sky-500/25 bg-sky-500/5 p-3">
+              <div className="font-semibold text-sky-300">二、安全低吸与分类防守准则</div>
+              <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-slate-300">
+                <li>• <b>自然首板回调低吸</b>：选非一字自然首板（换手 ≥3%、市值 ≤300 亿），不追高，等缩量回调 3~5 天回踩首板 1/2 位且不破首板低点再看。</li>
+                <li>• <b>均线金叉不追高</b>：刚连涨多日出金叉易洗盘，等缩量回踩 5 日/20 日线企稳再动手。</li>
+                <li>• <b>短线票 vs 机构趋势票分治</b>：纯短线票以 <b>MA5 / 阳线低点</b> 做保护线；机构趋势票看 <b>MA20 / MA60</b>，跌破底线一律认错离场（3~5% 止损）。</li>
+              </ul>
+            </div>
+
+            <div className="rounded-lg border border-amber-500/25 bg-amber-500/5 p-3">
+              <div className="font-semibold text-amber-300">三、盘中 6 种主力出货分时警报</div>
+              <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed text-slate-300">
+                <li>• <b>高开低走出货</b>：大幅高开但全天压在均价线下震荡走低，切忌中途补仓。</li>
+                <li>• <b>高位拉高诱多</b>：拉升无量、回调放量，分时不断跌破均价线。</li>
+                <li>• <b>震荡出货</b>：高点逐波降低，每次反抽均价线都是离场窗口。</li>
+                <li>• <b>跳水式出货</b>：盘中放量直线砸穿均价线，反弹无力。</li>
+                <li>• <b>尾盘拉高出货</b>：全天弱势仅靠尾盘偷拉护盘，次日谨防直接低开核杀。</li>
+                <li>• <b>阴跌式出货</b>：全天贴着均价线下方温水煮青蛙式放量阴跌。</li>
+              </ul>
+            </div>
+          </div>
+        </details>
       </section>
     </div>
   );

@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updatedAt": "2026-12-26T13:33:24.144Z",
+  "updatedAt": "2026-12-27T04:18:42.404Z",
   "isHistoricalOnly": true,
   "indices": [
     {
@@ -9,7 +9,7 @@
       "close": 3578.63,
       "change": -24.43,
       "changePct": -0.68,
-      "amount": 591529821012
+      "amount": 591529821012.2
     },
     {
       "code": "399001",
@@ -25,7 +25,7 @@
       "close": 2227.33,
       "change": -57.51,
       "changePct": -2.52,
-      "amount": 326441537657.28
+      "amount": 326441537657
     },
     {
       "code": "000688",
@@ -33,7 +33,7 @@
       "close": 1246.21,
       "change": -34.14,
       "changePct": -2.67,
-      "amount": 79080744894
+      "amount": 79080744894.6
     },
     {
       "code": "899050",
@@ -58,9 +58,9 @@
     "flat": 0,
     "total": 0,
     "upRatio": 0,
-    "totalAmount": 1311017294865,
-    "allAmount": 1319136010210,
-    "amountDelta": -122996445506,
+    "totalAmount": 1311017294865.2,
+    "allAmount": 1319136010210.2,
+    "amountDelta": -122996445506.30005,
     "amountDeltaPct": -8.58
   },
   "tailThreeMin": {
@@ -119,7 +119,7 @@
     "prevLimitUpCount": 32,
     "promotionRate": 15.6,
     "prevLimitUpPremium": 0.84,
-    "prevContinuousPremium": 0
+    "prevContinuousPremium": -1.51
   },
   "limitUpPool": [
     {
@@ -136,7 +136,15 @@
       "openTimes": 0,
       "continuous": 5,
       "boardStat": "12天6板",
-      "industry": "房地产开"
+      "industry": "房地产开",
+      "isOneWord": false,
+      "reasonTag": "5连板情绪抱团",
+      "reasonDetail": "房地产开方向连板高标（12天6板），资金聚焦连板接力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，封单占流通盘 5.5% 扎实，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "000795",
@@ -152,39 +160,15 @@
       "openTimes": 4,
       "continuous": 2,
       "boardStat": "2天2板",
-      "industry": "金属新材"
-    },
-    {
-      "code": "603696",
-      "name": "安记食品",
-      "price": 15.14,
-      "changePct": 10.03,
-      "turnoverRate": 18.61,
-      "amount": 623186464,
-      "floatMarketCap": 3560928000,
-      "sealAmount": 28741776,
-      "firstSealTime": "10:32:07",
-      "lastSealTime": "10:32:07",
-      "openTimes": 0,
-      "continuous": 2,
-      "boardStat": "2天2板",
-      "industry": "调味发酵"
-    },
-    {
-      "code": "002101",
-      "name": "广东鸿图",
-      "price": 8.81,
-      "changePct": 9.99,
-      "turnoverRate": 4.74,
-      "amount": 271015488,
-      "floatMarketCap": 5834089473.190001,
-      "sealAmount": 41299747,
-      "firstSealTime": "09:34:03",
-      "lastSealTime": "09:34:03",
-      "openTimes": 0,
-      "continuous": 2,
-      "boardStat": "2天2板",
-      "industry": "汽车零部"
+      "industry": "金属新材",
+      "isOneWord": false,
+      "reasonTag": "2连板情绪抱团",
+      "reasonDetail": "金属新材方向连板高标（2天2板），资金聚焦连板接力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "早盘快速封板筹码意愿强，盘中反复炸板 4 次分歧剧烈，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
     },
     {
       "code": "002918",
@@ -200,151 +184,63 @@
       "openTimes": 2,
       "continuous": 2,
       "boardStat": "2天2板",
-      "industry": "家居用品"
+      "industry": "家居用品",
+      "isOneWord": false,
+      "reasonTag": "主线共振(家居用品3板)",
+      "reasonDetail": "家居用品板块当日共 3 只涨停形成主线合力，该股为板块 2 连板核心领涨",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，盘中炸板 2 次有分歧，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
-      "code": "301655",
-      "name": "绿控传动",
-      "price": 21.38,
-      "changePct": 19.98,
-      "turnoverRate": 37.94,
-      "amount": 355416592,
-      "floatMarketCap": 961419859.4399999,
-      "sealAmount": 17883258,
-      "firstSealTime": "09:42:45",
-      "lastSealTime": "13:18:36",
-      "openTimes": 5,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "汽车零部"
-    },
-    {
-      "code": "002005",
-      "name": "德豪润达",
-      "price": 2.18,
-      "changePct": 10.1,
-      "turnoverRate": 0.9,
-      "amount": 34559331,
-      "floatMarketCap": 3819345084.44,
-      "sealAmount": 41133103,
-      "firstSealTime": "09:25:00",
-      "lastSealTime": "09:25:00",
+      "code": "002101",
+      "name": "广东鸿图",
+      "price": 8.81,
+      "changePct": 9.99,
+      "turnoverRate": 4.74,
+      "amount": 271015488,
+      "floatMarketCap": 5834089473.190001,
+      "sealAmount": 41299747,
+      "firstSealTime": "09:34:03",
+      "lastSealTime": "09:34:03",
       "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "4天2板",
-      "industry": "小家电"
+      "continuous": 2,
+      "boardStat": "2天2板",
+      "industry": "汽车零部",
+      "isOneWord": false,
+      "reasonTag": "主线共振(汽车零部4板)",
+      "reasonDetail": "汽车零部板块当日共 4 只涨停形成主线合力，该股为板块 2 连板核心领涨",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，封单偏薄，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
-      "code": "600467",
-      "name": "好当家",
-      "price": 3.38,
-      "changePct": 10.1,
-      "turnoverRate": 19.11,
-      "amount": 915106464,
-      "floatMarketCap": 4938160747.5199995,
-      "sealAmount": 112660132,
-      "firstSealTime": "10:21:59",
-      "lastSealTime": "10:21:59",
+      "code": "603696",
+      "name": "安记食品",
+      "price": 15.14,
+      "changePct": 10.03,
+      "turnoverRate": 18.61,
+      "amount": 623186464,
+      "floatMarketCap": 3560928000,
+      "sealAmount": 28741776,
+      "firstSealTime": "10:32:07",
+      "lastSealTime": "10:32:07",
       "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "渔业"
-    },
-    {
-      "code": "600467",
-      "name": "好当家",
-      "price": 3.38,
-      "changePct": 10.1,
-      "turnoverRate": 19.11,
-      "amount": 915106464,
-      "floatMarketCap": 4938160747.5199995,
-      "sealAmount": 112660132,
-      "firstSealTime": "10:21:59",
-      "lastSealTime": "10:21:59",
-      "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "渔业"
-    },
-    {
-      "code": "002519",
-      "name": "银河电子",
-      "price": 4.91,
-      "changePct": 10.09,
-      "turnoverRate": 6.87,
-      "amount": 373701616,
-      "floatMarketCap": 5516111557.190001,
-      "sealAmount": 48501962,
-      "firstSealTime": "09:35:33",
-      "lastSealTime": "09:35:33",
-      "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "军工电子"
-    },
-    {
-      "code": "002191",
-      "name": "劲嘉股份",
-      "price": 3.61,
-      "changePct": 10.06,
-      "turnoverRate": 6.3,
-      "amount": 315195184,
-      "floatMarketCap": 5063803084.96,
-      "sealAmount": 17047019,
-      "firstSealTime": "09:42:51",
-      "lastSealTime": "14:27:18",
-      "openTimes": 2,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "包装印刷"
-    },
-    {
-      "code": "003012",
-      "name": "东鹏控股",
-      "price": 4.71,
-      "changePct": 10.05,
-      "turnoverRate": 3.39,
-      "amount": 176275815,
-      "floatMarketCap": 5343899838.63,
-      "sealAmount": 10484931,
-      "firstSealTime": "13:06:24",
-      "lastSealTime": "14:09:21",
-      "openTimes": 8,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "家居用品"
-    },
-    {
-      "code": "603122",
-      "name": "合富中国",
-      "price": 10.96,
-      "changePct": 10.04,
-      "turnoverRate": 12.79,
-      "amount": 530770080,
-      "floatMarketCap": 4362656857.68,
-      "sealAmount": 61835355,
-      "firstSealTime": "11:01:21",
-      "lastSealTime": "13:16:36",
-      "openTimes": 1,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "医药商业"
-    },
-    {
-      "code": "603335",
-      "name": "迪生力",
-      "price": 5.92,
-      "changePct": 10.04,
-      "turnoverRate": 9.14,
-      "amount": 223923986,
-      "floatMarketCap": 2534616032,
-      "sealAmount": 46648824,
-      "firstSealTime": "14:07:33",
-      "lastSealTime": "14:07:33",
-      "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "汽车零部"
+      "continuous": 2,
+      "boardStat": "2天2板",
+      "industry": "调味发酵",
+      "isOneWord": false,
+      "reasonTag": "2连板情绪抱团",
+      "reasonDetail": "调味发酵方向连板高标（2天2板），资金聚焦连板接力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "medium",
+      "outlookTag": "分歧待验",
+      "outlookComment": "筹码存在一定分歧。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
     },
     {
       "code": "002969",
@@ -360,135 +256,39 @@
       "openTimes": 0,
       "continuous": 1,
       "boardStat": "1天1板",
-      "industry": "包装印刷"
+      "industry": "包装印刷",
+      "isOneWord": true,
+      "reasonTag": "包装印刷联动首板",
+      "reasonDetail": "所属包装印刷，首封 09:25，换手 1.3%",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，封单占流通盘 4.8% 扎实，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
-      "code": "002017",
-      "name": "东信和平",
-      "price": 18.98,
-      "changePct": 10.03,
-      "turnoverRate": 20.58,
-      "amount": 2205018128,
-      "floatMarketCap": 11011671943.22,
-      "sealAmount": 10698304,
-      "firstSealTime": "09:46:36",
-      "lastSealTime": "14:35:24",
-      "openTimes": 10,
-      "continuous": 1,
-      "boardStat": "4天2板",
-      "industry": "通信设备"
-    },
-    {
-      "code": "605108",
-      "name": "同庆楼",
-      "price": 13.5,
-      "changePct": 10.02,
-      "turnoverRate": 3.56,
-      "amount": 121733252,
-      "floatMarketCap": 3496500175.5,
-      "sealAmount": 14162445,
-      "firstSealTime": "09:34:52",
-      "lastSealTime": "09:36:55",
-      "openTimes": 1,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "酒店餐饮"
-    },
-    {
-      "code": "002086",
-      "name": "东方海洋",
-      "price": 6.92,
-      "changePct": 10.02,
-      "turnoverRate": 28.91,
-      "amount": 3098477568,
-      "floatMarketCap": 10940321188.4,
-      "sealAmount": 322648563,
-      "firstSealTime": "09:43:30",
-      "lastSealTime": "09:48:12",
-      "openTimes": 1,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "农产品加"
-    },
-    {
-      "code": "002086",
-      "name": "东方海洋",
-      "price": 6.92,
-      "changePct": 10.02,
-      "turnoverRate": 28.91,
-      "amount": 3098477568,
-      "floatMarketCap": 10940321188.4,
-      "sealAmount": 322648563,
-      "firstSealTime": "09:43:30",
-      "lastSealTime": "09:48:12",
-      "openTimes": 1,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "农产品加"
-    },
-    {
-      "code": "002696",
-      "name": "百洋股份",
-      "price": 8.35,
-      "changePct": 10.01,
-      "turnoverRate": 35.75,
-      "amount": 941666912,
-      "floatMarketCap": 2791061965.2999997,
-      "sealAmount": 10038370,
-      "firstSealTime": "14:30:57",
-      "lastSealTime": "14:49:27",
-      "openTimes": 2,
-      "continuous": 1,
-      "boardStat": "4天2板",
-      "industry": "饲料"
-    },
-    {
-      "code": "002242",
-      "name": "九阳股份",
-      "price": 37.03,
-      "changePct": 10.01,
-      "turnoverRate": 18.64,
-      "amount": 5032032256,
-      "floatMarketCap": 28208181093.75,
-      "sealAmount": 203314585,
-      "firstSealTime": "13:22:57",
-      "lastSealTime": "14:31:21",
-      "openTimes": 4,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "小家电"
-    },
-    {
-      "code": "001296",
-      "name": "长江材料",
-      "price": 19.01,
-      "changePct": 10.01,
-      "turnoverRate": 10.2,
-      "amount": 154995104,
-      "floatMarketCap": 1539482096.5100002,
-      "sealAmount": 11593362,
-      "firstSealTime": "09:43:24",
-      "lastSealTime": "10:02:24",
-      "openTimes": 2,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "非金属材"
-    },
-    {
-      "code": "002104",
-      "name": "恒宝股份",
-      "price": 11.1,
-      "changePct": 10.01,
-      "turnoverRate": 6.16,
-      "amount": 410659664,
-      "floatMarketCap": 6744600270.599999,
-      "sealAmount": 169653399,
-      "firstSealTime": "09:30:57",
-      "lastSealTime": "09:30:57",
+      "code": "002005",
+      "name": "德豪润达",
+      "price": 2.18,
+      "changePct": 10.1,
+      "turnoverRate": 0.9,
+      "amount": 34559331,
+      "floatMarketCap": 3819345084.44,
+      "sealAmount": 41133103,
+      "firstSealTime": "09:25:00",
+      "lastSealTime": "09:25:00",
       "openTimes": 0,
       "continuous": 1,
-      "boardStat": "3天2板",
-      "industry": "通信设备"
+      "boardStat": "4天2板",
+      "industry": "小家电",
+      "isOneWord": true,
+      "reasonTag": "小家电联动首板",
+      "reasonDetail": "所属小家电，首封 09:25，换手 0.9%",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "603221",
@@ -504,7 +304,63 @@
       "openTimes": 0,
       "continuous": 1,
       "boardStat": "3天2板",
-      "industry": "家居用品"
+      "industry": "家居用品",
+      "isOneWord": false,
+      "reasonTag": "主线共振(家居用品3板)",
+      "reasonDetail": "家居用品板块当日共 3 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，主线板块 3 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+    },
+    {
+      "code": "002104",
+      "name": "恒宝股份",
+      "price": 11.1,
+      "changePct": 10.01,
+      "turnoverRate": 6.16,
+      "amount": 410659664,
+      "floatMarketCap": 6744600270.599999,
+      "sealAmount": 169653399,
+      "firstSealTime": "09:30:57",
+      "lastSealTime": "09:30:57",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "3天2板",
+      "industry": "通信设备",
+      "isOneWord": false,
+      "reasonTag": "通信设备联动首板",
+      "reasonDetail": "所属通信设备，首封 09:30，换手 6.2%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，封单占流通盘 2.5% 扎实，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+    },
+    {
+      "code": "605108",
+      "name": "同庆楼",
+      "price": 13.5,
+      "changePct": 10.02,
+      "turnoverRate": 3.56,
+      "amount": 121733252,
+      "floatMarketCap": 3496500175.5,
+      "sealAmount": 14162445,
+      "firstSealTime": "09:34:52",
+      "lastSealTime": "09:36:55",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "酒店餐饮",
+      "isOneWord": false,
+      "reasonTag": "酒店餐饮个股首板",
+      "reasonDetail": "所属酒店餐饮，首封 09:34，换手 3.6%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "早盘快速封板筹码意愿强，盘中炸板 1 次有分歧，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
     },
     {
       "code": "002584",
@@ -520,39 +376,39 @@
       "openTimes": 4,
       "continuous": 1,
       "boardStat": "1天1板",
-      "industry": "电子化学"
+      "industry": "电子化学",
+      "isOneWord": false,
+      "reasonTag": "电子化学个股首板",
+      "reasonDetail": "所属电子化学，首封 09:34，换手 23.2%",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "早盘快速封板筹码意愿强，盘中反复炸板 4 次分歧剧烈，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
     },
     {
-      "code": "603578",
-      "name": "三星新材",
-      "price": 10.34,
-      "changePct": 10,
-      "turnoverRate": 16.37,
-      "amount": 296952256,
-      "floatMarketCap": 1864891710.8799999,
-      "sealAmount": 5397169,
-      "firstSealTime": "09:39:47",
-      "lastSealTime": "13:47:44",
-      "openTimes": 2,
+      "code": "002519",
+      "name": "银河电子",
+      "price": 4.91,
+      "changePct": 10.09,
+      "turnoverRate": 6.87,
+      "amount": 373701616,
+      "floatMarketCap": 5516111557.190001,
+      "sealAmount": 48501962,
+      "firstSealTime": "09:35:33",
+      "lastSealTime": "09:35:33",
+      "openTimes": 0,
       "continuous": 1,
-      "boardStat": "5天4板",
-      "industry": "家电零部"
-    },
-    {
-      "code": "603307",
-      "name": "扬州金泉",
-      "price": 34.43,
-      "changePct": 10,
-      "turnoverRate": 4.11,
-      "amount": 134365583,
-      "floatMarketCap": 3344874500,
-      "sealAmount": 22519561,
-      "firstSealTime": "09:48:52",
-      "lastSealTime": "09:50:37",
-      "openTimes": 1,
-      "continuous": 1,
-      "boardStat": "4天2板",
-      "industry": "服装家纺"
+      "boardStat": "1天1板",
+      "industry": "军工电子",
+      "isOneWord": false,
+      "reasonTag": "军工电子个股首板",
+      "reasonDetail": "所属军工电子，首封 09:35，换手 6.9%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，板块独苗无助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "003043",
@@ -568,55 +424,15 @@
       "openTimes": 1,
       "continuous": 1,
       "boardStat": "1天1板",
-      "industry": "半导体"
-    },
-    {
-      "code": "603880",
-      "name": "南卫股份",
-      "price": 9.47,
-      "changePct": 9.99,
-      "turnoverRate": 7.63,
-      "amount": 205541316,
-      "floatMarketCap": 2737227740,
-      "sealAmount": 7191328,
-      "firstSealTime": "10:04:58",
-      "lastSealTime": "13:02:16",
-      "openTimes": 3,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "医疗器械"
-    },
-    {
-      "code": "002889",
-      "name": "东方嘉盛",
-      "price": 16.41,
-      "changePct": 9.99,
-      "turnoverRate": 21.2,
-      "amount": 853920096,
-      "floatMarketCap": 4123579531.14,
-      "sealAmount": 25295358,
-      "firstSealTime": "09:57:27",
-      "lastSealTime": "14:45:51",
-      "openTimes": 5,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "物流"
-    },
-    {
-      "code": "003039",
-      "name": "顺控发展",
-      "price": 13.77,
-      "changePct": 9.98,
-      "turnoverRate": 3.73,
-      "amount": 301544480,
-      "floatMarketCap": 8503232912.099999,
-      "sealAmount": 66292911,
-      "firstSealTime": "14:30:36",
-      "lastSealTime": "14:30:36",
-      "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "环境治理"
+      "industry": "半导体",
+      "isOneWord": false,
+      "reasonTag": "半导体个股首板",
+      "reasonDetail": "所属半导体，首封 09:35，换手 7.6%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "medium",
+      "outlookTag": "分歧待验·可看回调",
+      "outlookComment": "早盘快速封板筹码意愿强，盘中炸板 1 次有分歧。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
     },
     {
       "code": "002197",
@@ -632,7 +448,447 @@
       "openTimes": 8,
       "continuous": 1,
       "boardStat": "1天1板",
-      "industry": "IT服务Ⅱ"
+      "industry": "IT服务Ⅱ",
+      "isOneWord": false,
+      "reasonTag": "IT服务Ⅱ个股首板",
+      "reasonDetail": "所属IT服务Ⅱ，首封 09:38，换手 43.1%",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中反复炸板 8 次分歧剧烈，封单偏薄，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
+    },
+    {
+      "code": "603578",
+      "name": "三星新材",
+      "price": 10.34,
+      "changePct": 10,
+      "turnoverRate": 16.37,
+      "amount": 296952256,
+      "floatMarketCap": 1864891710.8799999,
+      "sealAmount": 5397169,
+      "firstSealTime": "09:39:47",
+      "lastSealTime": "13:47:44",
+      "openTimes": 2,
+      "continuous": 1,
+      "boardStat": "5天4板",
+      "industry": "家电零部",
+      "isOneWord": false,
+      "reasonTag": "家电零部个股首板",
+      "reasonDetail": "所属家电零部，首封 09:39，换手 16.4%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中炸板 2 次有分歧，封单偏薄，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
+    },
+    {
+      "code": "301655",
+      "name": "绿控传动",
+      "price": 21.38,
+      "changePct": 19.98,
+      "turnoverRate": 37.94,
+      "amount": 355416592,
+      "floatMarketCap": 961419859.4399999,
+      "sealAmount": 17883258,
+      "firstSealTime": "09:42:45",
+      "lastSealTime": "13:18:36",
+      "openTimes": 5,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "汽车零部",
+      "isOneWord": false,
+      "reasonTag": "主线共振(汽车零部4板)",
+      "reasonDetail": "汽车零部板块当日共 4 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "medium",
+      "outlookTag": "分歧待验",
+      "outlookComment": "盘中反复炸板 5 次分歧剧烈，主线板块 4 家助攻。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
+    },
+    {
+      "code": "002191",
+      "name": "劲嘉股份",
+      "price": 3.61,
+      "changePct": 10.06,
+      "turnoverRate": 6.3,
+      "amount": 315195184,
+      "floatMarketCap": 5063803084.96,
+      "sealAmount": 17047019,
+      "firstSealTime": "09:42:51",
+      "lastSealTime": "14:27:18",
+      "openTimes": 2,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "包装印刷",
+      "isOneWord": false,
+      "reasonTag": "包装印刷联动首板",
+      "reasonDetail": "所属包装印刷，首封 09:42，换手 6.3%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中炸板 2 次有分歧，封单偏薄，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
+    },
+    {
+      "code": "001296",
+      "name": "长江材料",
+      "price": 19.01,
+      "changePct": 10.01,
+      "turnoverRate": 10.2,
+      "amount": 154995104,
+      "floatMarketCap": 1539482096.5100002,
+      "sealAmount": 11593362,
+      "firstSealTime": "09:43:24",
+      "lastSealTime": "10:02:24",
+      "openTimes": 2,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "非金属材",
+      "isOneWord": false,
+      "reasonTag": "非金属材个股首板",
+      "reasonDetail": "所属非金属材，首封 09:43，换手 10.2%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中炸板 2 次有分歧，封单偏薄，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "price": 6.92,
+      "changePct": 10.02,
+      "turnoverRate": 28.91,
+      "amount": 3098477568,
+      "floatMarketCap": 10940321188.4,
+      "sealAmount": 322648563,
+      "firstSealTime": "09:43:30",
+      "lastSealTime": "09:48:12",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "农产品加",
+      "isOneWord": false,
+      "reasonTag": "农产品加个股首板",
+      "reasonDetail": "所属农产品加，首封 09:43，换手 28.9%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中炸板 1 次有分歧，封单占流通盘 2.9% 扎实，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
+    },
+    {
+      "code": "002017",
+      "name": "东信和平",
+      "price": 18.98,
+      "changePct": 10.03,
+      "turnoverRate": 20.58,
+      "amount": 2205018128,
+      "floatMarketCap": 11011671943.22,
+      "sealAmount": 10698304,
+      "firstSealTime": "09:46:36",
+      "lastSealTime": "14:35:24",
+      "openTimes": 10,
+      "continuous": 1,
+      "boardStat": "4天2板",
+      "industry": "通信设备",
+      "isOneWord": false,
+      "reasonTag": "通信设备联动首板",
+      "reasonDetail": "所属通信设备，首封 09:46，换手 20.6%",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中反复炸板 10 次分歧剧烈，封单偏薄，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
+    },
+    {
+      "code": "603307",
+      "name": "扬州金泉",
+      "price": 34.43,
+      "changePct": 10,
+      "turnoverRate": 4.11,
+      "amount": 134365583,
+      "floatMarketCap": 3344874500,
+      "sealAmount": 22519561,
+      "firstSealTime": "09:48:52",
+      "lastSealTime": "09:50:37",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "4天2板",
+      "industry": "服装家纺",
+      "isOneWord": false,
+      "reasonTag": "服装家纺个股首板",
+      "reasonDetail": "所属服装家纺，首封 09:48，换手 4.1%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中炸板 1 次有分歧，封单偏薄，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
+    },
+    {
+      "code": "002889",
+      "name": "东方嘉盛",
+      "price": 16.41,
+      "changePct": 9.99,
+      "turnoverRate": 21.2,
+      "amount": 853920096,
+      "floatMarketCap": 4123579531.14,
+      "sealAmount": 25295358,
+      "firstSealTime": "09:57:27",
+      "lastSealTime": "14:45:51",
+      "openTimes": 5,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "物流",
+      "isOneWord": false,
+      "reasonTag": "物流个股首板",
+      "reasonDetail": "所属物流，首封 09:57，换手 21.2%",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中反复炸板 5 次分歧剧烈，封单偏薄，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
+    },
+    {
+      "code": "603880",
+      "name": "南卫股份",
+      "price": 9.47,
+      "changePct": 9.99,
+      "turnoverRate": 7.63,
+      "amount": 205541316,
+      "floatMarketCap": 2737227740,
+      "sealAmount": 7191328,
+      "firstSealTime": "10:04:58",
+      "lastSealTime": "13:02:16",
+      "openTimes": 3,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "医疗器械",
+      "isOneWord": false,
+      "reasonTag": "医疗器械个股首板",
+      "reasonDetail": "所属医疗器械，首封 10:04，换手 7.6%",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中反复炸板 3 次分歧剧烈，封单偏薄，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
+    },
+    {
+      "code": "600467",
+      "name": "好当家",
+      "price": 3.38,
+      "changePct": 10.1,
+      "turnoverRate": 19.11,
+      "amount": 915106464,
+      "floatMarketCap": 4938160747.5199995,
+      "sealAmount": 112660132,
+      "firstSealTime": "10:21:59",
+      "lastSealTime": "10:21:59",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "渔业",
+      "isOneWord": false,
+      "reasonTag": "渔业个股首板",
+      "reasonDetail": "所属渔业，首封 10:21，换手 19.1%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "medium",
+      "outlookTag": "分歧待验·可看回调",
+      "outlookComment": "板块独苗无助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
+    },
+    {
+      "code": "603122",
+      "name": "合富中国",
+      "price": 10.96,
+      "changePct": 10.04,
+      "turnoverRate": 12.79,
+      "amount": 530770080,
+      "floatMarketCap": 4362656857.68,
+      "sealAmount": 61835355,
+      "firstSealTime": "11:01:21",
+      "lastSealTime": "13:16:36",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "医药商业",
+      "isOneWord": false,
+      "reasonTag": "医药商业个股首板",
+      "reasonDetail": "所属医药商业，首封 11:01，换手 12.8%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中炸板 1 次有分歧，板块独苗无助攻，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
+    },
+    {
+      "code": "001278",
+      "name": "一彬科技",
+      "price": 14.85,
+      "changePct": 10,
+      "turnoverRate": 5.72,
+      "amount": 70264801,
+      "floatMarketCap": 1267423383.6,
+      "sealAmount": 30843450,
+      "firstSealTime": "13:00:03",
+      "lastSealTime": "13:00:03",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "汽车零部",
+      "isOneWord": false,
+      "reasonTag": "主线共振(汽车零部4板)",
+      "reasonDetail": "汽车零部板块当日共 4 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "主线板块 4 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+    },
+    {
+      "code": "003012",
+      "name": "东鹏控股",
+      "price": 4.71,
+      "changePct": 10.05,
+      "turnoverRate": 3.39,
+      "amount": 176275815,
+      "floatMarketCap": 5343899838.63,
+      "sealAmount": 10484931,
+      "firstSealTime": "13:06:24",
+      "lastSealTime": "14:09:21",
+      "openTimes": 8,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "家居用品",
+      "isOneWord": false,
+      "reasonTag": "主线共振(家居用品3板)",
+      "reasonDetail": "家居用品板块当日共 3 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中反复炸板 8 次分歧剧烈，封单偏薄，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
+    },
+    {
+      "code": "002242",
+      "name": "九阳股份",
+      "price": 37.03,
+      "changePct": 10.01,
+      "turnoverRate": 18.64,
+      "amount": 5032032256,
+      "floatMarketCap": 28208181093.75,
+      "sealAmount": 203314585,
+      "firstSealTime": "13:22:57",
+      "lastSealTime": "14:31:21",
+      "openTimes": 4,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "小家电",
+      "isOneWord": false,
+      "reasonTag": "小家电联动首板",
+      "reasonDetail": "所属小家电，首封 13:22，换手 18.6%",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中反复炸板 4 次分歧剧烈，封单偏薄，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
+    },
+    {
+      "code": "603335",
+      "name": "迪生力",
+      "price": 5.92,
+      "changePct": 10.04,
+      "turnoverRate": 9.14,
+      "amount": 223923986,
+      "floatMarketCap": 2534616032,
+      "sealAmount": 46648824,
+      "firstSealTime": "14:07:33",
+      "lastSealTime": "14:07:33",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "汽车零部",
+      "isOneWord": false,
+      "reasonTag": "主线共振(汽车零部4板)",
+      "reasonDetail": "汽车零部板块当日共 4 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "medium",
+      "outlookTag": "分歧待验·可看回调",
+      "outlookComment": "尾盘偷袭封板（触发尾盘放量风险提示），主线板块 4 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
+    },
+    {
+      "code": "003039",
+      "name": "顺控发展",
+      "price": 13.77,
+      "changePct": 9.98,
+      "turnoverRate": 3.73,
+      "amount": 301544480,
+      "floatMarketCap": 8503232912.099999,
+      "sealAmount": 66292911,
+      "firstSealTime": "14:30:36",
+      "lastSealTime": "14:30:36",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "环境治理",
+      "isOneWord": false,
+      "reasonTag": "环境治理个股首板",
+      "reasonDetail": "所属环境治理，首封 14:30，换手 3.7%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "尾盘偷袭封板（触发尾盘放量风险提示），封单偏薄，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
+    },
+    {
+      "code": "002696",
+      "name": "百洋股份",
+      "price": 8.35,
+      "changePct": 10.01,
+      "turnoverRate": 35.75,
+      "amount": 941666912,
+      "floatMarketCap": 2791061965.2999997,
+      "sealAmount": 10038370,
+      "firstSealTime": "14:30:57",
+      "lastSealTime": "14:49:27",
+      "openTimes": 2,
+      "continuous": 1,
+      "boardStat": "4天2板",
+      "industry": "饲料",
+      "isOneWord": false,
+      "reasonTag": "饲料个股首板",
+      "reasonDetail": "所属饲料，首封 14:30，换手 35.8%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "尾盘偷袭封板（触发尾盘放量风险提示），盘中炸板 2 次有分歧，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
+    },
+    {
+      "code": "300056",
+      "name": "中创环保",
+      "price": 11.72,
+      "changePct": 19.96,
+      "turnoverRate": 20,
+      "amount": 853438672,
+      "floatMarketCap": 4514013001.96,
+      "sealAmount": 25514440,
+      "firstSealTime": "14:40:51",
+      "lastSealTime": "14:49:21",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "4天2板",
+      "industry": "环保设备",
+      "isOneWord": false,
+      "reasonTag": "环保设备个股首板",
+      "reasonDetail": "所属环保设备，首封 14:40，换手 20.0%",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "尾盘偷袭封板（触发尾盘放量风险提示），盘中炸板 1 次有分歧，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
     }
   ],
   "brokenPool": [
@@ -869,7 +1125,10 @@
       "lastSealTime": "09:25:00",
       "reasonTag": "面值/退市风险",
       "reasonDetail": "2026-12-18 公告：关于公司股票存在可能因股价低于面值被终止上市的风险提示公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/000926/AN202612171832836387.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000926/AN202612171832836387.html",
+      "bottomLevel": "forbid",
+      "bottomTag": "严禁抄底",
+      "bottomComment": "存在面值/退市风险硬伤，属于无底洞型风险股，无论连跌几天都严禁伸手抄底！"
     },
     {
       "code": "002146",
@@ -886,7 +1145,10 @@
       "lastSealTime": "09:25:00",
       "reasonTag": "面值/退市风险",
       "reasonDetail": "2026-12-25 公告：关于公司股票存在可能因股价低于面值被终止上市的第五次风险提示公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/002146/AN202612241833098524.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002146/AN202612241833098524.html",
+      "bottomLevel": "forbid",
+      "bottomTag": "严禁抄底",
+      "bottomComment": "存在面值/退市风险硬伤，属于无底洞型风险股，无论连跌几天都严禁伸手抄底！"
     },
     {
       "code": "002269",
@@ -903,7 +1165,10 @@
       "lastSealTime": "09:25:00",
       "reasonTag": "面值/退市风险",
       "reasonDetail": "2026-12-19 公告：关于公司股票存在可能因股价低于面值被终止上市的风险提示性公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/002269/AN202612181832883027.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002269/AN202612181832883027.html",
+      "bottomLevel": "forbid",
+      "bottomTag": "严禁抄底",
+      "bottomComment": "存在面值/退市风险硬伤，属于无底洞型风险股，无论连跌几天都严禁伸手抄底！"
     },
     {
       "code": "605255",
@@ -920,7 +1185,10 @@
       "lastSealTime": "09:25:01",
       "reasonTag": "立案/监管处罚",
       "reasonDetail": "2026-12-19 公告：天普股份关于公司实际控制人收到行政监管措施决定书的公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/605255/AN202612181832883392.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/605255/AN202612181832883392.html",
+      "bottomLevel": "forbid",
+      "bottomTag": "严禁抄底",
+      "bottomComment": "存在立案/监管处罚硬伤，属于无底洞型风险股，无论连跌几天都严禁伸手抄底！"
     },
     {
       "code": "600567",
@@ -937,7 +1205,10 @@
       "lastSealTime": "09:25:00",
       "reasonTag": "面值/退市风险",
       "reasonDetail": "2026-12-26 公告：关于公司股票存在可能因股价低于1元而终止上市的第八次风险提示公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/600567/AN202612251833151817.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/600567/AN202612251833151817.html",
+      "bottomLevel": "forbid",
+      "bottomTag": "严禁抄底",
+      "bottomComment": "存在面值/退市风险硬伤，属于无底洞型风险股，无论连跌几天都严禁伸手抄底！"
     },
     {
       "code": "600376",
@@ -954,7 +1225,10 @@
       "lastSealTime": "13:30:49",
       "reasonTag": "连跌异动/高位核按钮",
       "reasonDetail": "2026-12-24 公告：首开股份关于股票交易异常波动公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/600376/AN202612231833049648.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/600376/AN202612231833049648.html",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "连续 2 天跌停属情绪退潮核按钮；谨记「下跌趋势首次放量=诱多」，需等放量翘板且次日不再创新低再观察。"
     },
     {
       "code": "002045",
@@ -971,7 +1245,10 @@
       "lastSealTime": "14:53:06",
       "reasonTag": "连跌异动/高位核按钮",
       "reasonDetail": "2026-12-22 公告：关于股票交易异常波动的公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/002045/AN202612211832956508.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/002045/AN202612211832956508.html",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "连续 2 天跌停属情绪退潮核按钮；谨记「下跌趋势首次放量=诱多」，需等放量翘板且次日不再创新低再观察。"
     },
     {
       "code": "000586",
@@ -988,7 +1265,10 @@
       "lastSealTime": "13:13:06",
       "reasonTag": "连跌异动/高位核按钮",
       "reasonDetail": "2026-12-18 公告：四川汇源光通信股份有限公司股票交易异常波动公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/000586/AN202612171832831902.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/000586/AN202612171832831902.html",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "连续 2 天跌停属情绪退潮核按钮；谨记「下跌趋势首次放量=诱多」，需等放量翘板且次日不再创新低再观察。"
     },
     {
       "code": "600877",
@@ -1005,7 +1285,10 @@
       "lastSealTime": "14:45:14",
       "reasonTag": "连跌异动/高位核按钮",
       "reasonDetail": "2026-12-18 公告：中电科芯片技术股份有限公司股票交易风险提示公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/600877/AN202612171832838208.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/600877/AN202612171832838208.html",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "连续 2 天跌停属情绪退潮核按钮；谨记「下跌趋势首次放量=诱多」，需等放量翘板且次日不再创新低再观察。"
     },
     {
       "code": "601777",
@@ -1022,7 +1305,10 @@
       "lastSealTime": "15:00:00",
       "reasonTag": "连跌异动/高位核按钮",
       "reasonDetail": "2026-12-18 公告：重庆千里科技股份有限公司关于股票交易异常波动的公告",
-      "announcementUrl": "https://data.eastmoney.com/notices/detail/601777/AN202612171832835489.html"
+      "announcementUrl": "https://data.eastmoney.com/notices/detail/601777/AN202612171832835489.html",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "连续 2 天跌停属情绪退潮核按钮；谨记「下跌趋势首次放量=诱多」，需等放量翘板且次日不再创新低再观察。"
     },
     {
       "code": "002607",
@@ -1039,7 +1325,10 @@
       "lastSealTime": "13:01:30",
       "reasonTag": "教育板块补跌",
       "reasonDetail": "所属教育，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受教育板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "603955",
@@ -1056,7 +1345,10 @@
       "lastSealTime": "13:11:21",
       "reasonTag": "基础建设板块补跌",
       "reasonDetail": "所属基础建设，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受基础建设板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "600606",
@@ -1073,7 +1365,10 @@
       "lastSealTime": "13:14:34",
       "reasonTag": "面值退市承压",
       "reasonDetail": "股价 0.82 元已逼近/低于 1 元面值退市红线",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "forbid",
+      "bottomTag": "严禁抄底",
+      "bottomComment": "存在面值退市承压硬伤，属于无底洞型风险股，无论连跌几天都严禁伸手抄底！"
     },
     {
       "code": "002931",
@@ -1090,7 +1385,10 @@
       "lastSealTime": "14:01:15",
       "reasonTag": "通用设备板块补跌",
       "reasonDetail": "所属通用设备，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受通用设备板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "603261",
@@ -1107,7 +1405,10 @@
       "lastSealTime": "13:20:43",
       "reasonTag": "航空装备板块补跌",
       "reasonDetail": "所属航空装备，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受航空装备板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "600325",
@@ -1124,7 +1425,10 @@
       "lastSealTime": "13:24:09",
       "reasonTag": "房地产开板块补跌",
       "reasonDetail": "所属房地产开，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受房地产开板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "603668",
@@ -1141,7 +1445,10 @@
       "lastSealTime": "13:00:05",
       "reasonTag": "饲料板块补跌",
       "reasonDetail": "所属饲料，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受饲料板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "000890",
@@ -1158,7 +1465,10 @@
       "lastSealTime": "13:00:00",
       "reasonTag": "环保设备板块补跌",
       "reasonDetail": "所属环保设备，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受环保设备板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "000572",
@@ -1175,7 +1485,10 @@
       "lastSealTime": "14:52:33",
       "reasonTag": "乘用车板块补跌",
       "reasonDetail": "所属乘用车，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受乘用车板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "603255",
@@ -1192,7 +1505,10 @@
       "lastSealTime": "15:00:00",
       "reasonTag": "化学制品板块补跌",
       "reasonDetail": "所属化学制品，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受化学制品板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "002036",
@@ -1209,7 +1525,10 @@
       "lastSealTime": "14:13:42",
       "reasonTag": "光学光电板块补跌",
       "reasonDetail": "所属光学光电，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受光学光电板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "603580",
@@ -1226,7 +1545,10 @@
       "lastSealTime": "15:00:00",
       "reasonTag": "塑料板块补跌",
       "reasonDetail": "所属塑料，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受塑料板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "603163",
@@ -1243,7 +1565,10 @@
       "lastSealTime": "14:47:33",
       "reasonTag": "专业工程板块补跌",
       "reasonDetail": "所属专业工程，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受专业工程板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     },
     {
       "code": "003013",
@@ -1260,18 +1585,21 @@
       "lastSealTime": "14:55:18",
       "reasonTag": "工程咨询板块补跌",
       "reasonDetail": "所属工程咨询，受市场短线情绪退潮及资金踩踏影响封死跌停",
-      "announcementUrl": ""
+      "announcementUrl": "",
+      "bottomLevel": "watch",
+      "bottomTag": "防诱多·暂观望",
+      "bottomComment": "受工程咨询板块补跌拖累跌停，切忌次日低开盲目抢反弹，先观察竞价承接与 20 日生命线支撑。"
     }
   ],
   "sectorThemes": [
     {
       "name": "汽车零部",
-      "count": 3,
+      "count": 4,
       "maxContinuous": 2,
       "leaders": [
         "广东鸿图(2板)",
         "迪生力(1板)",
-        "绿控传动(1板)"
+        "一彬科技(1板)"
       ]
     },
     {
@@ -1285,24 +1613,6 @@
       ]
     },
     {
-      "name": "小家电",
-      "count": 2,
-      "maxContinuous": 1,
-      "leaders": [
-        "九阳股份(1板)",
-        "德豪润达(1板)"
-      ]
-    },
-    {
-      "name": "渔业",
-      "count": 2,
-      "maxContinuous": 1,
-      "leaders": [
-        "好当家(1板)",
-        "好当家(1板)"
-      ]
-    },
-    {
       "name": "包装印刷",
       "count": 2,
       "maxContinuous": 1,
@@ -1312,21 +1622,21 @@
       ]
     },
     {
+      "name": "小家电",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "九阳股份(1板)",
+        "德豪润达(1板)"
+      ]
+    },
+    {
       "name": "通信设备",
       "count": 2,
       "maxContinuous": 1,
       "leaders": [
         "恒宝股份(1板)",
         "东信和平(1板)"
-      ]
-    },
-    {
-      "name": "农产品加",
-      "count": 2,
-      "maxContinuous": 1,
-      "leaders": [
-        "东方海洋(1板)",
-        "东方海洋(1板)"
       ]
     },
     {
@@ -1354,43 +1664,11 @@
       ]
     },
     {
-      "name": "军工电子",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "银河电子(1板)"
-      ]
-    },
-    {
-      "name": "医药商业",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "合富中国(1板)"
-      ]
-    },
-    {
       "name": "酒店餐饮",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
         "同庆楼(1板)"
-      ]
-    },
-    {
-      "name": "饲料",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "百洋股份(1板)"
-      ]
-    },
-    {
-      "name": "非金属材",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "长江材料(1板)"
       ]
     },
     {
@@ -1402,19 +1680,11 @@
       ]
     },
     {
-      "name": "家电零部",
+      "name": "军工电子",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
-        "三星新材(1板)"
-      ]
-    },
-    {
-      "name": "服装家纺",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "扬州金泉(1板)"
+        "银河电子(1板)"
       ]
     },
     {
@@ -1426,11 +1696,43 @@
       ]
     },
     {
-      "name": "医疗器械",
+      "name": "IT服务Ⅱ",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
-        "南卫股份(1板)"
+        "证通电子(1板)"
+      ]
+    },
+    {
+      "name": "家电零部",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "三星新材(1板)"
+      ]
+    },
+    {
+      "name": "非金属材",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "长江材料(1板)"
+      ]
+    },
+    {
+      "name": "农产品加",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "东方海洋(1板)"
+      ]
+    },
+    {
+      "name": "服装家纺",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "扬州金泉(1板)"
       ]
     },
     {
@@ -1442,6 +1744,30 @@
       ]
     },
     {
+      "name": "医疗器械",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "南卫股份(1板)"
+      ]
+    },
+    {
+      "name": "渔业",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "好当家(1板)"
+      ]
+    },
+    {
+      "name": "医药商业",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "合富中国(1板)"
+      ]
+    },
+    {
       "name": "环境治理",
       "count": 1,
       "maxContinuous": 1,
@@ -1450,11 +1776,19 @@
       ]
     },
     {
-      "name": "IT服务Ⅱ",
+      "name": "饲料",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
-        "证通电子(1板)"
+        "百洋股份(1板)"
+      ]
+    },
+    {
+      "name": "环保设备",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "中创环保(1板)"
       ]
     }
   ],
@@ -1466,11 +1800,11 @@
   "aiReview": {
     "mode": "rule",
     "model": "内置短线复盘规则引擎",
-    "generatedAt": "2026-12-26T13:33:24.144Z",
+    "generatedAt": "2026-12-27T04:18:42.404Z",
     "headline": "2026-12-23 市场弱势整理，情绪处于「震荡分化」(48分)，两市成交 13110 亿",
     "marketSummary": "上证指数报收 3578.63 点（-0.68%），创业板指 -2.52%。沪深两市全天成交 13110 亿元，较前一交易日明显缩量 1230 亿。请结合涨停家数与封板率综合观察市场承接力度。",
     "sentimentAnalysis": "短线情绪温度 48 分（震荡分化）：今日涨停 32 家、跌停 24 家（含一字跌停 5 家）、炸板 18 家，封板率 64.0%。昨日涨停今日整体溢价 +0.84%，连板晋级率 15.6%。当前最高连板高度为 5 板，核心高标代表：粤宏远Ａ(5板)。核按钮集中在一字跌停梯队：福星股份(5连跌停·面值/退市风险)、荣盛发展(4连跌停·面值/退市风险)、美邦服饰(4连跌停·面值/退市风险)。尾盘3分钟两市成交 152.7 亿，占全天 1.16%（平稳收官）。",
-    "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 汽车零部(3板)、家居用品(3板)、小家电(2板) 展开博弈。",
+    "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 汽车零部(4板)、家居用品(3板)、包装印刷(2板) 展开博弈。",
     "tomorrowOutlook": "市场处于震荡分化/弱修复阶段，电风扇轮动特征明显。明日核心盯盘要点：① 昨日高标断板后的负反馈是否可控；② 量能能否稳住并向核心题材聚焦；③ 策略上坚持“去弱留强、低吸核心、不追高潮后排”，聚焦涨停梯队完整的前排方向。",
     "riskAlerts": [
       "今日跌停家数达 24 家，局部恐慌盘尚未出清，严控追高与满仓风险。",
