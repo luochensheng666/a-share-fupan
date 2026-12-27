@@ -418,7 +418,7 @@ export default function App() {
                   trends={indexData?.trends || []}
                   onSelectDate={setSelectedDate}
                 />
-                <LimitUpLadder data={dayData} />
+                <LimitUpLadder key={dayData.date} data={dayData} />
                 <SectorFlow data={dayData} />
                 <AiAndNotesPanel data={dayData} note={note} onNoteChange={handleNoteChange} />
               </>

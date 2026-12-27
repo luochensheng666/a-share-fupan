@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "updatedAt": "2026-12-27T04:18:39.596Z",
+  "updatedAt": "2026-12-27T04:56:19.135Z",
   "isHistoricalOnly": true,
   "indices": [
     {
@@ -25,7 +25,7 @@
       "close": 2365.32,
       "change": 26.93,
       "changePct": 1.15,
-      "amount": 346559608643
+      "amount": 346559608643.79
     },
     {
       "code": "000688",
@@ -49,7 +49,7 @@
       "close": 3987.46,
       "change": -3.24,
       "changePct": -0.08,
-      "amount": 340187744478.5
+      "amount": 340187744478
     }
   ],
   "breadth": {
@@ -106,7 +106,7 @@
     ]
   },
   "sentiment": {
-    "score": 77,
+    "score": 78,
     "stage": "主升发酵",
     "stageColor": "rose",
     "limitUpCount": 86,
@@ -115,9 +115,9 @@
     "brokenCount": 31,
     "sealRate": 73.5,
     "maxContinuous": 4,
-    "continuousCount": 8,
+    "continuousCount": 9,
     "prevLimitUpCount": 50,
-    "promotionRate": 16,
+    "promotionRate": 18,
     "prevLimitUpPremium": 2.71,
     "prevContinuousPremium": 6.01
   },
@@ -193,6 +193,30 @@
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
       "outlookComment": "早盘快速封板筹码意愿强，封单占流通盘 3.6% 扎实，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+    },
+    {
+      "code": "002368",
+      "name": "太极股份",
+      "price": 15.75,
+      "changePct": 9.99,
+      "turnoverRate": 3.62,
+      "amount": 350623664,
+      "floatMarketCap": 9789830993.25,
+      "sealAmount": 186949696,
+      "firstSealTime": "09:30:18",
+      "lastSealTime": "09:30:18",
+      "openTimes": 0,
+      "continuous": 3,
+      "boardStat": "3天3板",
+      "industry": "IT服务Ⅱ",
+      "isOneWord": false,
+      "reasonTag": "主线共振(IT服务Ⅱ8板)",
+      "reasonDetail": "IT服务Ⅱ板块当日共 8 只涨停形成主线合力，该股为板块 3 连板核心领涨",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，主线板块 8 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "002724",
@@ -330,13 +354,109 @@
       "boardStat": "1天1板",
       "industry": "装修装饰",
       "isOneWord": false,
-      "reasonTag": "装修装饰联动首板",
-      "reasonDetail": "所属装修装饰，首封 09:30，换手 3.2%",
+      "reasonTag": "主线共振(装修装饰3板)",
+      "reasonDetail": "装修装饰板块当日共 3 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，主线板块 3 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+    },
+    {
+      "code": "600611",
+      "name": "大众交通",
+      "price": 4.18,
+      "changePct": 10,
+      "turnoverRate": 4.69,
+      "amount": 306437104,
+      "floatMarketCap": 6534662401.5199995,
+      "sealAmount": 105035913,
+      "firstSealTime": "09:30:02",
+      "lastSealTime": "09:30:02",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "铁路公路",
+      "isOneWord": false,
+      "reasonTag": "铁路公路联动首板",
+      "reasonDetail": "所属铁路公路，首封 09:30，换手 4.7%",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
       "outlookComment": "早盘快速封板筹码意愿强，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+    },
+    {
+      "code": "600234",
+      "name": "科新发展",
+      "price": 16.17,
+      "changePct": 10,
+      "turnoverRate": 0.39,
+      "amount": 16658959,
+      "floatMarketCap": 4244964133.4100003,
+      "sealAmount": 21785194,
+      "firstSealTime": "09:30:17",
+      "lastSealTime": "09:31:08",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "装修装饰",
+      "isOneWord": false,
+      "reasonTag": "主线共振(装修装饰3板)",
+      "reasonDetail": "装修装饰板块当日共 3 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "medium",
+      "outlookTag": "分歧待验",
+      "outlookComment": "早盘快速封板筹码意愿强，盘中炸板 1 次有分歧。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
+    },
+    {
+      "code": "605118",
+      "name": "力鼎光电",
+      "price": 26.63,
+      "changePct": 10,
+      "turnoverRate": 1.1,
+      "amount": 117958246,
+      "floatMarketCap": 10888168155,
+      "sealAmount": 60663140,
+      "firstSealTime": "09:30:18",
+      "lastSealTime": "09:30:18",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "计算机设",
+      "isOneWord": false,
+      "reasonTag": "主线共振(计算机设5板)",
+      "reasonDetail": "计算机设板块当日共 5 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，封单偏薄，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+    },
+    {
+      "code": "003029",
+      "name": "吉大正元",
+      "price": 23.67,
+      "changePct": 9.99,
+      "turnoverRate": 5.26,
+      "amount": 214900234,
+      "floatMarketCap": 4156050509.4600005,
+      "sealAmount": 180661582,
+      "firstSealTime": "09:30:54",
+      "lastSealTime": "09:30:54",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "软件开发",
+      "isOneWord": false,
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "早盘快速封板筹码意愿强，封单占流通盘 4.3% 扎实，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "688489",
@@ -354,8 +474,8 @@
       "boardStat": "1天1板",
       "industry": "计算机设",
       "isOneWord": false,
-      "reasonTag": "主线共振(计算机设4板)",
-      "reasonDetail": "计算机设板块当日共 4 只涨停形成主线合力",
+      "reasonTag": "主线共振(计算机设5板)",
+      "reasonDetail": "计算机设板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
@@ -378,32 +498,8 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
-      "announcementUrl": "",
-      "lowBuyCandidate": false,
-      "outlookLevel": "high",
-      "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，封单偏薄，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
-    },
-    {
-      "code": "601360",
-      "name": "三六零",
-      "price": 8.76,
-      "changePct": 10.05,
-      "turnoverRate": 1.53,
-      "amount": 920471680,
-      "floatMarketCap": 61316127020.04,
-      "sealAmount": 367017711,
-      "firstSealTime": "09:31:50",
-      "lastSealTime": "09:31:50",
-      "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "软件开发",
-      "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": false,
       "outlookLevel": "high",
@@ -426,7 +522,7 @@
       "boardStat": "1天1板",
       "industry": "铁路公路",
       "isOneWord": false,
-      "reasonTag": "铁路公路个股首板",
+      "reasonTag": "铁路公路联动首板",
       "reasonDetail": "所属铁路公路，首封 09:32，换手 4.1%",
       "announcementUrl": "",
       "lowBuyCandidate": false,
@@ -450,37 +546,13 @@
       "boardStat": "3天2板",
       "industry": "化学制品",
       "isOneWord": false,
-      "reasonTag": "主线共振(化学制品3板)",
-      "reasonDetail": "化学制品板块当日共 3 只涨停形成主线合力",
+      "reasonTag": "化学制品联动首板",
+      "reasonDetail": "所属化学制品，首封 09:32，换手 7.7%",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，主线板块 3 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
-    },
-    {
-      "code": "603051",
-      "name": "鹿山新材",
-      "price": 35.39,
-      "changePct": 10.01,
-      "turnoverRate": 7.66,
-      "amount": 425476128,
-      "floatMarketCap": 5720188189.440001,
-      "sealAmount": 69609688,
-      "firstSealTime": "09:32:12",
-      "lastSealTime": "09:32:12",
-      "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "3天2板",
-      "industry": "化学制品",
-      "isOneWord": false,
-      "reasonTag": "主线共振(化学制品3板)",
-      "reasonDetail": "化学制品板块当日共 3 只涨停形成主线合力",
-      "announcementUrl": "",
-      "lowBuyCandidate": true,
-      "outlookLevel": "high",
-      "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，主线板块 3 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "早盘快速封板筹码意愿强，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "688023",
@@ -498,37 +570,13 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，主线板块 13 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
-    },
-    {
-      "code": "688023",
-      "name": "安恒信息",
-      "price": 55.66,
-      "changePct": 20.01,
-      "turnoverRate": 7.23,
-      "amount": 401182192,
-      "floatMarketCap": 5675266257.32,
-      "sealAmount": 73114642,
-      "firstSealTime": "09:32:53",
-      "lastSealTime": "09:32:53",
-      "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "软件开发",
-      "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
-      "announcementUrl": "",
-      "lowBuyCandidate": true,
-      "outlookLevel": "high",
-      "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，主线板块 13 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "早盘快速封板筹码意愿强，主线板块 12 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "300307",
@@ -546,32 +594,8 @@
       "boardStat": "1天1板",
       "industry": "专用设备",
       "isOneWord": false,
-      "reasonTag": "主线共振(专用设备6板)",
-      "reasonDetail": "专用设备板块当日共 6 只涨停形成主线合力",
-      "announcementUrl": "",
-      "lowBuyCandidate": true,
-      "outlookLevel": "high",
-      "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，盘中炸板 1 次有分歧，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
-    },
-    {
-      "code": "300307",
-      "name": "慈星股份",
-      "price": 9.92,
-      "changePct": 19.95,
-      "turnoverRate": 9.7,
-      "amount": 738145616,
-      "floatMarketCap": 7813525041.28,
-      "sealAmount": 70986696,
-      "firstSealTime": "09:34:48",
-      "lastSealTime": "09:39:30",
-      "openTimes": 1,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "专用设备",
-      "isOneWord": false,
-      "reasonTag": "主线共振(专用设备6板)",
-      "reasonDetail": "专用设备板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(专用设备5板)",
+      "reasonDetail": "专用设备板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
@@ -594,37 +618,13 @@
       "boardStat": "1天1板",
       "industry": "广告营销",
       "isOneWord": false,
-      "reasonTag": "主线共振(广告营销3板)",
-      "reasonDetail": "广告营销板块当日共 3 只涨停形成主线合力",
+      "reasonTag": "广告营销联动首板",
+      "reasonDetail": "所属广告营销，首封 09:34，换手 4.8%",
       "announcementUrl": "",
       "lowBuyCandidate": true,
-      "outlookLevel": "high",
-      "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，盘中炸板 1 次有分歧，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
-    },
-    {
-      "code": "002878",
-      "name": "元隆雅图",
-      "price": 12.27,
-      "changePct": 10.04,
-      "turnoverRate": 4.78,
-      "amount": 135854411,
-      "floatMarketCap": 2894877320.94,
-      "sealAmount": 28778058,
-      "firstSealTime": "09:34:54",
-      "lastSealTime": "09:40:36",
-      "openTimes": 1,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "广告营销",
-      "isOneWord": false,
-      "reasonTag": "主线共振(广告营销3板)",
-      "reasonDetail": "广告营销板块当日共 3 只涨停形成主线合力",
-      "announcementUrl": "",
-      "lowBuyCandidate": true,
-      "outlookLevel": "high",
-      "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，盘中炸板 1 次有分歧，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookLevel": "medium",
+      "outlookTag": "分歧待验·可看回调",
+      "outlookComment": "早盘快速封板筹码意愿强，盘中炸板 1 次有分歧。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
     },
     {
       "code": "603232",
@@ -642,13 +642,13 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "早盘快速封板筹码意愿强，主线板块 13 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "早盘快速封板筹码意愿强，主线板块 12 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "001326",
@@ -690,16 +690,16 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "主线板块 13 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "主线板块 12 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
-      "code": "002912",
+      "code": "002099",
       "name": "海翔药业",
       "price": 6.44,
       "changePct": 10.09,
@@ -712,15 +712,15 @@
       "openTimes": 2,
       "continuous": 1,
       "boardStat": "1天1板",
-      "industry": "计算机设",
+      "industry": "化学制药",
       "isOneWord": false,
-      "reasonTag": "主线共振(计算机设4板)",
-      "reasonDetail": "计算机设板块当日共 4 只涨停形成主线合力",
+      "reasonTag": "化学制药个股首板",
+      "reasonDetail": "所属化学制药，首封 09:37，换手 2.1%",
       "announcementUrl": "",
       "lowBuyCandidate": false,
-      "outlookLevel": "medium",
-      "outlookTag": "分歧待验",
-      "outlookComment": "盘中炸板 2 次有分歧，封单偏薄。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
+      "outlookLevel": "low",
+      "outlookTag": "延续偏弱·防兑现",
+      "outlookComment": "盘中炸板 2 次有分歧，封单偏薄，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
     },
     {
       "code": "300674",
@@ -738,13 +738,37 @@
       "boardStat": "1天1板",
       "industry": "IT服务Ⅱ",
       "isOneWord": false,
-      "reasonTag": "主线共振(IT服务Ⅱ7板)",
-      "reasonDetail": "IT服务Ⅱ板块当日共 7 只涨停形成主线合力",
+      "reasonTag": "主线共振(IT服务Ⅱ8板)",
+      "reasonDetail": "IT服务Ⅱ板块当日共 8 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "主线板块 7 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "主线板块 8 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+    },
+    {
+      "code": "002912",
+      "name": "中新赛克",
+      "price": 23.93,
+      "changePct": 10.02,
+      "turnoverRate": 3.76,
+      "amount": 142582931,
+      "floatMarketCap": 3881992465.48,
+      "sealAmount": 94102332,
+      "firstSealTime": "09:39:03",
+      "lastSealTime": "09:39:03",
+      "openTimes": 0,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "计算机设",
+      "isOneWord": false,
+      "reasonTag": "主线共振(计算机设5板)",
+      "reasonDetail": "计算机设板块当日共 5 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": true,
+      "outlookLevel": "high",
+      "outlookTag": "延续概率偏高",
+      "outlookComment": "主线板块 5 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "603955",
@@ -786,8 +810,8 @@
       "boardStat": "1天1板",
       "industry": "IT服务Ⅱ",
       "isOneWord": false,
-      "reasonTag": "主线共振(IT服务Ⅱ7板)",
-      "reasonDetail": "IT服务Ⅱ板块当日共 7 只涨停形成主线合力",
+      "reasonTag": "主线共振(IT服务Ⅱ8板)",
+      "reasonDetail": "IT服务Ⅱ板块当日共 8 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": false,
       "outlookLevel": "medium",
@@ -858,8 +882,8 @@
       "boardStat": "1天1板",
       "industry": "IT服务Ⅱ",
       "isOneWord": false,
-      "reasonTag": "主线共振(IT服务Ⅱ7板)",
-      "reasonDetail": "IT服务Ⅱ板块当日共 7 只涨停形成主线合力",
+      "reasonTag": "主线共振(IT服务Ⅱ8板)",
+      "reasonDetail": "IT服务Ⅱ板块当日共 8 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": false,
       "outlookLevel": "medium",
@@ -882,13 +906,13 @@
       "boardStat": "8天4板",
       "industry": "IT服务Ⅱ",
       "isOneWord": false,
-      "reasonTag": "主线共振(IT服务Ⅱ7板)",
-      "reasonDetail": "IT服务Ⅱ板块当日共 7 只涨停形成主线合力",
+      "reasonTag": "主线共振(IT服务Ⅱ8板)",
+      "reasonDetail": "IT服务Ⅱ板块当日共 8 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
       "outlookTag": "分歧待验·可看回调",
-      "outlookComment": "盘中炸板 1 次有分歧，主线板块 7 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
+      "outlookComment": "盘中炸板 1 次有分歧，主线板块 8 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
     },
     {
       "code": "688225",
@@ -906,8 +930,8 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
@@ -930,13 +954,13 @@
       "boardStat": "1天1板",
       "industry": "IT服务Ⅱ",
       "isOneWord": false,
-      "reasonTag": "主线共振(IT服务Ⅱ7板)",
-      "reasonDetail": "IT服务Ⅱ板块当日共 7 只涨停形成主线合力",
+      "reasonTag": "主线共振(IT服务Ⅱ8板)",
+      "reasonDetail": "IT服务Ⅱ板块当日共 8 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": false,
       "outlookLevel": "medium",
       "outlookTag": "分歧待验",
-      "outlookComment": "盘中反复炸板 4 次分歧剧烈，主线板块 7 家助攻。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
+      "outlookComment": "盘中反复炸板 4 次分歧剧烈，主线板块 8 家助攻。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
     },
     {
       "code": "603108",
@@ -978,13 +1002,13 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "主线板块 13 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "主线板块 12 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "001325",
@@ -1098,8 +1122,8 @@
       "boardStat": "1天1板",
       "industry": "汽车零部",
       "isOneWord": false,
-      "reasonTag": "主线共振(汽车零部6板)",
-      "reasonDetail": "汽车零部板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(汽车零部5板)",
+      "reasonDetail": "汽车零部板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": false,
       "outlookLevel": "medium",
@@ -1122,8 +1146,8 @@
       "boardStat": "1天1板",
       "industry": "汽车零部",
       "isOneWord": false,
-      "reasonTag": "主线共振(汽车零部6板)",
-      "reasonDetail": "汽车零部板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(汽车零部5板)",
+      "reasonDetail": "汽车零部板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
@@ -1170,13 +1194,37 @@
       "boardStat": "1天1板",
       "industry": "化学制品",
       "isOneWord": false,
-      "reasonTag": "主线共振(化学制品3板)",
-      "reasonDetail": "化学制品板块当日共 3 只涨停形成主线合力",
+      "reasonTag": "化学制品联动首板",
+      "reasonDetail": "所属化学制品，首封 10:03，换手 2.9%",
       "announcementUrl": "",
       "lowBuyCandidate": false,
       "outlookLevel": "medium",
       "outlookTag": "分歧待验",
-      "outlookComment": "封单偏薄，主线板块 3 家助攻。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
+      "outlookComment": "封单偏薄。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
+    },
+    {
+      "code": "605289",
+      "name": "罗曼股份",
+      "price": 67.84,
+      "changePct": 10,
+      "turnoverRate": 2.9,
+      "amount": 295033104,
+      "floatMarketCap": 10344506690.560001,
+      "sealAmount": 28017920,
+      "firstSealTime": "10:04:59",
+      "lastSealTime": "13:48:20",
+      "openTimes": 1,
+      "continuous": 1,
+      "boardStat": "1天1板",
+      "industry": "装修装饰",
+      "isOneWord": false,
+      "reasonTag": "主线共振(装修装饰3板)",
+      "reasonDetail": "装修装饰板块当日共 3 只涨停形成主线合力",
+      "announcementUrl": "",
+      "lowBuyCandidate": false,
+      "outlookLevel": "medium",
+      "outlookTag": "分歧待验",
+      "outlookComment": "盘中炸板 1 次有分歧，封单偏薄。次日面临晋级分歧，严禁盘中脉冲追高，以 5 日线/首板低点做保护线。"
     },
     {
       "code": "605186",
@@ -1218,13 +1266,13 @@
       "boardStat": "1天1板",
       "industry": "计算机设",
       "isOneWord": false,
-      "reasonTag": "主线共振(计算机设4板)",
-      "reasonDetail": "计算机设板块当日共 4 只涨停形成主线合力",
+      "reasonTag": "主线共振(计算机设5板)",
+      "reasonDetail": "计算机设板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "盘中炸板 2 次有分歧，主线板块 4 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "盘中炸板 2 次有分歧，主线板块 5 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "603895",
@@ -1242,8 +1290,8 @@
       "boardStat": "1天1板",
       "industry": "专用设备",
       "isOneWord": false,
-      "reasonTag": "主线共振(专用设备6板)",
-      "reasonDetail": "专用设备板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(专用设备5板)",
+      "reasonDetail": "专用设备板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
@@ -1266,13 +1314,13 @@
       "boardStat": "1天1板",
       "industry": "汽车零部",
       "isOneWord": false,
-      "reasonTag": "主线共振(汽车零部6板)",
-      "reasonDetail": "汽车零部板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(汽车零部5板)",
+      "reasonDetail": "汽车零部板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "封单占流通盘 4.2% 扎实，主线板块 6 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "封单占流通盘 4.2% 扎实，主线板块 5 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "002903",
@@ -1314,13 +1362,13 @@
       "boardStat": "1天1板",
       "industry": "IT服务Ⅱ",
       "isOneWord": false,
-      "reasonTag": "主线共振(IT服务Ⅱ7板)",
-      "reasonDetail": "IT服务Ⅱ板块当日共 7 只涨停形成主线合力",
+      "reasonTag": "主线共振(IT服务Ⅱ8板)",
+      "reasonDetail": "IT服务Ⅱ板块当日共 8 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "封单偏薄，主线板块 7 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "封单偏薄，主线板块 8 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "002212",
@@ -1338,13 +1386,13 @@
       "boardStat": "4天2板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "主线板块 13 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "主线板块 12 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "603221",
@@ -1554,13 +1602,13 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "主线板块 13 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "主线板块 12 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "603039",
@@ -1578,8 +1626,8 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
@@ -1602,13 +1650,13 @@
       "boardStat": "1天1板",
       "industry": "专用设备",
       "isOneWord": false,
-      "reasonTag": "主线共振(专用设备6板)",
-      "reasonDetail": "专用设备板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(专用设备5板)",
+      "reasonDetail": "专用设备板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
       "outlookTag": "分歧待验·可看回调",
-      "outlookComment": "盘中炸板 1 次有分歧，主线板块 6 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
+      "outlookComment": "盘中炸板 1 次有分歧，主线板块 5 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
     },
     {
       "code": "002317",
@@ -1650,13 +1698,13 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "high",
       "outlookTag": "延续概率偏高",
-      "outlookComment": "主线板块 13 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
+      "outlookComment": "主线板块 12 家助攻，次日具高溢价/晋级预期，观察分歧换手转一致机会。"
     },
     {
       "code": "603926",
@@ -1674,32 +1722,8 @@
       "boardStat": "5天3板",
       "industry": "汽车零部",
       "isOneWord": false,
-      "reasonTag": "主线共振(汽车零部6板)",
-      "reasonDetail": "汽车零部板块当日共 6 只涨停形成主线合力",
-      "announcementUrl": "",
-      "lowBuyCandidate": true,
-      "outlookLevel": "medium",
-      "outlookTag": "分歧待验·可看回调",
-      "outlookComment": "盘中炸板 1 次有分歧，封单偏薄。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
-    },
-    {
-      "code": "603926",
-      "name": "铁流股份",
-      "price": 27.2,
-      "changePct": 9.99,
-      "turnoverRate": 7.22,
-      "amount": 437316448,
-      "floatMarketCap": 6278810219.2,
-      "sealAmount": 13510512,
-      "firstSealTime": "11:03:34",
-      "lastSealTime": "11:04:31",
-      "openTimes": 1,
-      "continuous": 1,
-      "boardStat": "5天3板",
-      "industry": "汽车零部",
-      "isOneWord": false,
-      "reasonTag": "主线共振(汽车零部6板)",
-      "reasonDetail": "汽车零部板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(汽车零部5板)",
+      "reasonDetail": "汽车零部板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
@@ -1722,13 +1746,13 @@
       "boardStat": "1天1板",
       "industry": "广告营销",
       "isOneWord": false,
-      "reasonTag": "主线共振(广告营销3板)",
-      "reasonDetail": "广告营销板块当日共 3 只涨停形成主线合力",
+      "reasonTag": "广告营销联动首板",
+      "reasonDetail": "所属广告营销，首封 11:16，换手 8.6%",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
       "outlookTag": "分歧待验·可看回调",
-      "outlookComment": "封单偏薄，主线板块 3 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
+      "outlookComment": "封单偏薄。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
     },
     {
       "code": "002432",
@@ -1794,13 +1818,13 @@
       "boardStat": "1天1板",
       "industry": "专用设备",
       "isOneWord": false,
-      "reasonTag": "主线共振(专用设备6板)",
-      "reasonDetail": "专用设备板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(专用设备5板)",
+      "reasonDetail": "专用设备板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
       "outlookTag": "分歧待验·可看回调",
-      "outlookComment": "封单偏薄，主线板块 6 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
+      "outlookComment": "封单偏薄，主线板块 5 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
     },
     {
       "code": "600391",
@@ -1938,8 +1962,8 @@
       "boardStat": "1天1板",
       "industry": "计算机设",
       "isOneWord": false,
-      "reasonTag": "主线共振(计算机设4板)",
-      "reasonDetail": "计算机设板块当日共 4 只涨停形成主线合力",
+      "reasonTag": "主线共振(计算机设5板)",
+      "reasonDetail": "计算机设板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": false,
       "outlookLevel": "medium",
@@ -2010,13 +2034,13 @@
       "boardStat": "1天1板",
       "industry": "汽车零部",
       "isOneWord": false,
-      "reasonTag": "主线共振(汽车零部6板)",
-      "reasonDetail": "汽车零部板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(汽车零部5板)",
+      "reasonDetail": "汽车零部板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
       "outlookTag": "分歧待验·可看回调",
-      "outlookComment": "封单偏薄，主线板块 6 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
+      "outlookComment": "封单偏薄，主线板块 5 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
     },
     {
       "code": "002104",
@@ -2082,8 +2106,8 @@
       "boardStat": "1天1板",
       "industry": "IT服务Ⅱ",
       "isOneWord": false,
-      "reasonTag": "主线共振(IT服务Ⅱ7板)",
-      "reasonDetail": "IT服务Ⅱ板块当日共 7 只涨停形成主线合力",
+      "reasonTag": "主线共振(IT服务Ⅱ8板)",
+      "reasonDetail": "IT服务Ⅱ板块当日共 8 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
@@ -2106,13 +2130,13 @@
       "boardStat": "1天1板",
       "industry": "软件开发",
       "isOneWord": false,
-      "reasonTag": "主线共振(软件开发13板)",
-      "reasonDetail": "软件开发板块当日共 13 只涨停形成主线合力",
+      "reasonTag": "主线共振(软件开发12板)",
+      "reasonDetail": "软件开发板块当日共 12 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
       "outlookTag": "分歧待验·可看回调",
-      "outlookComment": "尾盘偷袭封板（触发尾盘放量风险提示），主线板块 13 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
+      "outlookComment": "尾盘偷袭封板（触发尾盘放量风险提示），主线板块 12 家助攻。符合 PDF 自然首板池（市值<300亿、换手≥3%）：不追高，可观察后续 3~5 日缩量回调不破首板低点的低吸机会。"
     },
     {
       "code": "300921",
@@ -2139,30 +2163,6 @@
       "outlookComment": "尾盘偷袭封板（触发尾盘放量风险提示），板块独苗无助攻，次日防低开或冲高回落兑现；若后续缩量回踩不破首板底再看，切忌次日追高。"
     },
     {
-      "code": "605289",
-      "name": "罗曼股份",
-      "price": 67.84,
-      "changePct": 10,
-      "turnoverRate": 2.9,
-      "amount": 295033104,
-      "floatMarketCap": 10344506690.560001,
-      "sealAmount": 39879597,
-      "firstSealTime": "14:46:54",
-      "lastSealTime": "14:46:54",
-      "openTimes": 0,
-      "continuous": 1,
-      "boardStat": "1天1板",
-      "industry": "装修装饰",
-      "isOneWord": false,
-      "reasonTag": "装修装饰联动首板",
-      "reasonDetail": "所属装修装饰，首封 14:46，换手 2.9%",
-      "announcementUrl": "",
-      "lowBuyCandidate": false,
-      "outlookLevel": "low",
-      "outlookTag": "延续偏弱·防兑现",
-      "outlookComment": "尾盘偷袭封板（触发尾盘放量风险提示），封单偏薄，次日防低开或冲高回落兑现，新手切忌情绪化接力。"
-    },
-    {
       "code": "603135",
       "name": "中重科技",
       "price": 9.72,
@@ -2178,8 +2178,8 @@
       "boardStat": "1天1板",
       "industry": "专用设备",
       "isOneWord": false,
-      "reasonTag": "主线共振(专用设备6板)",
-      "reasonDetail": "专用设备板块当日共 6 只涨停形成主线合力",
+      "reasonTag": "主线共振(专用设备5板)",
+      "reasonDetail": "专用设备板块当日共 5 只涨停形成主线合力",
       "announcementUrl": "",
       "lowBuyCandidate": true,
       "outlookLevel": "medium",
@@ -2731,7 +2731,7 @@
       "amount": 158959235,
       "sealAmount": 34314592,
       "continuousDown": 1,
-      "openTimes": 5,
+      "openTimes": 6,
       "industry": "互联网电",
       "isOneWord": false,
       "lastSealTime": "09:52:45",
@@ -2766,52 +2766,52 @@
   "sectorThemes": [
     {
       "name": "软件开发",
-      "count": 13,
+      "count": 12,
       "maxContinuous": 1,
       "leaders": [
         "三六零(1板)",
-        "三六零(1板)",
+        "吉大正元(1板)",
         "启明星辰(1板)"
       ]
     },
     {
       "name": "IT服务Ⅱ",
-      "count": 7,
+      "count": 8,
+      "maxContinuous": 3,
+      "leaders": [
+        "太极股份(3板)",
+        "宇信科技(1板)",
+        "中国软件(1板)"
+      ]
+    },
+    {
+      "name": "计算机设",
+      "count": 5,
       "maxContinuous": 1,
       "leaders": [
-        "宇信科技(1板)",
-        "中国软件(1板)",
-        "浙大网新(1板)"
+        "中国长城(1板)",
+        "中新赛克(1板)",
+        "三未信安(1板)"
+      ]
+    },
+    {
+      "name": "专用设备",
+      "count": 5,
+      "maxContinuous": 1,
+      "leaders": [
+        "慈星股份(1板)",
+        "中捷资源(1板)",
+        "威派格(1板)"
       ]
     },
     {
       "name": "汽车零部",
-      "count": 6,
+      "count": 5,
       "maxContinuous": 1,
       "leaders": [
         "浙江荣泰(1板)",
         "德尔股份(1板)",
         "埃泰克(1板)"
-      ]
-    },
-    {
-      "name": "专用设备",
-      "count": 6,
-      "maxContinuous": 1,
-      "leaders": [
-        "慈星股份(1板)",
-        "慈星股份(1板)",
-        "中捷资源(1板)"
-      ]
-    },
-    {
-      "name": "计算机设",
-      "count": 4,
-      "maxContinuous": 1,
-      "leaders": [
-        "中国长城(1板)",
-        "三未信安(1板)",
-        "海翔药业(1板)"
       ]
     },
     {
@@ -2835,6 +2835,16 @@
       ]
     },
     {
+      "name": "装修装饰",
+      "count": 3,
+      "maxContinuous": 1,
+      "leaders": [
+        "广田集团(1板)",
+        "罗曼股份(1板)",
+        "科新发展(1板)"
+      ]
+    },
+    {
       "name": "生物制品",
       "count": 3,
       "maxContinuous": 1,
@@ -2842,26 +2852,6 @@
         "义翘神州(1板)",
         "近岸蛋白(1板)",
         "百普赛斯(1板)"
-      ]
-    },
-    {
-      "name": "化学制品",
-      "count": 3,
-      "maxContinuous": 1,
-      "leaders": [
-        "鹿山新材(1板)",
-        "鹿山新材(1板)",
-        "宁科生物(1板)"
-      ]
-    },
-    {
-      "name": "广告营销",
-      "count": 3,
-      "maxContinuous": 1,
-      "leaders": [
-        "利欧股份(1板)",
-        "元隆雅图(1板)",
-        "元隆雅图(1板)"
       ]
     },
     {
@@ -2892,12 +2882,30 @@
       ]
     },
     {
-      "name": "装修装饰",
+      "name": "铁路公路",
       "count": 2,
       "maxContinuous": 1,
       "leaders": [
-        "广田集团(1板)",
-        "罗曼股份(1板)"
+        "大众交通(1板)",
+        "锦江在线(1板)"
+      ]
+    },
+    {
+      "name": "化学制品",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "鹿山新材(1板)",
+        "宁科生物(1板)"
+      ]
+    },
+    {
+      "name": "广告营销",
+      "count": 2,
+      "maxContinuous": 1,
+      "leaders": [
+        "利欧股份(1板)",
+        "元隆雅图(1板)"
       ]
     },
     {
@@ -2935,35 +2943,11 @@
       ]
     },
     {
-      "name": "通信服务",
+      "name": "化学制药",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
-        "南凌科技(1板)"
-      ]
-    },
-    {
-      "name": "医疗服务",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "皓元医药(1板)"
-      ]
-    },
-    {
-      "name": "光伏设备",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "协鑫集成(1板)"
-      ]
-    },
-    {
-      "name": "自动化设",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "健麾信息(1板)"
+        "海翔药业(1板)"
       ]
     },
     {
@@ -2975,27 +2959,19 @@
       ]
     },
     {
-      "name": "休闲食品",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "来伊份(1板)"
-      ]
-    },
-    {
-      "name": "塑料",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "福莱新材(1板)"
-      ]
-    },
-    {
       "name": "燃气Ⅱ",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
         "新疆火炬(1板)"
+      ]
+    },
+    {
+      "name": "医药商业",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "润达医疗(1板)"
       ]
     },
     {
@@ -3007,11 +2983,83 @@
       ]
     },
     {
+      "name": "影视院线",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "上海电影(1板)"
+      ]
+    },
+    {
+      "name": "自动化设",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "健麾信息(1板)"
+      ]
+    },
+    {
       "name": "家居用品",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
         "爱丽家居(1板)"
+      ]
+    },
+    {
+      "name": "军工电子",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "七一二(1板)"
+      ]
+    },
+    {
+      "name": "光伏设备",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "协鑫集成(1板)"
+      ]
+    },
+    {
+      "name": "出版",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "龙版传媒(1板)"
+      ]
+    },
+    {
+      "name": "医疗服务",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "皓元医药(1板)"
+      ]
+    },
+    {
+      "name": "塑料",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "福莱新材(1板)"
+      ]
+    },
+    {
+      "name": "休闲食品",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "来伊份(1板)"
+      ]
+    },
+    {
+      "name": "中药Ⅱ",
+      "count": 1,
+      "maxContinuous": 1,
+      "leaders": [
+        "众生药业(1板)"
       ]
     },
     {
@@ -3031,11 +3079,11 @@
       ]
     },
     {
-      "name": "影视院线",
+      "name": "房地产服",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
-        "上海电影(1板)"
+        "中交发展(1板)"
       ]
     },
     {
@@ -3047,46 +3095,6 @@
       ]
     },
     {
-      "name": "出版",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "龙版传媒(1板)"
-      ]
-    },
-    {
-      "name": "铁路公路",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "锦江在线(1板)"
-      ]
-    },
-    {
-      "name": "军工电子",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "七一二(1板)"
-      ]
-    },
-    {
-      "name": "中药Ⅱ",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "众生药业(1板)"
-      ]
-    },
-    {
-      "name": "医药商业",
-      "count": 1,
-      "maxContinuous": 1,
-      "leaders": [
-        "润达医疗(1板)"
-      ]
-    },
-    {
       "name": "一般零售",
       "count": 1,
       "maxContinuous": 1,
@@ -3095,11 +3103,11 @@
       ]
     },
     {
-      "name": "房地产服",
+      "name": "通信服务",
       "count": 1,
       "maxContinuous": 1,
       "leaders": [
-        "中交发展(1板)"
+        "南凌科技(1板)"
       ]
     }
   ],
@@ -3111,11 +3119,11 @@
   "aiReview": {
     "mode": "rule",
     "model": "内置短线复盘规则引擎",
-    "generatedAt": "2026-12-27T04:18:39.596Z",
-    "headline": "2026-12-21 市场红盘震荡，情绪处于「主升发酵」(77分)，两市成交 13599 亿",
+    "generatedAt": "2026-12-27T04:56:19.135Z",
+    "headline": "2026-12-21 市场红盘震荡，情绪处于「主升发酵」(78分)，两市成交 13599 亿",
     "marketSummary": "上证指数报收 3624.26 点（+0.12%），创业板指 +1.15%。沪深两市全天成交 13599 亿元，较前一交易日小幅放量 132 亿。请结合涨停家数与封板率综合观察市场承接力度。",
-    "sentimentAnalysis": "短线情绪温度 77 分（主升发酵）：今日涨停 86 家、跌停 10 家（含一字跌停 7 家）、炸板 31 家，封板率 73.5%。昨日涨停今日整体溢价 +2.71%，连板晋级率 16.0%。当前最高连板高度为 4 板，核心高标代表：国光电器(4板)、海能达(3板)、粤宏远Ａ(3板)。核按钮集中在一字跌停梯队：金科股份(6连跌停·面值/退市风险)、绿地控股(2连跌停·面值退市承压)、荣盛发展(2连跌停·面值/退市风险)。尾盘3分钟两市成交 158.6 亿，占全天 1.17%（砸盘压尾）。",
-    "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 软件开发(13板)、IT服务Ⅱ(7板)、汽车零部(6板) 展开博弈。",
+    "sentimentAnalysis": "短线情绪温度 78 分（主升发酵）：今日涨停 86 家、跌停 10 家（含一字跌停 7 家）、炸板 31 家，封板率 73.5%。昨日涨停今日整体溢价 +2.71%，连板晋级率 18.0%。当前最高连板高度为 4 板，核心高标代表：国光电器(4板)、海能达(3板)、粤宏远Ａ(3板)。核按钮集中在一字跌停梯队：金科股份(6连跌停·面值/退市风险)、绿地控股(2连跌停·面值退市承压)、荣盛发展(2连跌停·面值/退市风险)。尾盘3分钟两市成交 158.6 亿，占全天 1.17%（砸盘压尾）。",
+    "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 软件开发(12板)、IT服务Ⅱ(8板)、计算机设(5板) 展开博弈。",
     "tomorrowOutlook": "短线情绪处于高潮亢奋期，盈亏比逐步向分歧倾斜。明日重点防范：① 一致性过高引发的盘中急杀或尾盘抢跑；② 后排跟风股掉队风险；③ 操作上以持筹去弱留强、兑现后排为主，只保留最强核心或等待分歧后的二次回封机会。",
     "riskAlerts": [
       "当前盘面未触发极端情绪预警，但仍需遵循分批建仓与止损纪律，密切关注盘中量能与核心标承接变化。"

@@ -54,13 +54,40 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
     return data.sectorThemes.slice(0, 8).map((t) => t.name);
   }, [data.sectorThemes]);
 
-  const upStats = useMemo(() => {
-    const highCount = data.limitUpPool.filter((s) => s.outlookLevel === 'high').length;
-    const lowBuyCount = data.limitUpPool.filter((s) => s.lowBuyCandidate).length;
-    const maxBoard = data.limitUpPool.reduce((m, s) => Math.max(m, s.continuous), 0);
-    const totalSeal = data.limitUpPool.reduce((sum, s) => sum + s.sealAmount, 0);
-    return { highCount, lowBuyCount, maxBoard, totalSeal };
+  // 前端防御性按 code 严格去重，确保任何情况下都不会出现重复股票或 React duplicate-key 残留
+  const uniqueLimitUpPool = useMemo(() => {
+    const map = new Map<string, LimitUpStock>();
+    for (const s of data.limitUpPool) {
+      if (s.code && !map.has(s.code)) map.set(s.code, s);
+    }
+    return Array.from(map.values());
   }, [data.limitUpPool]);
+
+  const uniqueBrokenPool = useMemo(() => {
+    const seen = new Set<string>();
+    return data.brokenPool.filter((s) => {
+      if (!s.code || seen.has(s.code)) return false;
+      seen.add(s.code);
+      return true;
+    });
+  }, [data.brokenPool]);
+
+  const uniqueLimitDownPool = useMemo(() => {
+    const seen = new Set<string>();
+    return data.limitDownPool.filter((s) => {
+      if (!s.code || seen.has(s.code)) return false;
+      seen.add(s.code);
+      return true;
+    });
+  }, [data.limitDownPool]);
+
+  const upStats = useMemo(() => {
+    const highCount = uniqueLimitUpPool.filter((s) => s.outlookLevel === 'high').length;
+    const lowBuyCount = uniqueLimitUpPool.filter((s) => s.lowBuyCandidate).length;
+    const maxBoard = uniqueLimitUpPool.reduce((m, s) => Math.max(m, s.continuous), 0);
+    const totalSeal = uniqueLimitUpPool.reduce((sum, s) => sum + s.sealAmount, 0);
+    return { highCount, lowBuyCount, maxBoard, totalSeal };
+  }, [uniqueLimitUpPool]);
 
   const matchSearch = (text: string) => {
     const q = keyword.trim().toLowerCase();
@@ -68,7 +95,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
   };
 
   const filteredLimitUp = useMemo(() => {
-    return data.limitUpPool.filter((s) => {
+    return uniqueLimitUpPool.filter((s) => {
       if (upQuickFilter === '延续概率偏高' && s.outlookLevel !== 'high') return false;
       if (upQuickFilter === 'PDF首板回调池' && !s.lowBuyCandidate) return false;
       if (
@@ -83,28 +110,28 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
         `${s.name} ${s.code} ${s.industry} ${s.reasonTag || ''} ${s.reasonDetail || ''} ${s.outlookComment || ''}`
       );
     });
-  }, [data.limitUpPool, upQuickFilter, keyword]);
+  }, [uniqueLimitUpPool, upQuickFilter, keyword]);
 
   const filteredBroken = useMemo(
-    () => data.brokenPool.filter((s) => matchSearch(`${s.name} ${s.code} ${s.industry}`)),
-    [data.brokenPool, keyword]
+    () => uniqueBrokenPool.filter((s) => matchSearch(`${s.name} ${s.code} ${s.industry}`)),
+    [uniqueBrokenPool, keyword]
   );
 
   const filteredLimitDown = useMemo(
     () =>
-      data.limitDownPool.filter((s) =>
+      uniqueLimitDownPool.filter((s) =>
         matchSearch(`${s.name} ${s.code} ${s.industry} ${s.reasonTag || ''} ${s.reasonDetail || ''} ${s.bottomComment || ''}`)
       ),
-    [data.limitDownPool, keyword]
+    [uniqueLimitDownPool, keyword]
   );
 
   // 独立的一字跌停核心池
   const oneWordDownPool = useMemo(() => {
-    return data.limitDownPool
+    return uniqueLimitDownPool
       .filter((s) => s.isOneWord)
       .slice()
       .sort((a, b) => b.continuousDown - a.continuousDown || b.sealAmount - a.sealAmount);
-  }, [data.limitDownPool]);
+  }, [uniqueLimitDownPool]);
 
   const downReasonStats = useMemo(() => {
     const map = new Map<string, number>();
@@ -228,9 +255,9 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                   <th className="py-2 text-right font-medium">溯源</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody key={`yizi-${data.date}`} className="divide-y divide-slate-800/60">
                 {visibleOneWordDown.map((s) => (
-                  <tr key={s.code} className="hover:bg-emerald-950/20">
+                  <tr key={`yizi-${data.date}-${s.code}`} className="hover:bg-emerald-950/20">
                     <td className="py-2.5 pr-3">
                       <div className="flex items-center gap-1.5">
                         <a
@@ -329,7 +356,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-sm font-bold text-slate-100">每日涨停监控（延续性研判 & PDF 首板回调池）</h2>
                 <span className="rounded-full border border-rose-500/40 bg-rose-500/15 px-2 py-0.5 text-[11px] font-bold text-[#ff6b76] tabular-nums">
-                  共 {data.limitUpPool.length} 家
+                  共 {uniqueLimitUpPool.length} 家
                 </span>
                 {upStats.maxBoard >= 2 && (
                   <span className="rounded-full border border-amber-500/35 bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-200 tabular-nums">
@@ -352,7 +379,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                   tab === 'upTable' ? 'bg-rose-500/20 text-rose-300' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                涨停研判表 ({data.limitUpPool.length})
+                涨停研判表 ({uniqueLimitUpPool.length})
               </button>
               <button
                 type="button"
@@ -372,7 +399,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                 }`}
               >
                 <Zap className="h-3 w-3" />
-                炸板 ({data.brokenPool.length})
+                炸板 ({uniqueBrokenPool.length})
               </button>
               <button
                 type="button"
@@ -382,7 +409,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                 }`}
               >
                 <ShieldAlert className="h-3 w-3" />
-                全部跌停 ({data.limitDownPool.length})
+                全部跌停 ({uniqueLimitDownPool.length})
               </button>
             </div>
 
@@ -411,7 +438,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                   : 'border-slate-800 bg-slate-900/70 text-slate-400 hover:text-slate-200'
               }`}
             >
-              全部涨停 ({data.limitUpPool.length})
+              全部涨停 ({uniqueLimitUpPool.length})
             </button>
             <button
               type="button"
@@ -474,9 +501,9 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                     <th className="py-2 text-right font-medium">溯源</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60">
+                <tbody key={`up-${data.date}-${upQuickFilter}`} className="divide-y divide-slate-800/60">
                   {filteredLimitUp.map((s) => (
-                    <tr key={s.code} className="hover:bg-rose-950/15">
+                    <tr key={`up-${data.date}-${s.code}`} className="hover:bg-rose-950/15">
                       <td className="py-2.5 pr-3">
                         <div className="flex items-center gap-1.5">
                           <a
@@ -664,7 +691,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                   <th className="py-2 text-right font-medium">炸板次数</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+                <tbody key={`zb-${data.date}`} className="divide-y divide-slate-800/60">
                 {filteredBroken.length === 0 ? (
                   <tr>
                     <td colSpan={9} className="py-8 text-center text-slate-500">
@@ -673,7 +700,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                   </tr>
                 ) : (
                   filteredBroken.map((s) => (
-                    <tr key={s.code} className="hover:bg-slate-800/35">
+                    <tr key={`zb-${data.date}-${s.code}`} className="hover:bg-slate-800/35">
                       <td className="py-2 pr-3">
                         <a
                           href={eastmoneyStockUrl(s.code)}
@@ -717,7 +744,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                   <th className="py-2 font-medium">能否抄底见解</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody key={`dt-${data.date}`} className="divide-y divide-slate-800/60">
                 {filteredLimitDown.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="py-8 text-center text-slate-500">
@@ -726,7 +753,7 @@ export function LimitUpLadder({ data }: LimitUpLadderProps) {
                   </tr>
                 ) : (
                   filteredLimitDown.map((s) => (
-                    <tr key={s.code} className="hover:bg-slate-800/35">
+                    <tr key={`dt-${data.date}-${s.code}`} className="hover:bg-slate-800/35">
                       <td className="py-2 pr-3">
                         <a
                           href={eastmoneyStockUrl(s.code)}

@@ -179,7 +179,22 @@ async function fetchLatestRealtimeQuotes() {
 }
 
 /**
- * 拉取涨停池 / 炸板池 / 跌停池（支持指定历史日期 YYYYMMDD）
+ * 按股票代码严格去重（修复东方财富 getTopicZTPool/ZBPool/DTPool 历史日期偶发吐出重复行的问题）
+ */
+function dedupByCode(list) {
+  const map = new Map();
+  for (const item of list) {
+    if (!item.code) continue;
+    const prev = map.get(item.code);
+    if (!prev || (item.sealAmount || 0) > (prev.sealAmount || 0)) {
+      map.set(item.code, item);
+    }
+  }
+  return Array.from(map.values());
+}
+
+/**
+ * 拉取涨停池 / 炸板池 / 跌停池（支持指定历史日期 YYYYMMDD，并严格按 code 去重）
  */
 async function fetchLimitPools(dateCompact) {
   const base = 'https://push2ex.eastmoney.com';
@@ -246,7 +261,11 @@ async function fetchLimitPools(dateCompact) {
     };
   });
 
-  return { limitUpPool, brokenPool, limitDownPool };
+  return {
+    limitUpPool: dedupByCode(limitUpPool),
+    brokenPool: dedupByCode(brokenPool),
+    limitDownPool: dedupByCode(limitDownPool),
+  };
 }
 
 /**

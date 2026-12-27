@@ -1,7 +1,7 @@
 // 稳健版 PWA Service Worker v3：
 // 1. 静态壳与数据统一忽略 query 参数缓存，避免时间戳参数击穿缓存返回 undefined 触发 Failed to fetch
 // 2. 数据接口采用网络优先 + 离线缓存降级，永不向 respondWith 返回 undefined
-const CACHE_NAME = 'a-share-fupan-shell-v3';
+const CACHE_NAME = 'a-share-fupan-shell-v4';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

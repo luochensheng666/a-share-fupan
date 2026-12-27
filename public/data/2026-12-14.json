@@ -1,6 +1,6 @@
 {
   "date": "2026-12-14",
-  "updatedAt": "2026-12-27T04:18:32.825Z",
+  "updatedAt": "2026-12-27T04:56:13.225Z",
   "isHistoricalOnly": true,
   "indices": [
     {
@@ -25,7 +25,7 @@
       "close": 2322.64,
       "change": 5.68,
       "changePct": 0.25,
-      "amount": 336521891522
+      "amount": 336521891522.19
     },
     {
       "code": "000688",
@@ -49,7 +49,7 @@
       "close": 3998.25,
       "change": 8.5,
       "changePct": 0.21,
-      "amount": 404644567279.6
+      "amount": 404644567279
     }
   ],
   "breadth": {
@@ -64,7 +64,7 @@
     "amountDeltaPct": -13.11
   },
   "sentiment": {
-    "score": 70,
+    "score": 71,
     "stage": "主升发酵",
     "stageColor": "rose",
     "limitUpCount": 50,
@@ -74,8 +74,8 @@
     "sealRate": 54.3,
     "maxContinuous": 6,
     "continuousCount": 15,
-    "prevLimitUpCount": 57,
-    "promotionRate": 26.3,
+    "prevLimitUpCount": 46,
+    "promotionRate": 32.6,
     "prevLimitUpPremium": 3.11,
     "prevContinuousPremium": 2.45
   },
@@ -1283,18 +1283,6 @@
   ],
   "brokenPool": [
     {
-      "code": "600571",
-      "name": "信雅达",
-      "price": 11.64,
-      "changePct": -2.51,
-      "turnoverRate": 21.53,
-      "amount": 1215160992,
-      "firstSealTime": "09:25:00",
-      "openTimes": 1,
-      "amplitude": 14.07,
-      "industry": "软件开发"
-    },
-    {
       "code": "003033",
       "name": "征和工业",
       "price": 88.94,
@@ -1305,6 +1293,18 @@
       "openTimes": 1,
       "amplitude": 12.43,
       "industry": "摩托车及"
+    },
+    {
+      "code": "600571",
+      "name": "信雅达",
+      "price": 11.64,
+      "changePct": -2.51,
+      "turnoverRate": 21.53,
+      "amount": 1215160992,
+      "firstSealTime": "09:25:00",
+      "openTimes": 1,
+      "amplitude": 14.07,
+      "industry": "软件开发"
     },
     {
       "code": "002123",
@@ -1331,18 +1331,6 @@
       "industry": "游戏Ⅱ"
     },
     {
-      "code": "002843",
-      "name": "泰嘉股份",
-      "price": 15.73,
-      "changePct": 5.43,
-      "turnoverRate": 20.33,
-      "amount": 814639888,
-      "firstSealTime": "09:30:03",
-      "openTimes": 1,
-      "amplitude": 6.97,
-      "industry": "通用设备"
-    },
-    {
       "code": "002685",
       "name": "华东重机",
       "price": 10.29,
@@ -1353,6 +1341,18 @@
       "openTimes": 1,
       "amplitude": 9.54,
       "industry": "工程机械"
+    },
+    {
+      "code": "002843",
+      "name": "泰嘉股份",
+      "price": 15.73,
+      "changePct": 5.43,
+      "turnoverRate": 20.33,
+      "amount": 814639888,
+      "firstSealTime": "09:30:03",
+      "openTimes": 1,
+      "amplitude": 6.97,
+      "industry": "通用设备"
     },
     {
       "code": "603608",
@@ -2186,10 +2186,10 @@
   "aiReview": {
     "mode": "rule",
     "model": "内置短线复盘规则引擎",
-    "generatedAt": "2026-12-27T04:18:32.830Z",
-    "headline": "2026-12-14 市场红盘震荡，情绪处于「主升发酵」(70分)，两市成交 14895 亿",
+    "generatedAt": "2026-12-27T04:56:13.231Z",
+    "headline": "2026-12-14 市场红盘震荡，情绪处于「主升发酵」(71分)，两市成交 14895 亿",
     "marketSummary": "上证指数报收 3632.59 点（+0.10%），创业板指 +0.25%。沪深两市全天成交 14895 亿元，较前一交易日明显缩量 2247 亿。请结合涨停家数与封板率综合观察市场承接力度。",
-    "sentimentAnalysis": "短线情绪温度 70 分（主升发酵）：今日涨停 50 家、跌停 6 家（含一字跌停 2 家）、炸板 42 家，封板率 54.3%。昨日涨停今日整体溢价 +3.11%，连板晋级率 26.3%。当前最高连板高度为 6 板，核心高标代表：西安饮食(6板)。核按钮集中在一字跌停梯队：华升股份(1连跌停·异动补跌/情绪退潮)、天普股份(1连跌停·立案/监管处罚)。",
+    "sentimentAnalysis": "短线情绪温度 71 分（主升发酵）：今日涨停 50 家、跌停 6 家（含一字跌停 2 家）、炸板 42 家，封板率 54.3%。昨日涨停今日整体溢价 +3.11%，连板晋级率 32.6%。当前最高连板高度为 6 板，核心高标代表：西安饮食(6板)。核按钮集中在一字跌停梯队：华升股份(1连跌停·异动补跌/情绪退潮)、天普股份(1连跌停·立案/监管处罚)。",
     "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 电力(9板)、汽车零部(4板)、电网设备(3板) 展开博弈。",
     "tomorrowOutlook": "短线情绪回暖并具备一定持续性，主线辨识度正在拉开。明日关注：① 连板梯队是否顺利晋级打开高度空间；② 板块中军与容量核心的趋势承接；③ 把握分歧转一致的买点，防范缩量加速后的次日兑现压力。",
     "riskAlerts": [
