@@ -22,6 +22,30 @@ import {
 import { PORTFOLIO_STORAGE_KEY } from './utils/portfolioService';
 
 const NOTE_STORAGE_PREFIX = 'a-share-fupan-note:';
+const INDEX_CACHE_KEY = 'a-share-fupan:cache:index:v1';
+const DAY_CACHE_PREFIX = 'a-share-fupan:cache:day:v1:';
+
+/**
+ * 带自动指数退避重试的 JSON 拉取器（防止 GitHub Pages 偶发连接抖动触发 Failed to fetch）
+ */
+async function fetchJsonWithRetry<T>(relativePath: string, retries = 3): Promise<T> {
+  let lastErr: unknown;
+  for (let i = 0; i < retries; i++) {
+    try {
+      const resp = await fetch(relativePath, { cache: 'no-cache' });
+      if (!resp.ok) {
+        throw new Error(`数据加载失败 (HTTP ${resp.status})`);
+      }
+      return (await resp.json()) as T;
+    } catch (err) {
+      lastErr = err;
+      if (i < retries - 1) {
+        await new Promise((r) => window.setTimeout(r, 450 * (i + 1)));
+      }
+    }
+  }
+  throw lastErr instanceof Error ? lastErr : new Error('网络连接波动，请点击重试');
+}
 
 const DEFAULT_NEWS_SETTINGS: NewsAlertSettings = {
   autoRefreshSec: 30,
@@ -136,20 +160,36 @@ export default function App() {
     [newsList]
   );
 
-  // 1. 加载历史索引 index.json
+  // 1. 加载历史索引 index.json（带自动重试与本地缓存秒开兜底）
   const loadIndex = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
-      const resp = await fetch(`./data/index.json?t=${Date.now()}`);
-      if (!resp.ok) throw new Error(`无法读取复盘索引 (HTTP ${resp.status})`);
-      const json: ReviewIndexFile = await resp.json();
+      const json = await fetchJsonWithRetry<ReviewIndexFile>('./data/index.json');
       setIndexData(json);
+      try {
+        localStorage.setItem(INDEX_CACHE_KEY, JSON.stringify(json));
+      } catch {
+        // 忽略配额限制
+      }
       if (json.latestDate) {
         setSelectedDate((prev) => prev || json.latestDate);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : '加载复盘索引失败');
+      // 网络波动时降级使用最近一次成功加载的本地索引缓存
+      const cachedRaw = localStorage.getItem(INDEX_CACHE_KEY);
+      if (cachedRaw) {
+        try {
+          const cached: ReviewIndexFile = JSON.parse(cachedRaw);
+          setIndexData(cached);
+          if (cached.latestDate) setSelectedDate((prev) => prev || cached.latestDate);
+          setError('网络暂有波动，当前展示本地缓存数据（可点击重试同步最新）');
+          return;
+        } catch {
+          // 缓存损坏则走正常报错
+        }
+      }
+      setError(err instanceof Error ? err.message : '加载复盘索引失败，请检查网络后重试');
       setLoading(false);
     }
   }, []);
@@ -158,7 +198,7 @@ export default function App() {
     loadIndex();
   }, [loadIndex]);
 
-  // 2. 加载所选交易日快照 + 本地复盘笔记
+  // 2. 加载所选交易日快照 + 本地复盘笔记（带自动重试与本地缓存兜底）
   useEffect(() => {
     if (!selectedDate) return;
     let cancelled = false;
@@ -168,20 +208,32 @@ export default function App() {
     const savedNote = localStorage.getItem(`${NOTE_STORAGE_PREFIX}${selectedDate}`) || '';
     setNote(savedNote);
 
-    fetch(`./data/${selectedDate}.json?t=${Date.now()}`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`未找到 ${selectedDate} 的复盘数据`);
-        return res.json();
-      })
-      .then((json: DailyReviewData) => {
+    fetchJsonWithRetry<DailyReviewData>(`./data/${selectedDate}.json`)
+      .then((json) => {
         if (!cancelled) {
           setDayData(json);
           setLoading(false);
+          try {
+            localStorage.setItem(`${DAY_CACHE_PREFIX}${selectedDate}`, JSON.stringify(json));
+          } catch {
+            // 忽略
+          }
         }
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : '加载当日数据失败');
+          const cachedDay = localStorage.getItem(`${DAY_CACHE_PREFIX}${selectedDate}`);
+          if (cachedDay) {
+            try {
+              setDayData(JSON.parse(cachedDay));
+              setError(`网络暂有波动，当前展示 ${selectedDate} 本地缓存（点击重试可刷新）`);
+              setLoading(false);
+              return;
+            } catch {
+              // 忽略
+            }
+          }
+          setError(err instanceof Error ? err.message : `未找到 ${selectedDate} 的复盘数据`);
           setLoading(false);
         }
       });

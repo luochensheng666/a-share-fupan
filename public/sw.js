@@ -1,11 +1,14 @@
-// 轻量 PWA Service Worker：静态壳秒开缓存，行情/复盘数据网络优先确保始终最新
-const CACHE_NAME = 'a-share-fupan-shell-v2';
+// 稳健版 PWA Service Worker v3：
+// 1. 静态壳与数据统一忽略 query 参数缓存，避免时间戳参数击穿缓存返回 undefined 触发 Failed to fetch
+// 2. 数据接口采用网络优先 + 离线缓存降级，永不向 respondWith 返回 undefined
+const CACHE_NAME = 'a-share-fupan-shell-v3';
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
       .then((cache) => cache.addAll(['./', './manifest.webmanifest', './icon-192.png', './icon-512.png']))
+      .catch(() => undefined)
       .then(() => self.skipWaiting())
   );
 });
@@ -24,39 +27,47 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // 第三方行情/快讯/AI 接口直接走网络，不拦截
+  // 第三方实时行情 / 快讯 / AI 接口直接放行，不经 SW 拦截
   if (url.origin !== self.location.origin) return;
 
-  // 复盘数据 JSON 和 HTML 导航采用“网络优先、离线降级缓存”，避免看到旧一天数据
+  const cleanKey = new Request(url.origin + url.pathname, { method: 'GET' });
   const isDataOrNav = req.mode === 'navigate' || url.pathname.includes('/data/');
+
   if (isDataOrNav) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res.ok) {
+          if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(cleanKey, copy)).catch(() => undefined);
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(async () => {
+          const cached = await caches.match(cleanKey, { ignoreSearch: true });
+          if (cached) return cached;
+          return new Response(JSON.stringify({ error: 'network_unavailable' }), {
+            status: 503,
+            headers: { 'Content-Type': 'application/json; charset=utf-8' },
+          });
+        })
     );
     return;
   }
 
-  // JS/CSS/图标等静态资源采用“缓存优先并后台更新”
+  // JS/CSS/图标等静态资源：缓存优先 + 后台刷新，绝不返回 undefined
   event.respondWith(
-    caches.match(req).then((cached) => {
-      const fetchPromise = fetch(req)
+    caches.match(cleanKey, { ignoreSearch: true }).then((cached) => {
+      const networkFetch = fetch(req)
         .then((res) => {
-          if (res.ok) {
+          if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(cleanKey, copy)).catch(() => undefined);
           }
           return res;
         })
-        .catch(() => cached);
-      return cached || fetchPromise;
+        .catch(() => cached || new Response('', { status: 503 }));
+      return cached || networkFetch;
     })
   );
 });
