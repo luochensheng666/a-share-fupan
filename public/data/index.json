@@ -1,7 +1,8 @@
 {
-  "latestDate": "2026-12-25",
-  "updatedAt": "2026-12-27T04:56:29.338Z",
+  "latestDate": "2026-12-28",
+  "updatedAt": "2026-12-28T18:04:25.631Z",
   "availableDates": [
+    "2026-12-28",
     "2026-12-25",
     "2026-12-24",
     "2026-12-23",
@@ -188,6 +189,24 @@
       "upCount": 747,
       "downCount": 4846,
       "tailThreeMinRatioPct": 1.06
+    },
+    {
+      "date": "2026-12-28",
+      "shClose": 3553.67,
+      "shChangePct": -0.11,
+      "totalAmountYi": 11346.1,
+      "sentimentScore": 46,
+      "sentimentStage": "震荡分化",
+      "limitUpCount": 44,
+      "limitDownCount": 46,
+      "oneWordLimitDownCount": 14,
+      "brokenCount": 16,
+      "sealRate": 73.3,
+      "maxContinuous": 3,
+      "prevLimitUpPremium": 1.54,
+      "upCount": 2047,
+      "downCount": 3400,
+      "tailThreeMinRatioPct": 1.13
     }
   ]
 }
