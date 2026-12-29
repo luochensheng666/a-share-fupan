@@ -1,7 +1,8 @@
 {
-  "latestDate": "2026-12-28",
-  "updatedAt": "2026-12-28T20:18:11.368Z",
+  "latestDate": "2026-12-29",
+  "updatedAt": "2026-12-29T15:56:08.271Z",
   "availableDates": [
+    "2026-12-29",
     "2026-12-28",
     "2026-12-25",
     "2026-12-24",
@@ -207,6 +208,24 @@
       "upCount": 2047,
       "downCount": 3400,
       "tailThreeMinRatioPct": 1.13
+    },
+    {
+      "date": "2026-12-29",
+      "shClose": 3562.5,
+      "shChangePct": 0.25,
+      "totalAmountYi": 11645.6,
+      "sentimentScore": 75,
+      "sentimentStage": "主升发酵",
+      "limitUpCount": 60,
+      "limitDownCount": 15,
+      "oneWordLimitDownCount": 8,
+      "brokenCount": 15,
+      "sealRate": 80,
+      "maxContinuous": 4,
+      "prevLimitUpPremium": 2.67,
+      "upCount": 3505,
+      "downCount": 1985,
+      "tailThreeMinRatioPct": 1.02
     }
   ]
 }
