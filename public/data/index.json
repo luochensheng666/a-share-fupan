@@ -1,6 +1,6 @@
 {
   "latestDate": "2026-12-30",
-  "updatedAt": "2026-12-30T15:29:32.137Z",
+  "updatedAt": "2026-12-30T17:16:01.355Z",
   "availableDates": [
     "2026-12-30",
     "2026-12-29",
@@ -243,7 +243,8 @@
       "maxContinuous": 3,
       "prevLimitUpPremium": -1.02,
       "upCount": 1395,
-      "downCount": 4169
+      "downCount": 4169,
+      "tailThreeMinRatioPct": 1
     }
   ]
 }
