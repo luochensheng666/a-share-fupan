@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updatedAt": "2026-12-31T15:38:54.141Z",
+  "updatedAt": "2026-12-31T17:29:14.540Z",
   "isHistoricalOnly": false,
   "indices": [
     {
@@ -9,10 +9,10 @@
       "close": 3610.97,
       "change": 27.4,
       "changePct": 0.76,
-      "amount": 604121510000,
-      "upCount": 0,
-      "downCount": 0,
-      "flatCount": 0
+      "amount": 604121509221.4,
+      "upCount": 1939,
+      "downCount": 356,
+      "flatCount": 61
     },
     {
       "code": "399001",
@@ -20,10 +20,10 @@
       "close": 10497.77,
       "change": 173.59,
       "changePct": 1.68,
-      "amount": 705260470000,
-      "upCount": 0,
-      "downCount": 0,
-      "flatCount": 0
+      "amount": 705260465405.5925,
+      "upCount": 2545,
+      "downCount": 341,
+      "flatCount": 54
     },
     {
       "code": "399006",
@@ -31,10 +31,10 @@
       "close": 2227.2,
       "change": 31.86,
       "changePct": 1.45,
-      "amount": 310225270000,
-      "upCount": 0,
-      "downCount": 0,
-      "flatCount": 0
+      "amount": 312830071237.1,
+      "upCount": 1287,
+      "downCount": 113,
+      "flatCount": 14
     },
     {
       "code": "000688",
@@ -42,9 +42,9 @@
       "close": 1238.45,
       "change": 20.54,
       "changePct": 1.69,
-      "amount": 70527880000,
-      "upCount": 0,
-      "downCount": 0,
+      "amount": 70527881257.9,
+      "upCount": 41,
+      "downCount": 9,
       "flatCount": 0
     },
     {
@@ -53,10 +53,10 @@
       "close": 777.25,
       "change": 18.43,
       "changePct": 2.43,
-      "amount": 9213199300,
-      "upCount": 0,
-      "downCount": 0,
-      "flatCount": 0
+      "amount": 9213199267,
+      "upCount": 326,
+      "downCount": 28,
+      "flatCount": 7
     },
     {
       "code": "000300",
@@ -64,27 +64,69 @@
       "close": 3985.8,
       "change": 35.28,
       "changePct": 0.89,
-      "amount": 384789920000,
-      "upCount": 0,
-      "downCount": 0,
-      "flatCount": 0
+      "amount": 384789924846.9,
+      "upCount": 218,
+      "downCount": 74,
+      "flatCount": 8
     }
   ],
   "breadth": {
-    "up": 0,
-    "down": 0,
-    "flat": 0,
-    "total": 0,
-    "upRatio": 0,
-    "totalAmount": 1309381980000,
-    "allAmount": 1318595179300,
-    "amountDelta": 0,
-    "amountDeltaPct": 0
+    "up": 4810,
+    "down": 725,
+    "flat": 122,
+    "total": 5657,
+    "upRatio": 85,
+    "totalAmount": 1309381974626.9927,
+    "allAmount": 1318595173893.9927,
+    "amountDelta": 59176056479.84277,
+    "amountDeltaPct": 4.73
+  },
+  "tailThreeMin": {
+    "totalTailAmount": 16072942658,
+    "totalDayAmount": 1309381976386,
+    "totalRatioPct": 1.23,
+    "deltaRatioPct": 0.23,
+    "direction": "平稳收官",
+    "signal": "常规水平",
+    "indices": [
+      {
+        "code": "000001",
+        "name": "上证指数",
+        "tailAmount": 7376325496,
+        "totalAmount": 604121510408,
+        "ratioPct": 1.22,
+        "tailMovePct": 0.012
+      },
+      {
+        "code": "399001",
+        "name": "深证成指",
+        "tailAmount": 8696617162,
+        "totalAmount": 705260465978,
+        "ratioPct": 1.23,
+        "tailMovePct": -0.039
+      },
+      {
+        "code": "399006",
+        "name": "创业板指",
+        "tailAmount": 3818185693,
+        "totalAmount": 312830071133,
+        "ratioPct": 1.22,
+        "tailMovePct": -0.022
+      },
+      {
+        "code": "000300",
+        "name": "沪深300",
+        "tailAmount": 4840063502,
+        "totalAmount": 384789924830,
+        "ratioPct": 1.26,
+        "tailMovePct": 0.003
+      }
+    ]
   },
   "sentiment": {
-    "score": 67,
-    "stage": "情绪回暖",
-    "stageColor": "orange",
+    "score": 78,
+    "stage": "主升发酵",
+    "stageColor": "rose",
     "limitUpCount": 77,
     "limitDownCount": 16,
     "oneWordLimitDownCount": 10,
@@ -92,10 +134,10 @@
     "sealRate": 81.1,
     "maxContinuous": 3,
     "continuousCount": 7,
-    "prevLimitUpCount": 41,
-    "promotionRate": 17.1,
-    "prevLimitUpPremium": 0,
-    "prevContinuousPremium": 0
+    "prevLimitUpCount": 33,
+    "promotionRate": 21.2,
+    "prevLimitUpPremium": 2,
+    "prevContinuousPremium": 2.57
   },
   "limitUpPool": [
     {
@@ -2747,20 +2789,577 @@
       ]
     }
   ],
-  "topIndustries": [],
-  "bottomIndustries": [],
-  "topConcepts": [],
-  "topCapitalInflow": [],
-  "topCapitalOutflow": [],
+  "topIndustries": [
+    {
+      "code": "BK1448",
+      "name": "横向通用软件",
+      "changePct": 11.54,
+      "netInflow": 3907723008,
+      "upCount": 41,
+      "downCount": 0,
+      "leaderName": "海量数据",
+      "leaderCode": "603138",
+      "leaderChangePct": 9.98
+    },
+    {
+      "code": "BK0737",
+      "name": "软件开发",
+      "changePct": 7.67,
+      "netInflow": 5745015296,
+      "upCount": 141,
+      "downCount": 0,
+      "leaderName": "京北方",
+      "leaderCode": "002987",
+      "leaderChangePct": 9.98
+    },
+    {
+      "code": "BK1615",
+      "name": "铜",
+      "changePct": 6.82,
+      "netInflow": 3239977584,
+      "upCount": 16,
+      "downCount": 0,
+      "leaderName": "金诚信",
+      "leaderCode": "603979",
+      "leaderChangePct": 10.01
+    },
+    {
+      "code": "BK1296",
+      "name": "视频媒体",
+      "changePct": 6.17,
+      "netInflow": 199825723,
+      "upCount": 1,
+      "downCount": 0,
+      "leaderName": "芒果超媒",
+      "leaderCode": "300413",
+      "leaderChangePct": 6.17
+    },
+    {
+      "code": "BK1207",
+      "name": "计算机",
+      "changePct": 6.1,
+      "netInflow": 13483778304,
+      "upCount": 348,
+      "downCount": 8,
+      "leaderName": "中新赛克",
+      "leaderCode": "002912",
+      "leaderChangePct": 9.99
+    },
+    {
+      "code": "BK1447",
+      "name": "垂直应用软件",
+      "changePct": 6.08,
+      "netInflow": 1837292624,
+      "upCount": 100,
+      "downCount": 0,
+      "leaderName": "京北方",
+      "leaderCode": "002987",
+      "leaderChangePct": 9.98
+    },
+    {
+      "code": "BK1548",
+      "name": "综合电商",
+      "changePct": 5.38,
+      "netInflow": 28089755,
+      "upCount": 2,
+      "downCount": 0,
+      "leaderName": "ST易购",
+      "leaderCode": "002024",
+      "leaderChangePct": 7.61
+    },
+    {
+      "code": "BK1444",
+      "name": "IT服务Ⅲ",
+      "changePct": 5.19,
+      "netInflow": 5653747712,
+      "upCount": 125,
+      "downCount": 4,
+      "leaderName": "电科数字",
+      "leaderCode": "600850",
+      "leaderChangePct": 10.03
+    },
+    {
+      "code": "BK1238",
+      "name": "IT服务Ⅱ",
+      "changePct": 5.19,
+      "netInflow": 5653747712,
+      "upCount": 125,
+      "downCount": 4,
+      "leaderName": "电科数字",
+      "leaderCode": "600850",
+      "leaderChangePct": 10.03
+    },
+    {
+      "code": "BK1446",
+      "name": "其他计算机设备",
+      "changePct": 4.92,
+      "netInflow": 1970319696,
+      "upCount": 57,
+      "downCount": 4,
+      "leaderName": "中新赛克",
+      "leaderCode": "002912",
+      "leaderChangePct": 9.99
+    },
+    {
+      "code": "BK0735",
+      "name": "计算机设备",
+      "changePct": 4.9,
+      "netInflow": 2085014960,
+      "upCount": 82,
+      "downCount": 4,
+      "leaderName": "中新赛克",
+      "leaderCode": "002912",
+      "leaderChangePct": 9.99
+    },
+    {
+      "code": "BK1445",
+      "name": "安防设备",
+      "changePct": 4.85,
+      "netInflow": 114695424,
+      "upCount": 25,
+      "downCount": 0,
+      "leaderName": "三未信安",
+      "leaderCode": "688489",
+      "leaderChangePct": 16.05
+    }
+  ],
+  "bottomIndustries": [
+    {
+      "code": "BK1321",
+      "name": "火电设备",
+      "changePct": -2.33,
+      "netInflow": 9643306,
+      "upCount": 1,
+      "downCount": 1,
+      "leaderName": "西子洁能",
+      "leaderCode": "002534",
+      "leaderChangePct": 1.58
+    },
+    {
+      "code": "BK1369",
+      "name": "长材",
+      "changePct": -2.28,
+      "netInflow": -32245915,
+      "upCount": 1,
+      "downCount": 2,
+      "leaderName": "三钢闽光",
+      "leaderCode": "002110",
+      "leaderChangePct": 0.41
+    },
+    {
+      "code": "BK1611",
+      "name": "国有大型银行Ⅲ",
+      "changePct": -1.81,
+      "netInflow": -887747696,
+      "upCount": 0,
+      "downCount": 6,
+      "leaderName": "邮储银行",
+      "leaderCode": "601658",
+      "leaderChangePct": -1.35
+    },
+    {
+      "code": "BK1556",
+      "name": "教育运营及其他",
+      "changePct": -1.75,
+      "netInflow": -6752683,
+      "upCount": 0,
+      "downCount": 1,
+      "leaderName": "ST豆神",
+      "leaderCode": "300010",
+      "leaderChangePct": -1.75
+    },
+    {
+      "code": "BK1509",
+      "name": "水产饲料",
+      "changePct": -1.49,
+      "netInflow": -15009309,
+      "upCount": 2,
+      "downCount": 2,
+      "leaderName": "天马科技",
+      "leaderCode": "603668",
+      "leaderChangePct": 1.1
+    },
+    {
+      "code": "BK0475",
+      "name": "银行Ⅱ",
+      "changePct": -1.46,
+      "netInflow": -1389957120,
+      "upCount": 0,
+      "downCount": 41,
+      "leaderName": "郑州银行",
+      "leaderCode": "002936",
+      "leaderChangePct": 0
+    },
+    {
+      "code": "BK1283",
+      "name": "银行",
+      "changePct": -1.46,
+      "netInflow": -1389957120,
+      "upCount": 0,
+      "downCount": 41,
+      "leaderName": "郑州银行",
+      "leaderCode": "002936",
+      "leaderChangePct": 0
+    },
+    {
+      "code": "BK1612",
+      "name": "农商行Ⅲ",
+      "changePct": -1.42,
+      "netInflow": 19059952,
+      "upCount": 0,
+      "downCount": 10,
+      "leaderName": "瑞丰银行",
+      "leaderCode": "601528",
+      "leaderChangePct": -0.36
+    }
+  ],
+  "topConcepts": [
+    {
+      "code": "BK0885",
+      "name": "VPN",
+      "changePct": 9.38,
+      "netInflow": 940080640,
+      "upCount": 18,
+      "downCount": 1,
+      "leaderName": "天融信",
+      "leaderCode": "002212",
+      "leaderChangePct": 9.97
+    },
+    {
+      "code": "BK1047",
+      "name": "数据安全",
+      "changePct": 8.99,
+      "netInflow": 5627916800,
+      "upCount": 75,
+      "downCount": 0,
+      "leaderName": "中新赛克",
+      "leaderCode": "002912",
+      "leaderChangePct": 9.99
+    },
+    {
+      "code": "BK1075",
+      "name": "电子身份证",
+      "changePct": 8.46,
+      "netInflow": 1788541184,
+      "upCount": 38,
+      "downCount": 0,
+      "leaderName": "京北方",
+      "leaderCode": "002987",
+      "leaderChangePct": 9.98
+    },
+    {
+      "code": "BK1132",
+      "name": "MLOps概念",
+      "changePct": 8.27,
+      "netInflow": 297548288,
+      "upCount": 10,
+      "downCount": 0,
+      "leaderName": "星环科技-U",
+      "leaderCode": "688031",
+      "leaderChangePct": 20
+    },
+    {
+      "code": "BK0655",
+      "name": "网络安全",
+      "changePct": 7.72,
+      "netInflow": 10103012864,
+      "upCount": 125,
+      "downCount": 3,
+      "leaderName": "中新赛克",
+      "leaderCode": "002912",
+      "leaderChangePct": 9.99
+    },
+    {
+      "code": "BK0897",
+      "name": "IPv6",
+      "changePct": 7.45,
+      "netInflow": 3391453184,
+      "upCount": 18,
+      "downCount": 0,
+      "leaderName": "紫光股份",
+      "leaderCode": "000938",
+      "leaderChangePct": 10.02
+    },
+    {
+      "code": "BK1013",
+      "name": "华为欧拉",
+      "changePct": 7.36,
+      "netInflow": 538298752,
+      "upCount": 20,
+      "downCount": 0,
+      "leaderName": "艾融软件",
+      "leaderCode": "920799",
+      "leaderChangePct": 13.68
+    },
+    {
+      "code": "BK1129",
+      "name": "数字水印",
+      "changePct": 7.12,
+      "netInflow": 1779182336,
+      "upCount": 32,
+      "downCount": 0,
+      "leaderName": "信雅达",
+      "leaderCode": "600571",
+      "leaderChangePct": 9.97
+    },
+    {
+      "code": "BK1781",
+      "name": "华为鲲鹏",
+      "changePct": 7.04,
+      "netInflow": 6576311040,
+      "upCount": 147,
+      "downCount": 2,
+      "leaderName": "中新赛克",
+      "leaderCode": "002912",
+      "leaderChangePct": 9.99
+    },
+    {
+      "code": "BK0883",
+      "name": "数字货币",
+      "changePct": 6.89,
+      "netInflow": 5025825280,
+      "upCount": 81,
+      "downCount": 2,
+      "leaderName": "京北方",
+      "leaderCode": "002987",
+      "leaderChangePct": 9.98
+    },
+    {
+      "code": "BK1176",
+      "name": "财税数字化",
+      "changePct": 6.74,
+      "netInflow": 2279017584,
+      "upCount": 41,
+      "downCount": 1,
+      "leaderName": "南天信息",
+      "leaderCode": "000948",
+      "leaderChangePct": 10
+    },
+    {
+      "code": "BK1104",
+      "name": "信创",
+      "changePct": 6.66,
+      "netInflow": 11429788928,
+      "upCount": 245,
+      "downCount": 5,
+      "leaderName": "京北方",
+      "leaderCode": "002987",
+      "leaderChangePct": 9.98
+    }
+  ],
+  "topCapitalInflow": [
+    {
+      "code": "000938",
+      "name": "紫光股份",
+      "price": 27.9,
+      "changePct": 10.02,
+      "netInflow": 1520726400,
+      "netInflowRatio": 37.27,
+      "amount": 4079877542.41,
+      "industry": "IT服务Ⅱ"
+    },
+    {
+      "code": "603993",
+      "name": "洛阳钼业",
+      "price": 13.38,
+      "changePct": 10.03,
+      "netInflow": 1461771728,
+      "netInflowRatio": 27.53,
+      "amount": 5308856724,
+      "industry": "工业金属"
+    },
+    {
+      "code": "601899",
+      "name": "紫金矿业",
+      "price": 27.05,
+      "changePct": 8.9,
+      "netInflow": 1362819184,
+      "netInflowRatio": 10.47,
+      "amount": 13010405939,
+      "industry": "贵金属"
+    },
+    {
+      "code": "601360",
+      "name": "三六零",
+      "price": 11.04,
+      "changePct": 9.96,
+      "netInflow": 1300280032,
+      "netInflowRatio": 31.63,
+      "amount": 4111385843,
+      "industry": "软件开发"
+    },
+    {
+      "code": "300017",
+      "name": "网宿科技",
+      "price": 23.41,
+      "changePct": 19.99,
+      "netInflow": 947956928,
+      "netInflowRatio": 16.34,
+      "amount": 5803130717.15,
+      "industry": "IT服务Ⅱ"
+    },
+    {
+      "code": "000158",
+      "name": "常山北明",
+      "price": 16.1,
+      "changePct": 9.97,
+      "netInflow": 926303600,
+      "netInflowRatio": 28.26,
+      "amount": 3278086408.76,
+      "industry": "IT服务Ⅱ"
+    },
+    {
+      "code": "301698",
+      "name": "N宇隆",
+      "price": 31.13,
+      "changePct": 330.57,
+      "netInflow": 620218438,
+      "netInflowRatio": 26.41,
+      "amount": 2348742912.8,
+      "industry": "其他电子Ⅱ"
+    },
+    {
+      "code": "002475",
+      "name": "立讯精密",
+      "price": 48.94,
+      "changePct": 5.16,
+      "netInflow": 602554288,
+      "netInflowRatio": 11.59,
+      "amount": 5198740168.41,
+      "industry": "消费电子"
+    },
+    {
+      "code": "002371",
+      "name": "北方华创",
+      "price": 518.6,
+      "changePct": 2.15,
+      "netInflow": 538090336,
+      "netInflowRatio": 10.83,
+      "amount": 4966565363.44,
+      "industry": "半导体"
+    },
+    {
+      "code": "000547",
+      "name": "航天发展",
+      "price": 10.66,
+      "changePct": 10.01,
+      "netInflow": 486010984,
+      "netInflowRatio": 45.51,
+      "amount": 1067806448.07,
+      "industry": "军工电子Ⅱ"
+    }
+  ],
+  "topCapitalOutflow": [
+    {
+      "code": "300502",
+      "name": "新易盛",
+      "price": 153.7,
+      "changePct": -1.1,
+      "netInflow": -653820544,
+      "netInflowRatio": -8.82,
+      "amount": 7409742541.78,
+      "industry": "通信设备"
+    },
+    {
+      "code": "300308",
+      "name": "中际旭创",
+      "price": 364.79,
+      "changePct": -0.94,
+      "netInflow": -610421984,
+      "netInflowRatio": -6.49,
+      "amount": 9405562157.37,
+      "industry": "通信设备"
+    },
+    {
+      "code": "002439",
+      "name": "启明星辰",
+      "price": 22.82,
+      "changePct": 7.14,
+      "netInflow": -492953392,
+      "netInflowRatio": -7.44,
+      "amount": 6622366746.38,
+      "industry": "软件开发"
+    },
+    {
+      "code": "601398",
+      "name": "工商银行",
+      "price": 8.9,
+      "changePct": -1.55,
+      "netInflow": -449908208,
+      "netInflowRatio": -11.16,
+      "amount": 4030947990,
+      "industry": "银行Ⅱ"
+    },
+    {
+      "code": "002384",
+      "name": "东山精密",
+      "price": 64.88,
+      "changePct": 0.17,
+      "netInflow": -349652032,
+      "netInflowRatio": -7.52,
+      "amount": 4647938608.88,
+      "industry": "元件"
+    },
+    {
+      "code": "600036",
+      "name": "招商银行",
+      "price": 44.85,
+      "changePct": -0.97,
+      "netInflow": -289799936,
+      "netInflowRatio": -7.45,
+      "amount": 3891672004,
+      "industry": "银行Ⅱ"
+    },
+    {
+      "code": "601288",
+      "name": "农业银行",
+      "price": 7.72,
+      "changePct": -2.15,
+      "netInflow": -274656240,
+      "netInflowRatio": -6.86,
+      "amount": 4000820965,
+      "industry": "银行Ⅱ"
+    },
+    {
+      "code": "300394",
+      "name": "天孚通信",
+      "price": 126.57,
+      "changePct": -1.27,
+      "netInflow": -251229872,
+      "netInflowRatio": -7.25,
+      "amount": 3466957893.87,
+      "industry": "通信设备"
+    },
+    {
+      "code": "002086",
+      "name": "东方海洋",
+      "price": 5.5,
+      "changePct": -9.98,
+      "netInflow": -245839194,
+      "netInflowRatio": -8.81,
+      "amount": 2789070510,
+      "industry": "农产品加工"
+    },
+    {
+      "code": "002474",
+      "name": "榕基软件",
+      "price": 7.84,
+      "changePct": 3.16,
+      "netInflow": -243025611,
+      "netInflowRatio": -14.29,
+      "amount": 1700290765.13,
+      "industry": "IT服务Ⅱ"
+    }
+  ],
   "aiReview": {
     "mode": "rule",
     "model": "内置短线复盘规则引擎",
-    "generatedAt": "2026-12-31T15:38:54.142Z",
-    "headline": "2026-12-31 市场红盘震荡，情绪处于「情绪回暖」(67分)，两市成交 13094 亿",
-    "marketSummary": "上证指数报收 3610.97 点（+0.76%），创业板指 +1.45%。沪深两市全天成交 13094 亿元，较前一交易日小幅放量 0 亿。请结合涨停家数与封板率综合观察市场承接力度。",
-    "sentimentAnalysis": "短线情绪温度 67 分（情绪回暖）：今日涨停 77 家、跌停 16 家（含一字跌停 10 家）、炸板 18 家，封板率 81.1%。昨日涨停今日整体溢价 +0.00%，连板晋级率 17.1%。当前最高连板高度为 3 板，核心高标代表：中新赛克(3板)、吉大正元(3板)、天普股份(3板)。核按钮集中在一字跌停梯队：福星股份(11连跌停·面值/退市风险)、荣盛发展(10连跌停·股权冻结/司法拍卖)、美邦服饰(10连跌停·面值退市承压)。",
-    "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 软件开发(19板)、IT服务Ⅱ(11板)、汽车零部(6板) 展开博弈。",
-    "tomorrowOutlook": "短线情绪回暖并具备一定持续性，主线辨识度正在拉开。明日关注：① 连板梯队是否顺利晋级打开高度空间；② 板块中军与容量核心的趋势承接；③ 把握分歧转一致的买点，防范缩量加速后的次日兑现压力。",
+    "generatedAt": "2026-12-31T17:29:14.541Z",
+    "headline": "2026-12-31 市场红盘震荡，情绪处于「主升发酵」(78分)，两市成交 13094 亿",
+    "marketSummary": "上证指数报收 3610.97 点（+0.76%），创业板指 +1.45%。沪深两市全天成交 13094 亿元，较前一交易日显著放量 592 亿。全市场上涨 4810 家、下跌 725 家（上涨占比 85.0%），赚钱效应较好。",
+    "sentimentAnalysis": "短线情绪温度 78 分（主升发酵）：今日涨停 77 家、跌停 16 家（含一字跌停 10 家）、炸板 18 家，封板率 81.1%。昨日涨停今日整体溢价 +2.00%，连板晋级率 21.2%。当前最高连板高度为 3 板，核心高标代表：中新赛克(3板)、吉大正元(3板)、天普股份(3板)。核按钮集中在一字跌停梯队：福星股份(11连跌停·面值/退市风险)、荣盛发展(10连跌停·股权冻结/司法拍卖)、美邦服饰(10连跌停·面值退市承压)。尾盘3分钟两市成交 160.7 亿，占全天 1.23%（平稳收官）。",
+    "themeAnalysis": "从涨停池聚集度来看，资金重点围绕 软件开发(19板)、IT服务Ⅱ(11板)、汽车零部(6板) 展开博弈。行业涨幅居前：横向通用软件(+11.54%)、软件开发(+7.67%)、铜(+6.82%)。活跃概念方向：VPN(+9.38%)、数据安全(+8.99%)、电子身份证(+8.46%)。个股主力净流入居首为 紫光股份（+15.21 亿）。",
+    "tomorrowOutlook": "短线情绪处于高潮亢奋期，盈亏比逐步向分歧倾斜。明日重点防范：① 一致性过高引发的盘中急杀或尾盘抢跑；② 后排跟风股掉队风险；③ 操作上以持筹去弱留强、兑现后排为主，只保留最强核心或等待分歧后的二次回封机会。",
     "riskAlerts": [
       "今日跌停家数达 16 家，局部恐慌盘尚未出清，严控追高与满仓风险。"
     ]
